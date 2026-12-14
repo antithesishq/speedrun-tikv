@@ -1,0 +1,87 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.84kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.go-cover
+#2 transferring dockerfile: 1.56kB done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 25)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/golang:1.25.12-bookworm
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 165B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [build 1/7] FROM docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82
+#7 resolve docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/3] FROM docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb@sha256:1125d16c666af8240efabbea2ffb08d508f0c33819af37145efb9c029c5e21f0
+#8 resolve docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb@sha256:1125d16c666af8240efabbea2ffb08d508f0c33819af37145efb9c029c5e21f0
+#8 resolve docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb@sha256:1125d16c666af8240efabbea2ffb08d508f0c33819af37145efb9c029c5e21f0 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 103B done
+#6 DONE 0.0s
+
+#9 [build 5/7] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do git -C /src apply --whitespace=nowarn "$p"; done; fi
+#9 CACHED
+
+#10 [build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [build 3/7] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "8b857efa20363d50a8fa2ea7dd9809a85a61b115"
+#11 CACHED
+
+#12 [build 4/7] COPY patches/ /patches/
+#12 CACHED
+
+#13 [build 6/7] WORKDIR /src
+#13 CACHED
+
+#14 [build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     echo "coverpkg github.com/pingcap/tidb/pkg/... matches $(go list -tags=codes,without_dashboard "github.com/pingcap/tidb/pkg/..." | wc -l) packages"  && go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/...,./cmd/tidb-server" -o /out/server "./cmd/tidb-server"  && if ! grep -q GOCOVERDIR /out/server; then echo "ERROR: /out/server has no coverage runtime" >&2; exit 1; fi
+#14 1.937 pkg/parser/goyacc/main.go:143:2: missing go.sum entry for module providing package github.com/cznic/sortutil (imported by github.com/pingcap/tidb/pkg/parser/goyacc); to add:
+#14 1.937 	go get github.com/pingcap/tidb/pkg/parser/goyacc@v0.0.0-20211011031125-9b13dc409c5e
+#14 1.937 pkg/parser/goyacc/format_yacc.go:25:2: missing go.sum entry for module providing package github.com/cznic/strutil (imported by github.com/pingcap/tidb/pkg/parser/goyacc); to add:
+#14 1.937 	go get github.com/pingcap/tidb/pkg/parser/goyacc@v0.0.0-20211011031125-9b13dc409c5e
+#14 1.937 pkg/parser/goyacc/format_yacc.go:28:2: missing go.sum entry for module providing package modernc.org/parser/yacc (imported by github.com/pingcap/tidb/pkg/parser/goyacc); to add:
+#14 1.937 	go get github.com/pingcap/tidb/pkg/parser/goyacc@v0.0.0-20211011031125-9b13dc409c5e
+#14 1.937 pkg/parser/goyacc/main.go:146:2: missing go.sum entry for module providing package modernc.org/y (imported by github.com/pingcap/tidb/pkg/parser/goyacc); to add:
+#14 1.937 	go get github.com/pingcap/tidb/pkg/parser/goyacc@v0.0.0-20211011031125-9b13dc409c5e
+#14 2.348 coverpkg github.com/pingcap/tidb/pkg/... matches 553 packages
+#14 DONE 43.9s
+
+#8 [stage-1 1/3] FROM docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb@sha256:1125d16c666af8240efabbea2ffb08d508f0c33819af37145efb9c029c5e21f0
+#8 CACHED
+
+#15 [stage-1 2/3] COPY --from=build /out/server /usr/local/bin/tidb-server
+#15 DONE 1.2s
+
+#16 [stage-1 3/3] RUN mkdir -p /gocover
+#16 DONE 0.5s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 20.9s done
+#17 exporting manifest sha256:a1ab17581c2f2a885046e1e72b87a359591985f0c162c9050e13b3a78fe1d976 0.0s done
+#17 exporting config sha256:52df549bbd7f981f3bcf1a0c1374e092a00839a352b36a78a28a3c73f8bcc2fd 0.0s done
+#17 exporting attestation manifest sha256:ada58a22db2cbf6f86dcce19d2648307bbcb63a4df66f0f315f3d568a5cd72d2 0.1s done
+#17 exporting manifest list sha256:9870e658e18928782026850162a9135190943dd3f71e63776c35754847ef1c49 0.0s done
+#17 naming to docker.io/library/linkedin-tidb-tidb-node-cover:8b857efa done
+#17 unpacking to docker.io/library/linkedin-tidb-tidb-node-cover:8b857efa
+#17 unpacking to docker.io/library/linkedin-tidb-tidb-node-cover:8b857efa 2.7s done
+#17 DONE 23.8s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ linkedin-tidb-tidb-node-cover:8b857efa  Built

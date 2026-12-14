@@ -1,0 +1,338 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.33kB done
+#1 DONE 0.0s
+
+#2 [tikv1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.36kB done
+#2 DONE 0.0s
+
+#3 [tidb1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 2.29kB done
+#3 DONE 0.0s
+
+#4 [tikv1 internal] load metadata for docker.io/library/linkedin-tidb-tikv:a150e456
+#4 DONE 0.1s
+
+#5 [tidb1 internal] load metadata for docker.io/library/debian:bookworm
+#5 ...
+
+#6 [tidb1 internal] load metadata for docker.io/library/linkedin-tidb-tidb:f43a1332
+#6 DONE 0.1s
+
+#5 [tidb1 internal] load metadata for docker.io/library/debian:bookworm
+#5 DONE 0.2s
+
+#7 [tidb1 internal] load .dockerignore
+#7 transferring context: 69B done
+#7 DONE 0.0s
+
+#8 [tikv1 internal] load .dockerignore
+#8 transferring context: 69B done
+#8 DONE 0.0s
+
+#9 [tidb1 internal] load build context
+#9 DONE 0.0s
+
+#10 [tikv1 internal] load build context
+#10 DONE 0.0s
+
+#11 [tikv1 fusenfs 1/4] FROM docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#11 resolve docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#11 resolve docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 0.1s done
+#11 DONE 0.1s
+
+#12 [tidb1 stage-1 1/6] FROM docker.io/library/linkedin-tidb-tidb:f43a1332@sha256:c6cbc93b50a70d8ec4124b93ad273d6cea238e46a8c6045b2881d4d78cb8bc1d
+#12 resolve docker.io/library/linkedin-tidb-tidb:f43a1332@sha256:c6cbc93b50a70d8ec4124b93ad273d6cea238e46a8c6045b2881d4d78cb8bc1d 0.1s done
+#12 DONE 0.2s
+
+#13 [tikv1 stage-1 1/6] FROM docker.io/library/linkedin-tidb-tikv:a150e456@sha256:6facbafc3079a18750174bc0d2182ea4e5d3cad69a4cb94c22884aba990bc595
+#13 resolve docker.io/library/linkedin-tidb-tikv:a150e456@sha256:6facbafc3079a18750174bc0d2182ea4e5d3cad69a4cb94c22884aba990bc595 0.1s done
+#13 DONE 0.2s
+
+#14 [tikv1 fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#14 DONE 0.3s
+
+#15 [tikv1 fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#15 CACHED
+
+#16 [tikv1 fusenfs 2/4] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       build-essential autoconf automake libtool pkg-config libnfs-dev libfuse-dev ca-certificates  && rm -rf /var/lib/apt/lists/*
+#16 CACHED
+
+#17 [tidb1 fusenfs 4/4] RUN cd /src && tar xzf fuse-nfs.tar.gz && cd fuse-nfs-6889a5b5a552521a0ba0b955950b635924ba3c29  && ./setup.sh && ./configure --prefix=/usr/local && make -j"$(nproc)"  && install -m 0755 fuse/fuse-nfs /usr/local/bin/fuse-nfs
+#17 CACHED
+
+#10 [tikv1 internal] load build context
+#10 transferring context: 35B done
+#10 DONE 0.1s
+
+#9 [tidb1 internal] load build context
+#9 transferring context: 35B done
+#9 DONE 0.1s
+
+#18 [tikv1 stage-1 2/6] RUN if [ -n "a150e4569fda1c64763fda297f4e09775759de4a" ] && [ "a150e4569fda1c64763fda297f4e09775759de4a" != "a150e4569fda1c64763fda297f4e09775759de4a" ]; then       echo "SUT_REF=a150e4569fda1c64763fda297f4e09775759de4a but base image has SPEEDRUN_SUT_REF=a150e4569fda1c64763fda297f4e09775759de4a" >&2; exit 1; fi
+#18 ...
+
+#19 [tidb1 stage-1 2/6] RUN if [ -n "f43a13324440f92209e2a9f04c0bbe9cf763978d" ] && [ "f43a13324440f92209e2a9f04c0bbe9cf763978d" != "f43a13324440f92209e2a9f04c0bbe9cf763978d" ]; then       echo "SUT_REF=f43a13324440f92209e2a9f04c0bbe9cf763978d but base image has SPEEDRUN_SUT_REF=f43a13324440f92209e2a9f04c0bbe9cf763978d" >&2; exit 1; fi
+#19 DONE 0.3s
+
+#18 [tikv1 stage-1 2/6] RUN if [ -n "a150e4569fda1c64763fda297f4e09775759de4a" ] && [ "a150e4569fda1c64763fda297f4e09775759de4a" != "a150e4569fda1c64763fda297f4e09775759de4a" ]; then       echo "SUT_REF=a150e4569fda1c64763fda297f4e09775759de4a but base image has SPEEDRUN_SUT_REF=a150e4569fda1c64763fda297f4e09775759de4a" >&2; exit 1; fi
+#18 DONE 0.3s
+
+#20 [tikv1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq  && rm -rf /var/lib/apt/lists/* && mkdir -p /data /mnt/backup
+#20 0.530 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#20 0.546 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#20 0.546 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#20 0.626 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#20 0.769 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#20 0.769 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#20 1.992 Fetched 9429 kB in 1s (6427 kB/s)
+#20 1.992 Reading package lists...
+#20 2.707 Reading package lists...
+#20 3.368 Building dependency tree...
+#20 3.561 Reading state information...
+#20 3.783 The following additional packages will be installed:
+#20 3.784   libjq1 libonig5
+#20 3.837 The following NEW packages will be installed:
+#20 3.839   jq libfuse2 libjq1 libnfs13 libonig5 netcat-openbsd
+#20 3.867 0 upgraded, 6 newly installed, 0 to remove and 16 not upgraded.
+#20 3.867 Need to get 647 kB of archives.
+#20 3.867 After this operation, 2028 kB of additional disk space will be used.
+#20 3.867 Get:1 http://deb.debian.org/debian bookworm/main amd64 libonig5 amd64 6.9.8-1 [188 kB]
+#20 3.873 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
+#20 3.873 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
+#20 3.874 Get:4 http://deb.debian.org/debian bookworm/main amd64 libfuse2 amd64 2.9.9-6+b1 [119 kB]
+#20 3.875 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libnfs13 amd64 4.0.0-1+deb12u1 [98.5 kB]
+#20 3.876 Get:6 http://deb.debian.org/debian bookworm/main amd64 netcat-openbsd amd64 1.219-1 [41.5 kB]
+#20 4.077 debconf: delaying package configuration, since apt-utils is not installed
+#20 4.122 Fetched 647 kB in 0s (21.9 MB/s)
+#20 4.162 Selecting previously unselected package libonig5:amd64.
+#20 4.162 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8195 files and directories currently installed.)
+#20 4.165 Preparing to unpack .../0-libonig5_6.9.8-1_amd64.deb ...
+#20 4.180 Unpacking libonig5:amd64 (6.9.8-1) ...
+#20 4.254 Selecting previously unselected package libjq1:amd64.
+#20 4.254 Preparing to unpack .../1-libjq1_1.6-2.1+deb12u3_amd64.deb ...
+#20 4.259 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) ...
+#20 4.324 Selecting previously unselected package jq.
+#20 4.324 Preparing to unpack .../2-jq_1.6-2.1+deb12u3_amd64.deb ...
+#20 4.335 Unpacking jq (1.6-2.1+deb12u3) ...
+#20 4.413 Selecting previously unselected package libfuse2:amd64.
+#20 4.413 Preparing to unpack .../3-libfuse2_2.9.9-6+b1_amd64.deb ...
+#20 4.421 Unpacking libfuse2:amd64 (2.9.9-6+b1) ...
+#20 4.491 Selecting previously unselected package libnfs13:amd64.
+#20 4.493 Preparing to unpack .../4-libnfs13_4.0.0-1+deb12u1_amd64.deb ...
+#20 4.501 Unpacking libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#20 4.562 Selecting previously unselected package netcat-openbsd.
+#20 4.562 Preparing to unpack .../5-netcat-openbsd_1.219-1_amd64.deb ...
+#20 4.567 Unpacking netcat-openbsd (1.219-1) ...
+#20 4.625 Setting up netcat-openbsd (1.219-1) ...
+#20 4.643 update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+#20 4.643 update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#20 4.643 update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#20 4.656 Setting up libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#20 4.685 Setting up libfuse2:amd64 (2.9.9-6+b1) ...
+#20 4.718 Setting up libonig5:amd64 (6.9.8-1) ...
+#20 4.747 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
+#20 4.779 Setting up jq (1.6-2.1+deb12u3) ...
+#20 4.808 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#20 DONE 5.0s
+
+#21 [tidb1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#21 0.536 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#21 0.549 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#21 0.549 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#21 0.631 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#21 0.787 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#21 0.788 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#21 1.966 Fetched 9429 kB in 1s (6584 kB/s)
+#21 1.966 Reading package lists...
+#21 2.678 Reading package lists...
+#21 3.356 Building dependency tree...
+#21 3.542 Reading state information...
+#21 3.754 The following additional packages will be installed:
+#21 3.754   libconfig-inifiles-perl libedit2 libgdbm-compat4 libgdbm6 libjq1 libmariadb3
+#21 3.754   libncurses6 libonig5 libperl5.36 mariadb-client mariadb-client-core
+#21 3.754   mariadb-common mysql-common perl perl-modules-5.36
+#21 3.755 Suggested packages:
+#21 3.755   gdbm-l10n perl-doc libterm-readline-gnu-perl | libterm-readline-perl-perl
+#21 3.755   make libtap-harness-archive-perl
+#21 3.755 Recommended packages:
+#21 3.755   libgpm2 libdbd-mariadb-perl | libdbd-mysql-perl libdbi-perl
+#21 3.755   libterm-readkey-perl netbase
+#21 3.870 The following NEW packages will be installed:
+#21 3.870   default-mysql-client jq libconfig-inifiles-perl libedit2 libfuse2
+#21 3.871   libgdbm-compat4 libgdbm6 libjq1 libmariadb3 libncurses6 libnfs13 libonig5
+#21 3.871   libperl5.36 mariadb-client mariadb-client-core mariadb-common mysql-common
+#21 3.871   netcat-openbsd perl perl-modules-5.36
+#21 3.897 0 upgraded, 20 newly installed, 0 to remove and 16 not upgraded.
+#21 3.897 Need to get 12.3 MB of archives.
+#21 3.897 After this operation, 132 MB of additional disk space will be used.
+#21 3.897 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#21 3.964 Get:2 http://deb.debian.org/debian bookworm/main amd64 libgdbm6 amd64 1.23-3 [72.2 kB]
+#21 3.965 Get:3 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+#21 3.966 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+#21 4.000 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+#21 4.001 Get:6 http://deb.debian.org/debian bookworm/main amd64 libconfig-inifiles-perl all 3.000003-2+deb12u1 [46.0 kB]
+#21 4.002 Get:7 http://deb.debian.org/debian bookworm/main amd64 mysql-common all 5.8+1.1.0 [6636 B]
+#21 4.002 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 mariadb-common all 1:10.11.19-0+deb12u1 [27.6 kB]
+#21 4.002 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libmariadb3 amd64 1:10.11.19-0+deb12u1 [180 kB]
+#21 4.004 Get:10 http://deb.debian.org/debian bookworm/main amd64 libedit2 amd64 3.1-20221030-2 [93.0 kB]
+#21 4.005 Get:11 http://deb.debian.org/debian bookworm/main amd64 libncurses6 amd64 6.4-4 [103 kB]
+#21 4.007 Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 mariadb-client-core amd64 1:10.11.19-0+deb12u1 [870 kB]
+#21 4.013 Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 mariadb-client amd64 1:10.11.19-0+deb12u1 [2952 kB]
+#21 4.039 Get:14 http://deb.debian.org/debian bookworm/main amd64 default-mysql-client all 1.1.0 [2852 B]
+#21 4.043 Get:15 http://deb.debian.org/debian bookworm/main amd64 libonig5 amd64 6.9.8-1 [188 kB]
+#21 4.043 Get:16 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
+#21 4.043 Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
+#21 4.043 Get:18 http://deb.debian.org/debian bookworm/main amd64 libfuse2 amd64 2.9.9-6+b1 [119 kB]
+#21 4.043 Get:19 http://deb.debian.org/debian-security bookworm-security/main amd64 libnfs13 amd64 4.0.0-1+deb12u1 [98.5 kB]
+#21 4.044 Get:20 http://deb.debian.org/debian bookworm/main amd64 netcat-openbsd amd64 1.219-1 [41.5 kB]
+#21 4.220 debconf: delaying package configuration, since apt-utils is not installed
+#21 4.264 Fetched 12.3 MB in 0s (74.8 MB/s)
+#21 4.296 Selecting previously unselected package perl-modules-5.36.
+#21 4.296 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8195 files and directories currently installed.)
+#21 4.372 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#21 4.384 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#21 4.764 Selecting previously unselected package libgdbm6:amd64.
+#21 4.764 Preparing to unpack .../01-libgdbm6_1.23-3_amd64.deb ...
+#21 4.788 Unpacking libgdbm6:amd64 (1.23-3) ...
+#21 4.883 Selecting previously unselected package libgdbm-compat4:amd64.
+#21 4.883 Preparing to unpack .../02-libgdbm-compat4_1.23-3_amd64.deb ...
+#21 4.889 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+#21 ...
+
+#22 [tikv1 stage-1 4/6] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#22 DONE 0.1s
+
+#21 [tidb1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#21 5.051 Selecting previously unselected package libperl5.36:amd64.
+#21 5.051 Preparing to unpack .../03-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+#21 5.064 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#21 ...
+
+#23 [tikv1 stage-1 5/6] COPY entrypoint.sh /usr/local/bin/tikv-node-entrypoint.sh
+#23 DONE 0.1s
+
+#24 [tikv1 stage-1 6/6] RUN chmod 0755 /usr/local/bin/tikv-node-entrypoint.sh && fuse-nfs --help >/dev/null 2>&1 || true
+#24 DONE 0.3s
+
+#21 [tidb1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#21 5.559 Selecting previously unselected package perl.
+#21 5.561 Preparing to unpack .../04-perl_5.36.0-7+deb12u4_amd64.deb ...
+#21 5.581 Unpacking perl (5.36.0-7+deb12u4) ...
+#21 5.677 Selecting previously unselected package libconfig-inifiles-perl.
+#21 5.677 Preparing to unpack .../05-libconfig-inifiles-perl_3.000003-2+deb12u1_all.deb ...
+#21 5.694 Unpacking libconfig-inifiles-perl (3.000003-2+deb12u1) ...
+#21 5.789 Selecting previously unselected package mysql-common.
+#21 5.789 Preparing to unpack .../06-mysql-common_5.8+1.1.0_all.deb ...
+#21 5.813 Unpacking mysql-common (5.8+1.1.0) ...
+#21 5.907 Selecting previously unselected package mariadb-common.
+#21 5.907 Preparing to unpack .../07-mariadb-common_1%3a10.11.19-0+deb12u1_all.deb ...
+#21 5.924 Unpacking mariadb-common (1:10.11.19-0+deb12u1) ...
+#21 6.014 Selecting previously unselected package libmariadb3:amd64.
+#21 6.014 Preparing to unpack .../08-libmariadb3_1%3a10.11.19-0+deb12u1_amd64.deb ...
+#21 6.020 Unpacking libmariadb3:amd64 (1:10.11.19-0+deb12u1) ...
+#21 6.128 Selecting previously unselected package libedit2:amd64.
+#21 6.130 Preparing to unpack .../09-libedit2_3.1-20221030-2_amd64.deb ...
+#21 6.142 Unpacking libedit2:amd64 (3.1-20221030-2) ...
+#21 6.230 Selecting previously unselected package libncurses6:amd64.
+#21 6.231 Preparing to unpack .../10-libncurses6_6.4-4_amd64.deb ...
+#21 6.241 Unpacking libncurses6:amd64 (6.4-4) ...
+#21 6.320 Selecting previously unselected package mariadb-client-core.
+#21 6.320 Preparing to unpack .../11-mariadb-client-core_1%3a10.11.19-0+deb12u1_amd64.deb ...
+#21 6.329 Unpacking mariadb-client-core (1:10.11.19-0+deb12u1) ...
+#21 ...
+
+#25 [tikv1] exporting to image
+#25 exporting layers 0.6s done
+#25 exporting manifest sha256:25129206b284228d25e316bdd2f5b0be421b8327855f3029b18d686f7a5d8334 0.0s done
+#25 exporting config sha256:06f3e75748a4f3c2576a1605bce50dda64f5f563ab0a561655f46d1d44273b01 0.0s done
+#25 exporting attestation manifest sha256:eef5d1376c0512e62a53fe39cb38b27c59b852fd8fde7699f06de69835f97d61 0.1s done
+#25 exporting manifest list sha256:307dc2bf5834096acf370b891e7d8a171435a6b934c505817e393a4787fe265e 0.0s done
+#25 naming to docker.io/library/linkedin-tidb-tikv-node:a150e456-2bf78243efca done
+#25 unpacking to docker.io/library/linkedin-tidb-tikv-node:a150e456-2bf78243efca 0.2s done
+#25 DONE 0.9s
+
+#21 [tidb1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#21 6.501 Selecting previously unselected package mariadb-client.
+#21 6.502 Preparing to unpack .../12-mariadb-client_1%3a10.11.19-0+deb12u1_amd64.deb ...
+#21 6.509 Unpacking mariadb-client (1:10.11.19-0+deb12u1) ...
+#21 ...
+
+#26 [tikv1] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#21 [tidb1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#21 6.831 Selecting previously unselected package default-mysql-client.
+#21 6.831 Preparing to unpack .../13-default-mysql-client_1.1.0_all.deb ...
+#21 6.837 Unpacking default-mysql-client (1.1.0) ...
+#21 6.889 Selecting previously unselected package libonig5:amd64.
+#21 6.891 Preparing to unpack .../14-libonig5_6.9.8-1_amd64.deb ...
+#21 6.897 Unpacking libonig5:amd64 (6.9.8-1) ...
+#21 6.964 Selecting previously unselected package libjq1:amd64.
+#21 6.966 Preparing to unpack .../15-libjq1_1.6-2.1+deb12u3_amd64.deb ...
+#21 6.972 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) ...
+#21 7.028 Selecting previously unselected package jq.
+#21 7.030 Preparing to unpack .../16-jq_1.6-2.1+deb12u3_amd64.deb ...
+#21 7.036 Unpacking jq (1.6-2.1+deb12u3) ...
+#21 7.100 Selecting previously unselected package libfuse2:amd64.
+#21 7.100 Preparing to unpack .../17-libfuse2_2.9.9-6+b1_amd64.deb ...
+#21 7.106 Unpacking libfuse2:amd64 (2.9.9-6+b1) ...
+#21 7.174 Selecting previously unselected package libnfs13:amd64.
+#21 7.174 Preparing to unpack .../18-libnfs13_4.0.0-1+deb12u1_amd64.deb ...
+#21 7.181 Unpacking libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#21 7.242 Selecting previously unselected package netcat-openbsd.
+#21 7.242 Preparing to unpack .../19-netcat-openbsd_1.219-1_amd64.deb ...
+#21 7.249 Unpacking netcat-openbsd (1.219-1) ...
+#21 7.310 Setting up libconfig-inifiles-perl (3.000003-2+deb12u1) ...
+#21 7.331 Setting up mysql-common (5.8+1.1.0) ...
+#21 7.376 update-alternatives: using /etc/mysql/my.cnf.fallback to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+#21 7.389 Setting up libedit2:amd64 (3.1-20221030-2) ...
+#21 7.409 Setting up netcat-openbsd (1.219-1) ...
+#21 7.425 update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+#21 7.425 update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#21 7.425 update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#21 7.438 Setting up libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#21 7.457 Setting up libfuse2:amd64 (2.9.9-6+b1) ...
+#21 7.478 Setting up mariadb-common (1:10.11.19-0+deb12u1) ...
+#21 7.500 update-alternatives: using /etc/mysql/mariadb.cnf to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+#21 7.514 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#21 7.534 Setting up libncurses6:amd64 (6.4-4) ...
+#21 7.554 Setting up libmariadb3:amd64 (1:10.11.19-0+deb12u1) ...
+#21 7.572 Setting up libonig5:amd64 (6.9.8-1) ...
+#21 7.592 Setting up libgdbm6:amd64 (1.23-3) ...
+#21 7.611 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
+#21 7.630 Setting up mariadb-client-core (1:10.11.19-0+deb12u1) ...
+#21 7.650 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+#21 7.668 Setting up jq (1.6-2.1+deb12u3) ...
+#21 7.687 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#21 7.705 Setting up perl (5.36.0-7+deb12u4) ...
+#21 7.738 Setting up mariadb-client (1:10.11.19-0+deb12u1) ...
+#21 7.777 Setting up default-mysql-client (1.1.0) ...
+#21 7.796 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#21 DONE 8.1s
+
+#27 [tidb1 stage-1 4/6] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#27 DONE 0.1s
+
+#28 [tidb1 stage-1 5/6] COPY entrypoint.sh /usr/local/bin/tidb-node-entrypoint.sh
+#28 DONE 0.1s
+
+#29 [tidb1 stage-1 6/6] RUN chmod 0755 /usr/local/bin/tidb-node-entrypoint.sh
+#29 DONE 0.3s
+
+#30 [tidb1] exporting to image
+#30 exporting layers 5.8s done
+#30 exporting manifest sha256:e3bf8a01f3458d845535fda8fd709ae8e61c4380002c3fd8d0a3a38dd0829843 0.0s done
+#30 exporting config sha256:7cc26a33451682e577ae1329b4c8d10d7341f191abb7ae31bfad3a7cc9a83daf 0.0s done
+#30 exporting attestation manifest sha256:2afb74445adc1ded698874df1904671742b7aa135605795ae28582cddd91ec90 0.0s done
+#30 exporting manifest list sha256:7a8f39aca21b0bd3ca9964e1bc1c89b5d4fdc5c7c39d3282048b6748a5a1deea
+#30 exporting manifest list sha256:7a8f39aca21b0bd3ca9964e1bc1c89b5d4fdc5c7c39d3282048b6748a5a1deea 0.0s done
+#30 naming to docker.io/library/linkedin-tidb-tidb-node:f43a1332-9ee2bc93e8fe done
+#30 unpacking to docker.io/library/linkedin-tidb-tidb-node:f43a1332-9ee2bc93e8fe
+#30 unpacking to docker.io/library/linkedin-tidb-tidb-node:f43a1332-9ee2bc93e8fe 1.1s done
+#30 DONE 7.1s
+
+#31 [tidb1] resolving provenance for metadata file
+#31 DONE 0.0s
+ linkedin-tidb-tikv-node:a150e456-2bf78243efca  Built
+ linkedin-tidb-tidb-node:f43a1332-9ee2bc93e8fe  Built

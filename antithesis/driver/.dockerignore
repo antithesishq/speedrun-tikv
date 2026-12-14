@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!pyproject.toml
+!entrypoint.sh
+!first_start_workload
+!serial_driver_wait
+!tidb_driver/**
+tidb_driver/**/__pycache__

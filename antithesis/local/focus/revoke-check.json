@@ -1,0 +1,5 @@
+{
+  "description": "local check of Guarantee 1's revoke check: security rules weighted up, more direct targets",
+  "weights": {"sec_access": 20, "sec_grant": 6, "sec_revoke": 6, "sec_drop_user": 3, "sec_create_user": 3, "sec_role": 3, "tidb_restart": 0},
+  "probabilities": {"target.direct": 0.6, "sec.probe_revoked": 0.5}
+}

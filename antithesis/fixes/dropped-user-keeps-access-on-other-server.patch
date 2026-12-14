@@ -1,0 +1,98 @@
+--- a/pkg/domain/domain.go
++++ b/pkg/domain/domain.go
+@@ -1963,16 +1963,20 @@
+ 		return err
+ 	}
+ 	do.privHandle = privileges.NewHandle(do.SysSessionPool())
+-	if err := do.privHandle.UpdateAll(); err != nil {
+-		return errors.Trace(err)
+-	}
+ 
++	// Start watching before the initial full load. A privilege change is committed
++	// before its etcd notification is written, so every change is then either seen by
++	// the load below or delivered by the watch. Watching only after the load loses
++	// any notification written while the load runs (for example, right after a restart).
+ 	var watchCh clientv3.WatchChan
+ 	duration := 5 * time.Minute
+ 	if do.etcdClient != nil {
+-		watchCh = do.etcdClient.Watch(do.ctx, privilegeKey)
++		watchCh = do.watchPrivilege()
+ 		duration = 10 * time.Minute
+ 	}
++	if err := do.privHandle.UpdateAll(); err != nil {
++		return errors.Trace(err)
++	}
+ 
+ 	do.wg.Run(func() {
+ 		defer func() {
+@@ -1981,8 +1985,15 @@
+ 		defer util.Recover(metrics.LabelDomain, "loadPrivilegeInLoop", nil, false)
+ 
+ 		var count int
++		reloadFailed := false
+ 		for {
+ 			var event PrivilegeEvent
++			wait := duration
++			if reloadFailed {
++				// The last reload failed: the cache may be missing a change that was
++				// already notified, and no new notification will repeat it. Retry soon.
++				wait = privilegeReloadRetryInterval
++			}
+ 			select {
+ 			case <-do.exit:
+ 				return
+@@ -1994,15 +2005,17 @@
+ 				} else {
+ 					if do.ctx.Err() == nil {
+ 						logutil.BgLogger().Warn("load privilege loop watch channel closed")
+-						watchCh = do.etcdClient.Watch(do.ctx, privilegeKey)
+ 						count++
+ 						if count > 10 {
+ 							time.Sleep(time.Duration(count) * time.Second)
+ 						}
+-						continue
++						watchCh = do.watchPrivilege()
++						// Notifications written while no watch was open are not replayed:
++						// reload everything once the new watch is in place.
++						event.All = true
+ 					}
+ 				}
+-			case <-time.After(duration):
++			case <-time.After(wait):
+ 				event.All = true
+ 				event = do.batchReadMoreData(watchCh, event)
+ 			}
+@@ -2014,6 +2027,7 @@
+ 
+ 			err := privReloadEvent(do.privHandle, &event)
+ 			metrics.LoadPrivilegeCounter.WithLabelValues(metrics.RetLabel(err)).Inc()
++			reloadFailed = err != nil
+ 			if err != nil {
+ 				logutil.BgLogger().Warn("load privilege failed", zap.Error(err))
+ 			}
+@@ -2022,6 +2036,25 @@
+ 	return nil
+ }
+ 
++const privilegeReloadRetryInterval = time.Second
++
++// watchPrivilege opens the watch on the privilege key. The watch starts right after
++// the key's current revision, read first, so that it does not depend on when the
++// asynchronous watch request reaches etcd. It requires an etcd leader, so a watch
++// served by a member cut off from the leader is cancelled (and then re-opened with a
++// full reload) instead of silently delivering nothing.
++func (do *Domain) watchPrivilege() clientv3.WatchChan {
++	ctx := clientv3.WithRequireLeader(do.ctx)
++	getCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
++	resp, err := do.etcdClient.Get(getCtx, privilegeKey)
++	cancel()
++	if err != nil {
++		logutil.BgLogger().Warn("get privilege key revision failed, watch from now", zap.Error(err))
++		return do.etcdClient.Watch(ctx, privilegeKey)
++	}
++	return do.etcdClient.Watch(ctx, privilegeKey, clientv3.WithRev(resp.Header.Revision+1))
++}
++
+ func privReloadEvent(h *privileges.Handle, event *PrivilegeEvent) (err error) {
+ 	if !variable.AccelerateUserCreationUpdate.Load() || event.All {
+ 		return h.UpdateAll()

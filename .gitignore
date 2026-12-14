@@ -1,0 +1,9 @@
+# Upstream TiDB/TiKV/PD source clones (rebuilt from the pinned commits in the report's Builds appendix)
+/src/
+# Local docker-compose run logs (3.6 GB)
+/antithesis/scratchbook/logs/local-runs/
+# Raw logs over GitHub's size limit: committed gzipped as *.txt.gz
+/antithesis/scratchbook/logs/kb3-timeline-148.txt
+/antithesis/scratchbook/logs/rca-dropped-user/Bt.txt
+__pycache__/
+*.pyc

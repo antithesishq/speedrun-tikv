@@ -1,0 +1,489 @@
+{"event":"property","property_id":"1ea488bbfbf3331fc8687430e90262fb","name":"No Antithesis errors"}
+{"event":"property","property_id":"7b0742317b22d173e73633cf341e645a","name":"Never: Invalid commands found"}
+{"event":"property","property_id":"c4386cb75c3a5407227cac7868a1249d","name":"Peak memory usage"}
+{"event":"sample","property_id":"c4386cb75c3a5407227cac7868a1249d","kind":"example","input_hash":"2105658041223716643","vtime":5.869454049505293}
+{"event":"property","property_id":"f97736702cf9edf747b7eb46feb80ae8","name":"Antithesis SDK version is supported: Language name: Go, sdk version: 0.9.0"}
+{"event":"sample","property_id":"f97736702cf9edf747b7eb46feb80ae8","kind":"example","input_hash":"-2646365713597264231","vtime":6.765790947014466}
+{"event":"property","property_id":"c6f964d74a977b187e6b0ceb163e527b","name":"Antithesis SDK version is supported: Language name: Python, sdk version: 0.4.1"}
+{"event":"sample","property_id":"c6f964d74a977b187e6b0ceb163e527b","kind":"example","input_hash":"-7124222016531218506","vtime":7.201201328076422}
+{"event":"property","property_id":"b9670c04ff0b861398a3ff872c32cd99","name":"Reachability assertions: the workload starts"}
+{"event":"property","property_id":"a94d805f2fba1bec1ed539f47a35904c","name":"Always assertions: transaction commits within 300 s after faults stop"}
+{"event":"property","property_id":"09072a8863a3a1e05215ef686895f181","name":"Sometimes assertions: recovery check needed more than one attempt"}
+{"event":"property","property_id":"1349b8c07e5a9fdd25541e9802d3ffa5","name":"Sometimes assertions: a kv write overlapped another write in flight"}
+{"event":"property","property_id":"2cd1763fa3cd8b87f6a361fedae3567b","name":"Sometimes assertions: recovery check started while a TiKV node was unreachable or busy"}
+{"event":"property","property_id":"34182f1353b345a2b4605274b95151e2","name":"Sometimes assertions: a transfer failed with a deadlock or lock wait timeout"}
+{"event":"property","property_id":"4a87a9c3ffde96461fcd9ddcd0be3641","name":"Sometimes assertions: a pessimistic transfer committed"}
+{"event":"property","property_id":"5a9f646cd225165927035e60b2dd26f8","name":"Sometimes assertions: a multi-row write spanning several regions was acknowledged"}
+{"event":"property","property_id":"6cf88baf64a23deda4a4b241dc3d2dfd","name":"Sometimes assertions: a kv write had an unknown outcome"}
+{"event":"property","property_id":"6db5d58572b3a6fda4ed53152fe9c686","name":"Sometimes assertions: an audit read its snapshot while transfers were in flight"}
+{"event":"property","property_id":"7467776669497ee6152552c8cf3d65db","name":"Sometimes assertions: an optimistic transfer committed"}
+{"event":"property","property_id":"76d6cefe746e54cd5236b033ce6ef626","name":"Sometimes assertions: a read returned a value whose write had an unknown outcome"}
+{"event":"property","property_id":"83911a3c4bc01a02ebfb0104e911e5bd","name":"Sometimes assertions: a SELECT FOR UPDATE NOWAIT found the account locked"}
+{"event":"property","property_id":"8fe935ca75e9e8fe3c0c328e549e8de1","name":"Sometimes assertions: a secondary-index lookup found a row"}
+{"event":"property","property_id":"9df832109f221489892c30a6eda27b64","name":"Sometimes assertions: a transfer was refused for insufficient funds"}
+{"event":"property","property_id":"a9c11f95f89de52fc864052ab62e24d0","name":"Sometimes assertions: a follower read returned the accounts"}
+{"event":"property","property_id":"ab18ad31f8d9ecca4e406eff9762592b","name":"Sometimes assertions: a stale read was refused"}
+{"event":"property","property_id":"be612899c797358dc3b2c2f964c10710","name":"Sometimes assertions: a transfer's COMMIT lost its connection (unknown outcome)"}
+{"event":"property","property_id":"c01eec368751ed24b7e745f3346754c2","name":"Sometimes assertions: a stale read (AS OF TIMESTAMP) returned the accounts"}
+{"event":"property","property_id":"c6683506414bcb8dafb936f3d581c64a","name":"Sometimes assertions: a point get returned the key's last acknowledged value"}
+{"event":"property","property_id":"c81ccd4a64794e66052e664d7a734c11","name":"Sometimes assertions: a write with a large payload was acknowledged"}
+{"event":"property","property_id":"d6ea1d032ce14b232952312481330a9e","name":"Sometimes assertions: an optimistic transfer failed at COMMIT with a write conflict"}
+{"event":"property","property_id":"e002d742e815603e945a4eaee9fca4cf","name":"Sometimes assertions: a transfer committed with async commit and 1PC off (classic 2PC)"}
+{"event":"property","property_id":"3845370731dae0a72b2e9893651f11cb","name":"Reachability assertions: NEXTVAL returned a value"}
+{"event":"property","property_id":"c2ad5afe4c7d8931f87e339ec83798bc","name":"Reachability assertions: a long transaction holds locks across rules"}
+{"event":"property","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","name":"Sometimes assertions: a long transaction could not be ended cleanly"}
+{"event":"property","property_id":"26ee80e9ba1513d96674dbd9f608c355","name":"Sometimes assertions: deleting a parent cascaded to its children"}
+{"event":"property","property_id":"2b68f6b314daf212efc01013394ca764","name":"Sometimes assertions: a range scan returned rows from several regions"}
+{"event":"property","property_id":"2f9039dd75ba792edecd74fdce47a9ff","name":"Sometimes assertions: a long transaction committed after being open over 20 s"}
+{"event":"property","property_id":"3bc91d888c1527b176e63ee7432d0e8e","name":"Sometimes assertions: a column was added"}
+{"event":"property","property_id":"4d8980bf9b38558b9f9572465dbb3f2a","name":"Sometimes assertions: a large transaction failed"}
+{"event":"property","property_id":"5010ad016cc007e916c17be45d51cb53","name":"Sometimes assertions: the TTL job had deleted expired rows"}
+{"event":"property","property_id":"5589c6b716ba6770fa74f2f2fe5be354","name":"Sometimes assertions: a column type change that needs a data reorg succeeded"}
+{"event":"property","property_id":"8246b244da058f7d243edf9b6842af95","name":"Sometimes assertions: an index was dropped"}
+{"event":"property","property_id":"872606f550cffee12d997c6810d02b30","name":"Sometimes assertions: a write to bkdb was refused while it was being restored"}
+{"event":"property","property_id":"8831cfd8bff38aa058cedc57d3b64382","name":"Sometimes assertions: a table holding rows was dropped"}
+{"event":"property","property_id":"9ff56622962c1d2a892a0b8be7ce6975","name":"Sometimes assertions: a transaction rolled back to a savepoint and committed"}
+{"event":"property","property_id":"a24fc524aa87060c5c6f3f77b660e605","name":"Sometimes assertions: a partitioned table was created"}
+{"event":"property","property_id":"a4416be7f95995fa4d40b785aa936864","name":"Sometimes assertions: an EXECUTE was served from the plan cache"}
+{"event":"property","property_id":"a4a099095c7ec314dd6657b8f9d3add1","name":"Sometimes assertions: a server handed out an AUTO_INCREMENT id lower than one another server already had"}
+{"event":"property","property_id":"ce035ed53781559bcc5d2c8e806e4253","name":"Sometimes assertions: a partition was reorganized"}
+{"event":"property","property_id":"d1b7155a052e1ecf1bff150906a44605","name":"Sometimes assertions: a dropped table was recovered"}
+{"event":"property","property_id":"db974c782935c1478c7cb75617ef8953","name":"Sometimes assertions: a child insert was refused by the foreign key"}
+{"event":"property","property_id":"db9f9987586bd3702a01ccfbf98a708b","name":"Sometimes assertions: an index was added to a table holding rows"}
+{"event":"property","property_id":"f9b80b9c77819b609129cf80cb4abaea","name":"Sometimes assertions: a large transaction (over 256 keys) committed"}
+{"event":"property","property_id":"fd702091c58e55cf8087c6d9d4eafc6e","name":"Sometimes assertions: a delete removed an existing row"}
+{"event":"property","property_id":"05bd284edac9fcd687eedfff436c60d9","name":"Reachability assertions: FLUSH PRIVILEGES ran"}
+{"event":"property","property_id":"1c8c04d981cc4b8beb6788f913db574f","name":"Reachability assertions: tidb_gc_life_time was changed"}
+{"event":"property","property_id":"2ea0d8059c68b7d99903381e10ba7ae7","name":"Reachability assertions: ANALYZE TABLE completed"}
+{"event":"property","property_id":"8a9ce4f2463f68c16e4164304268e2fe","name":"Reachability assertions: SHOW GRANTS listed a workload user's grants"}
+{"event":"property","property_id":"e0353b9f5730598eff9a21b247f1deb4","name":"Reachability assertions: a misc DDL statement succeeded"}
+{"event":"property","property_id":"0742659118ee5944b807c3b26c399af7","name":"Sometimes assertions: an evict-leader scheduler was added for a store"}
+{"event":"property","property_id":"0db9cd3fb0f794b1e5ca942b3c921f74","name":"Sometimes assertions: an insert fell outside every RANGE partition"}
+{"event":"property","property_id":"115e552979dc4c9765633ea0fd801157","name":"Sometimes assertions: a statement was allowed on a server other than the one that ran the GRANT"}
+{"event":"property","property_id":"1393046fdd459eb2d7af6d7fa9bff5ed","name":"Sometimes assertions: a statement was denied on a server other than the one that ran the REVOKE"}
+{"event":"property","property_id":"1cfdafafdb867f17525a7b8a1a11e8a5","name":"Sometimes assertions: a TiKV store held no region leaders"}
+{"event":"property","property_id":"237007cbe309b267d1823af297847b60","name":"Sometimes assertions: a TiKV setting was changed online"}
+{"event":"property","property_id":"252b15fc9672ca5374f129627888725a","name":"Sometimes assertions: ADMIN CHECK TABLE passed on a table with indexes"}
+{"event":"property","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","name":"Sometimes assertions: a full backup failed"}
+{"event":"property","property_id":"36fce586488769839be9e6891f854b36","name":"Sometimes assertions: REVOKE ALL PRIVILEGES succeeded"}
+{"event":"property","property_id":"37c47a4d1218ac312df4e85c3fbb2ae9","name":"Sometimes assertions: a statement was allowed through a role"}
+{"event":"property","property_id":"37ceee783e14a93e102f940704d7b2e1","name":"Sometimes assertions: a stopped log backup was started again"}
+{"event":"property","property_id":"395265028228af27f4f8003b8f0e83f9","name":"Sometimes assertions: DML succeeded while a DDL job was running"}
+{"event":"property","property_id":"3b25369a3359135a9764242c181dc457","name":"Sometimes assertions: a workload user was created"}
+{"event":"property","property_id":"3f051a050aaf3edae99c1e3ad5135bbc","name":"Sometimes assertions: KILL of a session on another TiDB server succeeded"}
+{"event":"property","property_id":"4403c8fe9206f7486a79b44b7957e9a9","name":"Sometimes assertions: a role held by a user was dropped"}
+{"event":"property","property_id":"460463a60cb8648fcede07a594921c4d","name":"Sometimes assertions: a TiDB server accepted SHUTDOWN for a rolling restart"}
+{"event":"property","property_id":"46526ed9c1dbf65636259d12731f4893","name":"Sometimes assertions: a role was granted to a user and made a default role"}
+{"event":"property","property_id":"535c51d4176c92b94ea2263368fea1f8","name":"Sometimes assertions: an account was locked"}
+{"event":"property","property_id":"5934c4294f6cfdd86cc1cd2c70eaca7e","name":"Sometimes assertions: a running DDL job was cancelled"}
+{"event":"property","property_id":"599093b09b584f11a4dfe429cb3cb2b1","name":"Sometimes assertions: a login was refused for a dropped or locked user"}
+{"event":"property","property_id":"668a1f33a9efd2915a3f6d284ff0d9f0","name":"Sometimes assertions: a GRANT succeeded on one TiDB server, chosen directly"}
+{"event":"property","property_id":"71f237960529048c32711219066dddae","name":"Sometimes assertions: a user was renamed"}
+{"event":"property","property_id":"7703e6cacab1f1ee211f62c4d0f5dd09","name":"Sometimes assertions: a user's password was changed"}
+{"event":"property","property_id":"7a122760bf92ca0edc4c78db33d7d637","name":"Sometimes assertions: a restore failed"}
+{"event":"property","property_id":"7cf578184a9382f885ef43d558beefb9","name":"Sometimes assertions: PD accepted a transfer-leader operator"}
+{"event":"property","property_id":"8e6ffebea7ff6122ad61ee60f29dee17","name":"Sometimes assertions: log backup was paused and then resumed"}
+{"event":"property","property_id":"8fb2708dc001e74519bf9996948d8d6c","name":"Sometimes assertions: a br log command failed"}
+{"event":"property","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","name":"Sometimes assertions: PD accepted a split-region or merge-region operator"}
+{"event":"property","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","name":"Sometimes assertions: a scheduler the operator added was removed"}
+{"event":"property","property_id":"b5a84b9b07c84bacc24e2cfca0e6ea99","name":"Sometimes assertions: a workload user's statement was allowed"}
+{"event":"property","property_id":"c2c1926bc7ea928a29c4cef96c306aaa","name":"Sometimes assertions: bkdb was restored from a full backup"}
+{"event":"property","property_id":"c61c25ca07531e644b156715f6baa51c","name":"Sometimes assertions: a workload user's statement was denied"}
+{"event":"property","property_id":"cfd62537bb0df5c37f927332f60848f2","name":"Sometimes assertions: DML hit a schema-changed error during concurrent DDL"}
+{"event":"property","property_id":"d6d3cf4ab973f34cfc85863cd29ec667","name":"Sometimes assertions: a workload user with privileges was dropped"}
+{"event":"property","property_id":"d942c2f5fb6ad10bcb72a61180d3ad7c","name":"Sometimes assertions: PD reported a TiKV store that was not Up"}
+{"event":"property","property_id":"dfe2e40cd318599028f4b7a9dc559129","name":"Sometimes assertions: a balance scheduler was paused"}
+{"event":"property","property_id":"e0a90a88e7acb2551a6174c47a329442","name":"Sometimes assertions: PD leadership was handed over by the operator"}
+{"event":"property","property_id":"e6b0887a435e2826105c82b17b6b17e1","name":"Sometimes assertions: SPLIT TABLE created new regions"}
+{"event":"property","property_id":"e7398da28a8261bd290206d44549f366","name":"Sometimes assertions: a REVOKE of a held privilege succeeded"}
+{"event":"property","property_id":"f42700d99b84fa91c568bc2a6ef318f9","name":"Sometimes assertions: PD's schedule config was changed and later restored"}
+{"event":"property","property_id":"f7aeb5c8c35e4ca9d79c304c8d82ce67","name":"Sometimes assertions: a full backup to the NFS backup export completed"}
+{"event":"property","property_id":"f7b5100e5499d4e4a2736d72df925687","name":"Sometimes assertions: a partition holding rows was dropped or truncated"}
+{"event":"property","property_id":"ffaccfc4a887e7b283115f3d90be25ce","name":"Sometimes assertions: an existing session of a dropped user was refused"}
+{"event":"property","property_id":"56b0358d3246d2df435d0840cce295db","name":"Always: Commands finish with zero exit code: main/first_start_workload"}
+{"event":"sample","property_id":"56b0358d3246d2df435d0840cce295db","kind":"example","input_hash":"-4770256921979105562","vtime":36.767494834028184}
+{"event":"sample","property_id":"b9670c04ff0b861398a3ff872c32cd99","kind":"example","input_hash":"-4770256921979105562","vtime":36.86174148041755}
+{"event":"verdict","property_id":"b9670c04ff0b861398a3ff872c32cd99","verdict":"passed","name":"Reachability assertions: the workload starts"}
+{"event":"sample","property_id":"a94d805f2fba1bec1ed539f47a35904c","kind":"example","input_hash":"-4770256921979105562","vtime":36.87441641674377}
+{"event":"sample","property_id":"09072a8863a3a1e05215ef686895f181","kind":"counterexample","input_hash":"-4770256921979105562","vtime":36.87441819254309}
+{"event":"sample","property_id":"0db9cd3fb0f794b1e5ca942b3c921f74","kind":"counterexample","input_hash":"-4770256921979105562","vtime":36.89475197298452}
+{"event":"sample","property_id":"2cd1763fa3cd8b87f6a361fedae3567b","kind":"counterexample","input_hash":"-4770256921979105562","vtime":36.87443232862279}
+{"event":"sample","property_id":"395265028228af27f4f8003b8f0e83f9","kind":"counterexample","input_hash":"-4770256921979105562","vtime":36.894729058491066}
+{"event":"sample","property_id":"cfd62537bb0df5c37f927332f60848f2","kind":"counterexample","input_hash":"-4770256921979105562","vtime":36.89472333993763}
+{"event":"sample","property_id":"460463a60cb8648fcede07a594921c4d","kind":"example","input_hash":"-6836770307895114593","vtime":36.910247564082965}
+{"event":"verdict","property_id":"460463a60cb8648fcede07a594921c4d","verdict":"passed","name":"Sometimes assertions: a TiDB server accepted SHUTDOWN for a rolling restart"}
+{"event":"sample","property_id":"a4416be7f95995fa4d40b785aa936864","kind":"counterexample","input_hash":"5806233161703570582","vtime":36.90001936047338}
+{"event":"sample","property_id":"115e552979dc4c9765633ea0fd801157","kind":"counterexample","input_hash":"-6836770307895114593","vtime":37.014254944399}
+{"event":"sample","property_id":"1393046fdd459eb2d7af6d7fa9bff5ed","kind":"counterexample","input_hash":"-6836770307895114593","vtime":37.01419922313653}
+{"event":"sample","property_id":"37c47a4d1218ac312df4e85c3fbb2ae9","kind":"counterexample","input_hash":"-6836770307895114593","vtime":37.01432284526527}
+{"event":"sample","property_id":"599093b09b584f11a4dfe429cb3cb2b1","kind":"counterexample","input_hash":"-6836770307895114593","vtime":37.01430018688552}
+{"event":"sample","property_id":"b5a84b9b07c84bacc24e2cfca0e6ea99","kind":"counterexample","input_hash":"-6836770307895114593","vtime":37.014345607720315}
+{"event":"sample","property_id":"c61c25ca07531e644b156715f6baa51c","kind":"example","input_hash":"-6836770307895114593","vtime":37.014350653393194}
+{"event":"sample","property_id":"ffaccfc4a887e7b283115f3d90be25ce","kind":"counterexample","input_hash":"-6836770307895114593","vtime":37.01427756086923}
+{"event":"verdict","property_id":"c61c25ca07531e644b156715f6baa51c","verdict":"passed","name":"Sometimes assertions: a workload user's statement was denied"}
+{"event":"sample","property_id":"c2ad5afe4c7d8931f87e339ec83798bc","kind":"example","input_hash":"982930626514163280","vtime":36.90206013759598}
+{"event":"verdict","property_id":"c2ad5afe4c7d8931f87e339ec83798bc","verdict":"passed","name":"Reachability assertions: a long transaction holds locks across rules"}
+{"event":"sample","property_id":"3b25369a3359135a9764242c181dc457","kind":"counterexample","input_hash":"-7619278293015651418","vtime":36.907538233324885}
+{"event":"sample","property_id":"6db5d58572b3a6fda4ed53152fe9c686","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.892783746356145}
+{"event":"sample","property_id":"a9c11f95f89de52fc864052ab62e24d0","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.892857279861346}
+{"event":"sample","property_id":"ab18ad31f8d9ecca4e406eff9762592b","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.89288191078231}
+{"event":"sample","property_id":"c01eec368751ed24b7e745f3346754c2","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.892832591198385}
+{"event":"sample","property_id":"2b68f6b314daf212efc01013394ca764","kind":"counterexample","input_hash":"982930626514163280","vtime":36.90936122322455}
+{"event":"sample","property_id":"76d6cefe746e54cd5236b033ce6ef626","kind":"counterexample","input_hash":"982930626514163280","vtime":36.909179331269115}
+{"event":"sample","property_id":"8fe935ca75e9e8fe3c0c328e549e8de1","kind":"counterexample","input_hash":"982930626514163280","vtime":36.90933295642026}
+{"event":"sample","property_id":"c6683506414bcb8dafb936f3d581c64a","kind":"counterexample","input_hash":"982930626514163280","vtime":36.90930495224893}
+{"event":"sample","property_id":"c61c25ca07531e644b156715f6baa51c","kind":"counterexample","input_hash":"1272185047931392282","vtime":36.90312783443369}
+{"event":"sample","property_id":"0742659118ee5944b807c3b26c399af7","kind":"example","input_hash":"-6395001965309456480","vtime":36.89099069684744}
+{"event":"sample","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","kind":"counterexample","input_hash":"-6395001965309456480","vtime":36.891014063498005}
+{"event":"sample","property_id":"dfe2e40cd318599028f4b7a9dc559129","kind":"counterexample","input_hash":"-6395001965309456480","vtime":36.89103735401295}
+{"event":"verdict","property_id":"0742659118ee5944b807c3b26c399af7","verdict":"passed","name":"Sometimes assertions: an evict-leader scheduler was added for a store"}
+{"event":"sample","property_id":"668a1f33a9efd2915a3f6d284ff0d9f0","kind":"example","input_hash":"982930626514163280","vtime":36.9194450546056}
+{"event":"verdict","property_id":"668a1f33a9efd2915a3f6d284ff0d9f0","verdict":"passed","name":"Sometimes assertions: a GRANT succeeded on one TiDB server, chosen directly"}
+{"event":"sample","property_id":"1cfdafafdb867f17525a7b8a1a11e8a5","kind":"counterexample","input_hash":"-7865736065916684842","vtime":36.883647030452266}
+{"event":"sample","property_id":"d942c2f5fb6ad10bcb72a61180d3ad7c","kind":"counterexample","input_hash":"-7865736065916684842","vtime":36.883506767684594}
+{"event":"sample","property_id":"872606f550cffee12d997c6810d02b30","kind":"counterexample","input_hash":"-7855959592952267305","vtime":36.903551686089486}
+{"event":"sample","property_id":"1349b8c07e5a9fdd25541e9802d3ffa5","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.113412542967126}
+{"event":"sample","property_id":"5a9f646cd225165927035e60b2dd26f8","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.11334897461347}
+{"event":"sample","property_id":"6cf88baf64a23deda4a4b241dc3d2dfd","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.1134065608494}
+{"event":"sample","property_id":"c81ccd4a64794e66052e664d7a734c11","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.113378225592896}
+{"event":"sample","property_id":"6db5d58572b3a6fda4ed53152fe9c686","kind":"example","input_hash":"5475467545692055936","vtime":36.90969422087073}
+{"event":"sample","property_id":"a9c11f95f89de52fc864052ab62e24d0","kind":"example","input_hash":"5475467545692055936","vtime":36.90976430242881}
+{"event":"verdict","property_id":"6db5d58572b3a6fda4ed53152fe9c686","verdict":"passed","name":"Sometimes assertions: an audit read its snapshot while transfers were in flight"}
+{"event":"verdict","property_id":"a9c11f95f89de52fc864052ab62e24d0","verdict":"passed","name":"Sometimes assertions: a follower read returned the accounts"}
+{"event":"sample","property_id":"34182f1353b345a2b4605274b95151e2","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.117789161391556}
+{"event":"sample","property_id":"4a87a9c3ffde96461fcd9ddcd0be3641","kind":"example","input_hash":"7307253280649215007","vtime":37.117707489058375}
+{"event":"sample","property_id":"7467776669497ee6152552c8cf3d65db","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.11773467226885}
+{"event":"sample","property_id":"83911a3c4bc01a02ebfb0104e911e5bd","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.11779516865499}
+{"event":"sample","property_id":"9df832109f221489892c30a6eda27b64","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.11780040967278}
+{"event":"sample","property_id":"be612899c797358dc3b2c2f964c10710","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.11841912637465}
+{"event":"sample","property_id":"d6ea1d032ce14b232952312481330a9e","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.117761828470975}
+{"event":"sample","property_id":"e002d742e815603e945a4eaee9fca4cf","kind":"counterexample","input_hash":"7307253280649215007","vtime":37.11842585611157}
+{"event":"verdict","property_id":"4a87a9c3ffde96461fcd9ddcd0be3641","verdict":"passed","name":"Sometimes assertions: a pessimistic transfer committed"}
+{"event":"sample","property_id":"e0353b9f5730598eff9a21b247f1deb4","kind":"example","input_hash":"5349783868153039626","vtime":36.90268870466389}
+{"event":"verdict","property_id":"e0353b9f5730598eff9a21b247f1deb4","verdict":"passed","name":"Reachability assertions: a misc DDL statement succeeded"}
+{"event":"sample","property_id":"36fce586488769839be9e6891f854b36","kind":"counterexample","input_hash":"-6198268658778083851","vtime":36.92202619765885}
+{"event":"sample","property_id":"e7398da28a8261bd290206d44549f366","kind":"example","input_hash":"-6198268658778083851","vtime":36.922009461093694}
+{"event":"verdict","property_id":"e7398da28a8261bd290206d44549f366","verdict":"passed","name":"Sometimes assertions: a REVOKE of a held privilege succeeded"}
+{"event":"sample","property_id":"9ff56622962c1d2a892a0b8be7ce6975","kind":"example","input_hash":"982930626514163280","vtime":36.94199998350814}
+{"event":"sample","property_id":"b5a84b9b07c84bacc24e2cfca0e6ea99","kind":"example","input_hash":"4236295016371366390","vtime":36.906949089607224}
+{"event":"verdict","property_id":"9ff56622962c1d2a892a0b8be7ce6975","verdict":"passed","name":"Sometimes assertions: a transaction rolled back to a savepoint and committed"}
+{"event":"sample","property_id":"b5a84b9b07c84bacc24e2cfca0e6ea99","kind":"counterexample","input_hash":"-7865736065916684842","vtime":36.89499572687782}
+{"event":"verdict","property_id":"b5a84b9b07c84bacc24e2cfca0e6ea99","verdict":"passed","name":"Sometimes assertions: a workload user's statement was allowed"}
+{"event":"sample","property_id":"fd702091c58e55cf8087c6d9d4eafc6e","kind":"counterexample","input_hash":"-2639195095499889494","vtime":37.32733648549765}
+{"event":"sample","property_id":"a4416be7f95995fa4d40b785aa936864","kind":"example","input_hash":"6935066705162392604","vtime":36.90912521048449}
+{"event":"verdict","property_id":"a4416be7f95995fa4d40b785aa936864","verdict":"passed","name":"Sometimes assertions: an EXECUTE was served from the plan cache"}
+{"event":"sample","property_id":"4403c8fe9206f7486a79b44b7957e9a9","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.92767221922986}
+{"event":"sample","property_id":"46526ed9c1dbf65636259d12731f4893","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.927636809879914}
+{"event":"sample","property_id":"5010ad016cc007e916c17be45d51cb53","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.921487600542605}
+{"event":"sample","property_id":"26ee80e9ba1513d96674dbd9f608c355","kind":"counterexample","input_hash":"6549831577883272462","vtime":37.39139383123256}
+{"event":"sample","property_id":"db974c782935c1478c7cb75617ef8953","kind":"example","input_hash":"6549831577883272462","vtime":37.39138935110532}
+{"event":"verdict","property_id":"db974c782935c1478c7cb75617ef8953","verdict":"passed","name":"Sometimes assertions: a child insert was refused by the foreign key"}
+{"event":"sample","property_id":"4a87a9c3ffde96461fcd9ddcd0be3641","kind":"counterexample","input_hash":"1054682442431138014","vtime":36.927681802539155}
+{"event":"sample","property_id":"7467776669497ee6152552c8cf3d65db","kind":"example","input_hash":"1054682442431138014","vtime":36.92770910495892}
+{"event":"sample","property_id":"1349b8c07e5a9fdd25541e9802d3ffa5","kind":"example","input_hash":"-6731361953439921653","vtime":36.904183668550104}
+{"event":"sample","property_id":"e002d742e815603e945a4eaee9fca4cf","kind":"example","input_hash":"5349783868153039626","vtime":36.90969796292484}
+{"event":"sample","property_id":"668a1f33a9efd2915a3f6d284ff0d9f0","kind":"counterexample","input_hash":"-7855959592952267305","vtime":36.92901885160245}
+{"event":"sample","property_id":"7467776669497ee6152552c8cf3d65db","kind":"counterexample","input_hash":"8499301260572286057","vtime":36.89981256844476}
+{"event":"verdict","property_id":"7467776669497ee6152552c8cf3d65db","verdict":"passed","name":"Sometimes assertions: an optimistic transfer committed"}
+{"event":"sample","property_id":"1349b8c07e5a9fdd25541e9802d3ffa5","kind":"counterexample","input_hash":"-5598256752316165887","vtime":36.910534562310204}
+{"event":"verdict","property_id":"1349b8c07e5a9fdd25541e9802d3ffa5","verdict":"passed","name":"Sometimes assertions: a kv write overlapped another write in flight"}
+{"event":"sample","property_id":"e002d742e815603e945a4eaee9fca4cf","kind":"counterexample","input_hash":"8499301260572286057","vtime":36.89989015040919}
+{"event":"verdict","property_id":"e002d742e815603e945a4eaee9fca4cf","verdict":"passed","name":"Sometimes assertions: a transfer committed with async commit and 1PC off (classic 2PC)"}
+{"event":"sample","property_id":"3b25369a3359135a9764242c181dc457","kind":"example","input_hash":"1054682442431138014","vtime":36.936897293664515}
+{"event":"sample","property_id":"7cf578184a9382f885ef43d558beefb9","kind":"counterexample","input_hash":"-6198268658778083851","vtime":36.9361013234593}
+{"event":"sample","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","kind":"counterexample","input_hash":"-6198268658778083851","vtime":36.936124791856855}
+{"event":"verdict","property_id":"3b25369a3359135a9764242c181dc457","verdict":"passed","name":"Sometimes assertions: a workload user was created"}
+{"event":"sample","property_id":"05bd284edac9fcd687eedfff436c60d9","kind":"example","input_hash":"-7610461824283817793","vtime":36.92200968670659}
+{"event":"verdict","property_id":"05bd284edac9fcd687eedfff436c60d9","verdict":"passed","name":"Reachability assertions: FLUSH PRIVILEGES ran"}
+{"event":"sample","property_id":"a4a099095c7ec314dd6657b8f9d3add1","kind":"counterexample","input_hash":"-3937447214645842198","vtime":36.90539616951719}
+{"event":"sample","property_id":"0742659118ee5944b807c3b26c399af7","kind":"counterexample","input_hash":"4808569552635687994","vtime":36.88791050715372}
+{"event":"sample","property_id":"8a9ce4f2463f68c16e4164304268e2fe","kind":"example","input_hash":"-4658440096370461016","vtime":37.08563885977492}
+{"event":"sample","property_id":"252b15fc9672ca5374f129627888725a","kind":"counterexample","input_hash":"-1668206485947505492","vtime":36.901988671626896}
+{"event":"sample","property_id":"5934c4294f6cfdd86cc1cd2c70eaca7e","kind":"counterexample","input_hash":"-1668206485947505492","vtime":36.901966591132805}
+{"event":"sample","property_id":"7cf578184a9382f885ef43d558beefb9","kind":"example","input_hash":"-6194812861276217475","vtime":36.9054891159758}
+{"event":"verdict","property_id":"8a9ce4f2463f68c16e4164304268e2fe","verdict":"passed","name":"Reachability assertions: SHOW GRANTS listed a workload user's grants"}
+{"event":"verdict","property_id":"7cf578184a9382f885ef43d558beefb9","verdict":"passed","name":"Sometimes assertions: PD accepted a transfer-leader operator"}
+{"event":"sample","property_id":"f42700d99b84fa91c568bc2a6ef318f9","kind":"counterexample","input_hash":"7730412387093986482","vtime":36.89133928343654}
+{"event":"sample","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","kind":"counterexample","input_hash":"982930626514163280","vtime":36.97156743519008}
+{"event":"sample","property_id":"2f9039dd75ba792edecd74fdce47a9ff","kind":"counterexample","input_hash":"982930626514163280","vtime":36.97153400396928}
+{"event":"sample","property_id":"5a9f646cd225165927035e60b2dd26f8","kind":"example","input_hash":"6769868022466004995","vtime":36.92710815486498}
+{"event":"sample","property_id":"c01eec368751ed24b7e745f3346754c2","kind":"example","input_hash":"7816862862033347246","vtime":36.90417251060717}
+{"event":"sample","property_id":"5a9f646cd225165927035e60b2dd26f8","kind":"counterexample","input_hash":"-31298067236496520","vtime":36.90264905500226}
+{"event":"verdict","property_id":"5a9f646cd225165927035e60b2dd26f8","verdict":"passed","name":"Sometimes assertions: a multi-row write spanning several regions was acknowledged"}
+{"event":"sample","property_id":"c01eec368751ed24b7e745f3346754c2","kind":"counterexample","input_hash":"-7340182322994435642","vtime":36.88842480722815}
+{"event":"verdict","property_id":"c01eec368751ed24b7e745f3346754c2","verdict":"passed","name":"Sometimes assertions: a stale read (AS OF TIMESTAMP) returned the accounts"}
+{"event":"sample","property_id":"71f237960529048c32711219066dddae","kind":"example","input_hash":"-7610461824283817793","vtime":36.93528918293305}
+{"event":"sample","property_id":"4d8980bf9b38558b9f9572465dbb3f2a","kind":"counterexample","input_hash":"3594010617600824125","vtime":37.31990129803307}
+{"event":"sample","property_id":"f9b80b9c77819b609129cf80cb4abaea","kind":"example","input_hash":"3594010617600824125","vtime":37.3198743595276}
+{"event":"verdict","property_id":"71f237960529048c32711219066dddae","verdict":"passed","name":"Sometimes assertions: a user was renamed"}
+{"event":"verdict","property_id":"f9b80b9c77819b609129cf80cb4abaea","verdict":"passed","name":"Sometimes assertions: a large transaction (over 256 keys) committed"}
+{"event":"sample","property_id":"d6d3cf4ab973f34cfc85863cd29ec667","kind":"example","input_hash":"-7340182322994435642","vtime":36.90258284332231}
+{"event":"verdict","property_id":"d6d3cf4ab973f34cfc85863cd29ec667","verdict":"passed","name":"Sometimes assertions: a workload user with privileges was dropped"}
+{"event":"sample","property_id":"dfe2e40cd318599028f4b7a9dc559129","kind":"example","input_hash":"-7610461824283817793","vtime":36.945153653854504}
+{"event":"sample","property_id":"dfe2e40cd318599028f4b7a9dc559129","kind":"counterexample","input_hash":"4808569552635687994","vtime":36.88795710215345}
+{"event":"verdict","property_id":"dfe2e40cd318599028f4b7a9dc559129","verdict":"passed","name":"Sometimes assertions: a balance scheduler was paused"}
+{"event":"sample","property_id":"3f051a050aaf3edae99c1e3ad5135bbc","kind":"counterexample","input_hash":"4236295016371366390","vtime":36.95527843479067}
+{"event":"sample","property_id":"535c51d4176c92b94ea2263368fea1f8","kind":"counterexample","input_hash":"4236295016371366390","vtime":36.94996678736061}
+{"event":"sample","property_id":"7703e6cacab1f1ee211f62c4d0f5dd09","kind":"counterexample","input_hash":"4236295016371366390","vtime":36.94995130808093}
+{"event":"sample","property_id":"d6ea1d032ce14b232952312481330a9e","kind":"example","input_hash":"1054682442431138014","vtime":36.966298394370824}
+{"event":"sample","property_id":"d6ea1d032ce14b232952312481330a9e","kind":"counterexample","input_hash":"6769868022466004995","vtime":36.895264874445274}
+{"event":"verdict","property_id":"d6ea1d032ce14b232952312481330a9e","verdict":"passed","name":"Sometimes assertions: an optimistic transfer failed at COMMIT with a write conflict"}
+{"event":"sample","property_id":"e0a90a88e7acb2551a6174c47a329442","kind":"example","input_hash":"-8337962849811592959","vtime":37.90533194108866}
+{"event":"verdict","property_id":"e0a90a88e7acb2551a6174c47a329442","verdict":"passed","name":"Sometimes assertions: PD leadership was handed over by the operator"}
+{"event":"sample","property_id":"237007cbe309b267d1823af297847b60","kind":"example","input_hash":"6283005046957501336","vtime":36.91535853268579}
+{"event":"verdict","property_id":"237007cbe309b267d1823af297847b60","verdict":"passed","name":"Sometimes assertions: a TiKV setting was changed online"}
+{"event":"sample","property_id":"395265028228af27f4f8003b8f0e83f9","kind":"example","input_hash":"-1668206485947505492","vtime":36.91197461192496}
+{"event":"sample","property_id":"395265028228af27f4f8003b8f0e83f9","kind":"counterexample","input_hash":"-4658440096370461016","vtime":36.88630656246096}
+{"event":"verdict","property_id":"395265028228af27f4f8003b8f0e83f9","verdict":"passed","name":"Sometimes assertions: DML succeeded while a DDL job was running"}
+{"event":"sample","property_id":"d6d3cf4ab973f34cfc85863cd29ec667","kind":"counterexample","input_hash":"2180505246602814967","vtime":36.92552889324725}
+{"event":"sample","property_id":"a24fc524aa87060c5c6f3f77b660e605","kind":"counterexample","input_hash":"-7252391824173597997","vtime":36.97402593307197}
+{"event":"sample","property_id":"3845370731dae0a72b2e9893651f11cb","kind":"example","input_hash":"2180505246602814967","vtime":36.94160413113423}
+{"event":"verdict","property_id":"3845370731dae0a72b2e9893651f11cb","verdict":"passed","name":"Reachability assertions: NEXTVAL returned a value"}
+{"event":"sample","property_id":"e7398da28a8261bd290206d44549f366","kind":"counterexample","input_hash":"5049707777125534459","vtime":36.96957218181342}
+{"event":"sample","property_id":"3bc91d888c1527b176e63ee7432d0e8e","kind":"counterexample","input_hash":"6769868022466004995","vtime":36.96746168960817}
+{"event":"sample","property_id":"5589c6b716ba6770fa74f2f2fe5be354","kind":"counterexample","input_hash":"6769868022466004995","vtime":36.96742668375373}
+{"event":"sample","property_id":"f9b80b9c77819b609129cf80cb4abaea","kind":"counterexample","input_hash":"5991910889088178718","vtime":37.12538102641702}
+{"event":"sample","property_id":"37ceee783e14a93e102f940704d7b2e1","kind":"counterexample","input_hash":"-6198268658778083851","vtime":36.998769572936}
+{"event":"sample","property_id":"8e6ffebea7ff6122ad61ee60f29dee17","kind":"counterexample","input_hash":"-6198268658778083851","vtime":36.998658013064414}
+{"event":"sample","property_id":"8fb2708dc001e74519bf9996948d8d6c","kind":"counterexample","input_hash":"-6198268658778083851","vtime":36.99878697050735}
+{"event":"sample","property_id":"db974c782935c1478c7cb75617ef8953","kind":"counterexample","input_hash":"2336866849701091132","vtime":36.943848489783704}
+{"event":"sample","property_id":"c81ccd4a64794e66052e664d7a734c11","kind":"example","input_hash":"-6395001965309456480","vtime":37.015738419489935}
+{"event":"sample","property_id":"c81ccd4a64794e66052e664d7a734c11","kind":"counterexample","input_hash":"-31298067236496520","vtime":36.9026783562731}
+{"event":"verdict","property_id":"c81ccd4a64794e66052e664d7a734c11","verdict":"passed","name":"Sometimes assertions: a write with a large payload was acknowledged"}
+{"event":"sample","property_id":"36fce586488769839be9e6891f854b36","kind":"example","input_hash":"6283005046957501336","vtime":36.97678359458223}
+{"event":"verdict","property_id":"36fce586488769839be9e6891f854b36","verdict":"passed","name":"Sometimes assertions: REVOKE ALL PRIVILEGES succeeded"}
+{"event":"sample","property_id":"2ea0d8059c68b7d99903381e10ba7ae7","kind":"example","input_hash":"4236295016371366390","vtime":37.021014789585024}
+{"event":"verdict","property_id":"2ea0d8059c68b7d99903381e10ba7ae7","verdict":"passed","name":"Reachability assertions: ANALYZE TABLE completed"}
+{"event":"sample","property_id":"e6b0887a435e2826105c82b17b6b17e1","kind":"example","input_hash":"3251036442097884470","vtime":37.817618764936924}
+{"event":"verdict","property_id":"e6b0887a435e2826105c82b17b6b17e1","verdict":"passed","name":"Sometimes assertions: SPLIT TABLE created new regions"}
+{"event":"sample","property_id":"1c8c04d981cc4b8beb6788f913db574f","kind":"example","input_hash":"6769868022466004995","vtime":37.05823669186793}
+{"event":"verdict","property_id":"1c8c04d981cc4b8beb6788f913db574f","verdict":"passed","name":"Reachability assertions: tidb_gc_life_time was changed"}
+{"event":"sample","property_id":"a24fc524aa87060c5c6f3f77b660e605","kind":"example","input_hash":"8524693992205919874","vtime":37.40757868718356}
+{"event":"verdict","property_id":"a24fc524aa87060c5c6f3f77b660e605","verdict":"passed","name":"Sometimes assertions: a partitioned table was created"}
+{"event":"sample","property_id":"3bc91d888c1527b176e63ee7432d0e8e","kind":"example","input_hash":"-7855959592952267305","vtime":37.45095275645144}
+{"event":"verdict","property_id":"3bc91d888c1527b176e63ee7432d0e8e","verdict":"passed","name":"Sometimes assertions: a column was added"}
+{"event":"sample","property_id":"8fe935ca75e9e8fe3c0c328e549e8de1","kind":"example","input_hash":"1054682442431138014","vtime":37.14252200187184}
+{"event":"sample","property_id":"8fe935ca75e9e8fe3c0c328e549e8de1","kind":"counterexample","input_hash":"-7340182322994435642","vtime":36.885017501423135}
+{"event":"verdict","property_id":"8fe935ca75e9e8fe3c0c328e549e8de1","verdict":"passed","name":"Sometimes assertions: a secondary-index lookup found a row"}
+{"event":"sample","property_id":"7703e6cacab1f1ee211f62c4d0f5dd09","kind":"example","input_hash":"-7340182322994435642","vtime":37.075348830549046}
+{"event":"verdict","property_id":"7703e6cacab1f1ee211f62c4d0f5dd09","verdict":"passed","name":"Sometimes assertions: a user's password was changed"}
+{"event":"sample","property_id":"1393046fdd459eb2d7af6d7fa9bff5ed","kind":"example","input_hash":"-7610461824283817793","vtime":37.17927957279608}
+{"event":"sample","property_id":"1393046fdd459eb2d7af6d7fa9bff5ed","kind":"counterexample","input_hash":"4028211077555602960","vtime":36.883938279002905}
+{"event":"verdict","property_id":"1393046fdd459eb2d7af6d7fa9bff5ed","verdict":"passed","name":"Sometimes assertions: a statement was denied on a server other than the one that ran the REVOKE"}
+{"event":"sample","property_id":"8831cfd8bff38aa058cedc57d3b64382","kind":"counterexample","input_hash":"5349783868153039626","vtime":37.10734381736256}
+{"event":"sample","property_id":"115e552979dc4c9765633ea0fd801157","kind":"example","input_hash":"6283005046957501336","vtime":37.184428887441754}
+{"event":"sample","property_id":"115e552979dc4c9765633ea0fd801157","kind":"counterexample","input_hash":"4028211077555602960","vtime":36.883995852200314}
+{"event":"verdict","property_id":"115e552979dc4c9765633ea0fd801157","verdict":"passed","name":"Sometimes assertions: a statement was allowed on a server other than the one that ran the GRANT"}
+{"event":"sample","property_id":"8246b244da058f7d243edf9b6842af95","kind":"counterexample","input_hash":"-3268414833902216349","vtime":37.470066770678386}
+{"event":"sample","property_id":"db9f9987586bd3702a01ccfbf98a708b","kind":"example","input_hash":"-3268414833902216349","vtime":37.470048032701015}
+{"event":"verdict","property_id":"db9f9987586bd3702a01ccfbf98a708b","verdict":"passed","name":"Sometimes assertions: an index was added to a table holding rows"}
+{"event":"sample","property_id":"a4a099095c7ec314dd6657b8f9d3add1","kind":"example","input_hash":"-1167325748032053945","vtime":37.128885644255206}
+{"event":"verdict","property_id":"a4a099095c7ec314dd6657b8f9d3add1","verdict":"passed","name":"Sometimes assertions: a server handed out an AUTO_INCREMENT id lower than one another server already had"}
+{"event":"sample","property_id":"599093b09b584f11a4dfe429cb3cb2b1","kind":"example","input_hash":"-1431696843676147419","vtime":39.60860001551919}
+{"event":"sample","property_id":"599093b09b584f11a4dfe429cb3cb2b1","kind":"counterexample","input_hash":"4028211077555602960","vtime":36.8840410457924}
+{"event":"verdict","property_id":"599093b09b584f11a4dfe429cb3cb2b1","verdict":"passed","name":"Sometimes assertions: a login was refused for a dropped or locked user"}
+{"event":"sample","property_id":"3f051a050aaf3edae99c1e3ad5135bbc","kind":"example","input_hash":"7769214144587469045","vtime":40.71824066573754}
+{"event":"verdict","property_id":"3f051a050aaf3edae99c1e3ad5135bbc","verdict":"passed","name":"Sometimes assertions: KILL of a session on another TiDB server succeeded"}
+{"event":"sample","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","kind":"example","input_hash":"6283005046957501336","vtime":37.332168399356306}
+{"event":"sample","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","kind":"counterexample","input_hash":"5856294845517751300","vtime":36.8994828267023}
+{"event":"verdict","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","verdict":"passed","name":"Sometimes assertions: PD accepted a split-region or merge-region operator"}
+{"event":"sample","property_id":"237007cbe309b267d1823af297847b60","kind":"counterexample","input_hash":"-3931752727789921050","vtime":42.90346009936184}
+{"event":"sample","property_id":"535c51d4176c92b94ea2263368fea1f8","kind":"example","input_hash":"-5630178553815848325","vtime":39.86161493649706}
+{"event":"verdict","property_id":"535c51d4176c92b94ea2263368fea1f8","verdict":"passed","name":"Sometimes assertions: an account was locked"}
+{"event":"sample","property_id":"0db9cd3fb0f794b1e5ca942b3c921f74","kind":"example","input_hash":"-381075319902201499","vtime":37.61809282749891}
+{"event":"sample","property_id":"0db9cd3fb0f794b1e5ca942b3c921f74","kind":"counterexample","input_hash":"-4658440096370461016","vtime":36.886329600121826}
+{"event":"verdict","property_id":"0db9cd3fb0f794b1e5ca942b3c921f74","verdict":"passed","name":"Sometimes assertions: an insert fell outside every RANGE partition"}
+{"event":"sample","property_id":"1cfdafafdb867f17525a7b8a1a11e8a5","kind":"example","input_hash":"-5875012625509726330","vtime":37.34837324800901}
+{"event":"verdict","property_id":"1cfdafafdb867f17525a7b8a1a11e8a5","verdict":"passed","name":"Sometimes assertions: a TiKV store held no region leaders"}
+{"event":"sample","property_id":"9df832109f221489892c30a6eda27b64","kind":"example","input_hash":"-8091524464413916807","vtime":37.66393020586111}
+{"event":"sample","property_id":"9df832109f221489892c30a6eda27b64","kind":"counterexample","input_hash":"6769868022466004995","vtime":36.89530466636643}
+{"event":"verdict","property_id":"9df832109f221489892c30a6eda27b64","verdict":"passed","name":"Sometimes assertions: a transfer was refused for insufficient funds"}
+{"event":"sample","property_id":"4d8980bf9b38558b9f9572465dbb3f2a","kind":"example","input_hash":"-7757464608494865834","vtime":47.12097570556216}
+{"event":"sample","property_id":"4d8980bf9b38558b9f9572465dbb3f2a","kind":"counterexample","input_hash":"2180505246602814967","vtime":36.98355987481773}
+{"event":"verdict","property_id":"4d8980bf9b38558b9f9572465dbb3f2a","verdict":"passed","name":"Sometimes assertions: a large transaction failed"}
+{"event":"sample","property_id":"2b68f6b314daf212efc01013394ca764","kind":"example","input_hash":"7634645621112737739","vtime":37.46018102765083}
+{"event":"sample","property_id":"2b68f6b314daf212efc01013394ca764","kind":"counterexample","input_hash":"-7340182322994435642","vtime":36.88504558755085}
+{"event":"verdict","property_id":"2b68f6b314daf212efc01013394ca764","verdict":"passed","name":"Sometimes assertions: a range scan returned rows from several regions"}
+{"event":"sample","property_id":"fd702091c58e55cf8087c6d9d4eafc6e","kind":"example","input_hash":"7634645621112737739","vtime":37.47099535912275}
+{"event":"sample","property_id":"fd702091c58e55cf8087c6d9d4eafc6e","kind":"counterexample","input_hash":"4718783284953735804","vtime":36.90379166929051}
+{"event":"verdict","property_id":"fd702091c58e55cf8087c6d9d4eafc6e","verdict":"passed","name":"Sometimes assertions: a delete removed an existing row"}
+{"event":"sample","property_id":"ab18ad31f8d9ecca4e406eff9762592b","kind":"example","input_hash":"-4146686172293808427","vtime":38.2080879569985}
+{"event":"sample","property_id":"ab18ad31f8d9ecca4e406eff9762592b","kind":"counterexample","input_hash":"-7340182322994435642","vtime":36.88847411936149}
+{"event":"verdict","property_id":"ab18ad31f8d9ecca4e406eff9762592b","verdict":"passed","name":"Sometimes assertions: a stale read was refused"}
+{"event":"sample","property_id":"8831cfd8bff38aa058cedc57d3b64382","kind":"example","input_hash":"1433461611721864463","vtime":38.18126746499911}
+{"event":"verdict","property_id":"8831cfd8bff38aa058cedc57d3b64382","verdict":"passed","name":"Sometimes assertions: a table holding rows was dropped"}
+{"event":"sample","property_id":"6cf88baf64a23deda4a4b241dc3d2dfd","kind":"example","input_hash":"4416525648969298863","vtime":46.91817220905796}
+{"event":"sample","property_id":"6cf88baf64a23deda4a4b241dc3d2dfd","kind":"counterexample","input_hash":"-31298067236496520","vtime":36.9027066975832}
+{"event":"verdict","property_id":"6cf88baf64a23deda4a4b241dc3d2dfd","verdict":"passed","name":"Sometimes assertions: a kv write had an unknown outcome"}
+{"event":"sample","property_id":"71f237960529048c32711219066dddae","kind":"counterexample","input_hash":"4074450657188138834","vtime":46.91790688340552}
+{"event":"sample","property_id":"9ff56622962c1d2a892a0b8be7ce6975","kind":"counterexample","input_hash":"-3753825473845271600","vtime":46.89805310918018}
+{"event":"sample","property_id":"be612899c797358dc3b2c2f964c10710","kind":"example","input_hash":"3444738309922444671","vtime":49.00685524195433}
+{"event":"sample","property_id":"be612899c797358dc3b2c2f964c10710","kind":"counterexample","input_hash":"6769868022466004995","vtime":36.89530991110951}
+{"event":"verdict","property_id":"be612899c797358dc3b2c2f964c10710","verdict":"passed","name":"Sometimes assertions: a transfer's COMMIT lost its connection (unknown outcome)"}
+{"event":"sample","property_id":"5589c6b716ba6770fa74f2f2fe5be354","kind":"example","input_hash":"8386240665571856070","vtime":38.307005524868146}
+{"event":"verdict","property_id":"5589c6b716ba6770fa74f2f2fe5be354","verdict":"passed","name":"Sometimes assertions: a column type change that needs a data reorg succeeded"}
+{"event":"sample","property_id":"d1b7155a052e1ecf1bff150906a44605","kind":"counterexample","input_hash":"-5843320768454937901","vtime":39.992621892597526}
+{"event":"sample","property_id":"8246b244da058f7d243edf9b6842af95","kind":"example","input_hash":"-4683966014224589280","vtime":38.4380919651594}
+{"event":"sample","property_id":"db9f9987586bd3702a01ccfbf98a708b","kind":"counterexample","input_hash":"-4683966014224589280","vtime":38.43808589247055}
+{"event":"sample","property_id":"8246b244da058f7d243edf9b6842af95","kind":"counterexample","input_hash":"-893206713927137168","vtime":37.25996548263356}
+{"event":"verdict","property_id":"8246b244da058f7d243edf9b6842af95","verdict":"passed","name":"Sometimes assertions: an index was dropped"}
+{"event":"sample","property_id":"e0a90a88e7acb2551a6174c47a329442","kind":"counterexample","input_hash":"7236327857784007557","vtime":52.669041592627764}
+{"event":"sample","property_id":"e6b0887a435e2826105c82b17b6b17e1","kind":"counterexample","input_hash":"5678462713582839611","vtime":51.90051586646587}
+{"event":"sample","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","kind":"counterexample","input_hash":"1249268360239134413","vtime":41.111554206581786}
+{"event":"sample","property_id":"f7aeb5c8c35e4ca9d79c304c8d82ce67","kind":"example","input_hash":"1249268360239134413","vtime":41.111533547518775}
+{"event":"verdict","property_id":"f7aeb5c8c35e4ca9d79c304c8d82ce67","verdict":"passed","name":"Sometimes assertions: a full backup to the NFS backup export completed"}
+{"event":"sample","property_id":"8fb2708dc001e74519bf9996948d8d6c","kind":"example","input_hash":"1779394784741831293","vtime":53.252391286892816}
+{"event":"verdict","property_id":"8fb2708dc001e74519bf9996948d8d6c","verdict":"passed","name":"Sometimes assertions: a br log command failed"}
+{"event":"property","property_id":"0ef9cdaeee9a10d07026724a1ee43eb9","name":"Always: Commands finish with zero exit code: main/serial_driver_wait"}
+{"event":"sample","property_id":"0ef9cdaeee9a10d07026724a1ee43eb9","kind":"example","input_hash":"-5236225071212305585","vtime":68.45808300259523}
+{"event":"sample","property_id":"d942c2f5fb6ad10bcb72a61180d3ad7c","kind":"example","input_hash":"1330966768047993581","vtime":52.24030643096194}
+{"event":"verdict","property_id":"d942c2f5fb6ad10bcb72a61180d3ad7c","verdict":"passed","name":"Sometimes assertions: PD reported a TiKV store that was not Up"}
+{"event":"sample","property_id":"ffaccfc4a887e7b283115f3d90be25ce","kind":"example","input_hash":"-7194955891314709135","vtime":39.983150706160814}
+{"event":"sample","property_id":"ffaccfc4a887e7b283115f3d90be25ce","kind":"counterexample","input_hash":"4028211077555602960","vtime":36.884018597658724}
+{"event":"verdict","property_id":"ffaccfc4a887e7b283115f3d90be25ce","verdict":"passed","name":"Sometimes assertions: an existing session of a dropped user was refused"}
+{"event":"sample","property_id":"d1b7155a052e1ecf1bff150906a44605","kind":"example","input_hash":"4483550838217647925","vtime":40.50791319087148}
+{"event":"verdict","property_id":"d1b7155a052e1ecf1bff150906a44605","verdict":"passed","name":"Sometimes assertions: a dropped table was recovered"}
+{"event":"sample","property_id":"c6683506414bcb8dafb936f3d581c64a","kind":"example","input_hash":"2045292044796094169","vtime":39.558555064257234}
+{"event":"sample","property_id":"c6683506414bcb8dafb936f3d581c64a","kind":"counterexample","input_hash":"-7340182322994435642","vtime":36.88494361867197}
+{"event":"verdict","property_id":"c6683506414bcb8dafb936f3d581c64a","verdict":"passed","name":"Sometimes assertions: a point get returned the key's last acknowledged value"}
+{"event":"sample","property_id":"ce035ed53781559bcc5d2c8e806e4253","kind":"counterexample","input_hash":"-3577752863407962139","vtime":43.260387264657766}
+{"event":"sample","property_id":"f7b5100e5499d4e4a2736d72df925687","kind":"example","input_hash":"-3577752863407962139","vtime":43.26040921616368}
+{"event":"verdict","property_id":"f7b5100e5499d4e4a2736d72df925687","verdict":"passed","name":"Sometimes assertions: a partition holding rows was dropped or truncated"}
+{"event":"sample","property_id":"f7b5100e5499d4e4a2736d72df925687","kind":"counterexample","input_hash":"-6570283543741251595","vtime":44.104914870113134}
+{"event":"sample","property_id":"2f9039dd75ba792edecd74fdce47a9ff","kind":"example","input_hash":"-3738674207193218850","vtime":58.910362027352676}
+{"event":"sample","property_id":"2f9039dd75ba792edecd74fdce47a9ff","kind":"counterexample","input_hash":"-497054398238265202","vtime":36.92898784507997}
+{"event":"verdict","property_id":"2f9039dd75ba792edecd74fdce47a9ff","verdict":"passed","name":"Sometimes assertions: a long transaction committed after being open over 20 s"}
+{"event":"sample","property_id":"ce035ed53781559bcc5d2c8e806e4253","kind":"example","input_hash":"4842382546431619421","vtime":49.3309605543036}
+{"event":"verdict","property_id":"ce035ed53781559bcc5d2c8e806e4253","verdict":"passed","name":"Sometimes assertions: a partition was reorganized"}
+{"event":"sample","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","kind":"example","input_hash":"2650521197684709174","vtime":58.403135834028944}
+{"event":"sample","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","kind":"counterexample","input_hash":"-497054398238265202","vtime":36.9290213289205}
+{"event":"verdict","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","verdict":"passed","name":"Sometimes assertions: a long transaction could not be ended cleanly"}
+{"event":"sample","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","kind":"example","input_hash":"3042170761638640706","vtime":71.26634008134715}
+{"event":"sample","property_id":"f7aeb5c8c35e4ca9d79c304c8d82ce67","kind":"counterexample","input_hash":"3042170761638640706","vtime":71.2663193445187}
+{"event":"sample","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","kind":"counterexample","input_hash":"4483550838217647925","vtime":40.416126165539026}
+{"event":"verdict","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","verdict":"passed","name":"Sometimes assertions: a full backup failed"}
+{"event":"sample","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","kind":"example","input_hash":"4603822838044608129","vtime":60.55416737520136}
+{"event":"sample","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","kind":"counterexample","input_hash":"4808569552635687994","vtime":36.88793381373398}
+{"event":"verdict","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","verdict":"passed","name":"Sometimes assertions: a scheduler the operator added was removed"}
+{"event":"sample","property_id":"872606f550cffee12d997c6810d02b30","kind":"example","input_hash":"2989225964649207663","vtime":44.95032783434726}
+{"event":"verdict","property_id":"872606f550cffee12d997c6810d02b30","verdict":"passed","name":"Sometimes assertions: a write to bkdb was refused while it was being restored"}
+{"event":"sample","property_id":"252b15fc9672ca5374f129627888725a","kind":"example","input_hash":"-3156725669479695133","vtime":43.795791836455464}
+{"event":"verdict","property_id":"252b15fc9672ca5374f129627888725a","verdict":"passed","name":"Sometimes assertions: ADMIN CHECK TABLE passed on a table with indexes"}
+{"event":"sample","property_id":"f42700d99b84fa91c568bc2a6ef318f9","kind":"example","input_hash":"5775651840147330119","vtime":66.94647930236533}
+{"event":"sample","property_id":"f42700d99b84fa91c568bc2a6ef318f9","kind":"counterexample","input_hash":"4295447352815388306","vtime":36.88633852964267}
+{"event":"verdict","property_id":"f42700d99b84fa91c568bc2a6ef318f9","verdict":"passed","name":"Sometimes assertions: PD's schedule config was changed and later restored"}
+{"event":"property","property_id":"26ee80e9ba1513d96674dbd9f608c355","name":"Sometimes assertions: deleting a parent cascaded to its children"}
+{"event":"sample","property_id":"26ee80e9ba1513d96674dbd9f608c355","kind":"example","input_hash":"-2920162931369558880","vtime":86.87247159029357}
+{"event":"property","property_id":"cfd62537bb0df5c37f927332f60848f2","name":"Sometimes assertions: DML hit a schema-changed error during concurrent DDL"}
+{"event":"sample","property_id":"cfd62537bb0df5c37f927332f60848f2","kind":"example","input_hash":"7490063538434853763","vtime":155.11720882100053}
+{"event":"property","property_id":"460463a60cb8648fcede07a594921c4d","name":"Sometimes assertions: a TiDB server accepted SHUTDOWN for a rolling restart"}
+{"event":"sample","property_id":"460463a60cb8648fcede07a594921c4d","kind":"example","input_hash":"-6481172665681810528","vtime":36.90024389163591}
+{"event":"property","property_id":"f9b80b9c77819b609129cf80cb4abaea","name":"Sometimes assertions: a large transaction (over 256 keys) committed"}
+{"event":"sample","property_id":"f9b80b9c77819b609129cf80cb4abaea","kind":"example","input_hash":"113577270194692706","vtime":36.987438096199185}
+{"event":"property","property_id":"db974c782935c1478c7cb75617ef8953","name":"Sometimes assertions: a child insert was refused by the foreign key"}
+{"event":"sample","property_id":"db974c782935c1478c7cb75617ef8953","kind":"counterexample","input_hash":"-8400356816875177442","vtime":36.90775761497207}
+{"event":"property","property_id":"f7b5100e5499d4e4a2736d72df925687","name":"Sometimes assertions: a partition holding rows was dropped or truncated"}
+{"event":"sample","property_id":"f7b5100e5499d4e4a2736d72df925687","kind":"example","input_hash":"7205312293389715825","vtime":41.45033521181904}
+{"event":"property","property_id":"599093b09b584f11a4dfe429cb3cb2b1","name":"Sometimes assertions: a login was refused for a dropped or locked user"}
+{"event":"sample","property_id":"599093b09b584f11a4dfe429cb3cb2b1","kind":"example","input_hash":"8559604029081445909","vtime":37.117380800424144}
+{"event":"property","property_id":"668a1f33a9efd2915a3f6d284ff0d9f0","name":"Sometimes assertions: a GRANT succeeded on one TiDB server, chosen directly"}
+{"event":"sample","property_id":"668a1f33a9efd2915a3f6d284ff0d9f0","kind":"example","input_hash":"8478889240447092208","vtime":36.88777315337211}
+{"event":"property","property_id":"d942c2f5fb6ad10bcb72a61180d3ad7c","name":"Sometimes assertions: PD reported a TiKV store that was not Up"}
+{"event":"sample","property_id":"d942c2f5fb6ad10bcb72a61180d3ad7c","kind":"example","input_hash":"8023495782027778737","vtime":42.0082334226463}
+{"event":"property","property_id":"2f9039dd75ba792edecd74fdce47a9ff","name":"Sometimes assertions: a long transaction committed after being open over 20 s"}
+{"event":"sample","property_id":"2f9039dd75ba792edecd74fdce47a9ff","kind":"example","input_hash":"3399787651054899864","vtime":58.126288016559556}
+{"event":"property","property_id":"0ef9cdaeee9a10d07026724a1ee43eb9","name":"Always: Commands finish with zero exit code: main/serial_driver_wait"}
+{"event":"sample","property_id":"0ef9cdaeee9a10d07026724a1ee43eb9","kind":"example","input_hash":"-1728084738412533114","vtime":66.79010844626464}
+{"event":"property","property_id":"c6683506414bcb8dafb936f3d581c64a","name":"Sometimes assertions: a point get returned the key's last acknowledged value"}
+{"event":"sample","property_id":"c6683506414bcb8dafb936f3d581c64a","kind":"example","input_hash":"-3144562219440854551","vtime":38.9407144356519}
+{"event":"property","property_id":"3845370731dae0a72b2e9893651f11cb","name":"Reachability assertions: NEXTVAL returned a value"}
+{"event":"sample","property_id":"3845370731dae0a72b2e9893651f11cb","kind":"example","input_hash":"1152401215422477827","vtime":36.900132411392406}
+{"event":"property","property_id":"9ff56622962c1d2a892a0b8be7ce6975","name":"Sometimes assertions: a transaction rolled back to a savepoint and committed"}
+{"event":"sample","property_id":"9ff56622962c1d2a892a0b8be7ce6975","kind":"example","input_hash":"-31893508096118706","vtime":36.90402458491735}
+{"event":"property","property_id":"252b15fc9672ca5374f129627888725a","name":"Sometimes assertions: ADMIN CHECK TABLE passed on a table with indexes"}
+{"event":"sample","property_id":"252b15fc9672ca5374f129627888725a","kind":"example","input_hash":"6455682534537281908","vtime":37.46833065687679}
+{"event":"property","property_id":"8246b244da058f7d243edf9b6842af95","name":"Sometimes assertions: an index was dropped"}
+{"event":"sample","property_id":"8246b244da058f7d243edf9b6842af95","kind":"counterexample","input_hash":"-5930344237090027491","vtime":37.12119582807645}
+{"event":"property","property_id":"db9f9987586bd3702a01ccfbf98a708b","name":"Sometimes assertions: an index was added to a table holding rows"}
+{"event":"sample","property_id":"db9f9987586bd3702a01ccfbf98a708b","kind":"example","input_hash":"-5930344237090027491","vtime":37.121177088003606}
+{"event":"property","property_id":"395265028228af27f4f8003b8f0e83f9","name":"Sometimes assertions: DML succeeded while a DDL job was running"}
+{"event":"sample","property_id":"395265028228af27f4f8003b8f0e83f9","kind":"example","input_hash":"4001154888000787759","vtime":36.909269804600626}
+{"event":"property","property_id":"a24fc524aa87060c5c6f3f77b660e605","name":"Sometimes assertions: a partitioned table was created"}
+{"event":"sample","property_id":"a24fc524aa87060c5c6f3f77b660e605","kind":"example","input_hash":"4001154888000787759","vtime":36.95710764476098}
+{"event":"property","property_id":"71f237960529048c32711219066dddae","name":"Sometimes assertions: a user was renamed"}
+{"event":"sample","property_id":"71f237960529048c32711219066dddae","kind":"counterexample","input_hash":"4438267944111277757","vtime":37.190070359036326}
+{"event":"property","property_id":"09072a8863a3a1e05215ef686895f181","name":"Sometimes assertions: recovery check needed more than one attempt"}
+{"event":"sample","property_id":"09072a8863a3a1e05215ef686895f181","kind":"example","input_hash":"-8352138261649685485","vtime":223.10878706839867}
+{"event":"property","property_id":"2cd1763fa3cd8b87f6a361fedae3567b","name":"Sometimes assertions: recovery check started while a TiKV node was unreachable or busy"}
+{"event":"sample","property_id":"2cd1763fa3cd8b87f6a361fedae3567b","kind":"example","input_hash":"-8352138261649685485","vtime":223.10887170769274}
+{"event":"property","property_id":"a4a099095c7ec314dd6657b8f9d3add1","name":"Sometimes assertions: a server handed out an AUTO_INCREMENT id lower than one another server already had"}
+{"event":"sample","property_id":"a4a099095c7ec314dd6657b8f9d3add1","kind":"counterexample","input_hash":"555560135220981990","vtime":36.90147142182104}
+{"event":"sample","property_id":"a4a099095c7ec314dd6657b8f9d3add1","kind":"example","input_hash":"555560135220981990","vtime":36.96147892996669}
+{"event":"sample","property_id":"8246b244da058f7d243edf9b6842af95","kind":"example","input_hash":"-1373349639105587506","vtime":37.842387130716816}
+{"event":"property","property_id":"b9670c04ff0b861398a3ff872c32cd99","name":"Reachability assertions: the workload starts"}
+{"event":"sample","property_id":"b9670c04ff0b861398a3ff872c32cd99","kind":"example","input_hash":"-5249008300438813050","vtime":36.86147010489367}
+{"event":"property","property_id":"a94d805f2fba1bec1ed539f47a35904c","name":"Always assertions: transaction commits within 300 s after faults stop"}
+{"event":"sample","property_id":"a94d805f2fba1bec1ed539f47a35904c","kind":"example","input_hash":"-5249008300438813050","vtime":36.872620369074866}
+{"event":"sample","property_id":"09072a8863a3a1e05215ef686895f181","kind":"counterexample","input_hash":"-5249008300438813050","vtime":36.87262196675874}
+{"event":"sample","property_id":"2cd1763fa3cd8b87f6a361fedae3567b","kind":"counterexample","input_hash":"-5249008300438813050","vtime":36.872634609695524}
+{"event":"property","property_id":"7a122760bf92ca0edc4c78db33d7d637","name":"Sometimes assertions: a restore failed"}
+{"event":"sample","property_id":"7a122760bf92ca0edc4c78db33d7d637","kind":"counterexample","input_hash":"-7393282684694835900","vtime":46.166337348753586}
+{"event":"property","property_id":"c2c1926bc7ea928a29c4cef96c306aaa","name":"Sometimes assertions: bkdb was restored from a full backup"}
+{"event":"sample","property_id":"c2c1926bc7ea928a29c4cef96c306aaa","kind":"example","input_hash":"-7393282684694835900","vtime":46.16633205045946}
+{"event":"property","property_id":"7cf578184a9382f885ef43d558beefb9","name":"Sometimes assertions: PD accepted a transfer-leader operator"}
+{"event":"sample","property_id":"7cf578184a9382f885ef43d558beefb9","kind":"counterexample","input_hash":"5314391135407097092","vtime":36.912650022888556}
+{"event":"property","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","name":"Sometimes assertions: PD accepted a split-region or merge-region operator"}
+{"event":"sample","property_id":"8ffe3364a103d40fb0e66b7b6151de0c","kind":"example","input_hash":"5314391135407097092","vtime":36.912673549493775}
+{"event":"property","property_id":"c81ccd4a64794e66052e664d7a734c11","name":"Sometimes assertions: a write with a large payload was acknowledged"}
+{"event":"sample","property_id":"c81ccd4a64794e66052e664d7a734c11","kind":"example","input_hash":"-8524010531911005404","vtime":36.894538434688}
+{"event":"property","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","name":"Sometimes assertions: a full backup failed"}
+{"event":"sample","property_id":"350ee4e0a19d7b4e0f19bddedf8bf735","kind":"example","input_hash":"-4397827859259611106","vtime":41.27507512574084}
+{"event":"property","property_id":"f7aeb5c8c35e4ca9d79c304c8d82ce67","name":"Sometimes assertions: a full backup to the NFS backup export completed"}
+{"event":"sample","property_id":"f7aeb5c8c35e4ca9d79c304c8d82ce67","kind":"counterexample","input_hash":"-4397827859259611106","vtime":41.27505439450033}
+{"event":"property","property_id":"36fce586488769839be9e6891f854b36","name":"Sometimes assertions: REVOKE ALL PRIVILEGES succeeded"}
+{"event":"sample","property_id":"36fce586488769839be9e6891f854b36","kind":"counterexample","input_hash":"3373058868864665238","vtime":36.91152539127506}
+{"event":"property","property_id":"e7398da28a8261bd290206d44549f366","name":"Sometimes assertions: a REVOKE of a held privilege succeeded"}
+{"event":"sample","property_id":"e7398da28a8261bd290206d44549f366","kind":"example","input_hash":"3373058868864665238","vtime":36.91150870663114}
+{"event":"property","property_id":"d1b7155a052e1ecf1bff150906a44605","name":"Sometimes assertions: a dropped table was recovered"}
+{"event":"sample","property_id":"d1b7155a052e1ecf1bff150906a44605","kind":"example","input_hash":"-6530272726185459746","vtime":38.323877616552636}
+{"event":"sample","property_id":"db9f9987586bd3702a01ccfbf98a708b","kind":"counterexample","input_hash":"-9217861949613137997","vtime":37.097762199351564}
+{"event":"property","property_id":"5934c4294f6cfdd86cc1cd2c70eaca7e","name":"Sometimes assertions: a running DDL job was cancelled"}
+{"event":"sample","property_id":"5934c4294f6cfdd86cc1cd2c70eaca7e","kind":"example","input_hash":"3406832410143215647","vtime":39.959299572510645}
+{"event":"property","property_id":"dfe2e40cd318599028f4b7a9dc559129","name":"Sometimes assertions: a balance scheduler was paused"}
+{"event":"sample","property_id":"dfe2e40cd318599028f4b7a9dc559129","kind":"example","input_hash":"4303650923574783242","vtime":36.886945984791964}
+{"event":"property","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","name":"Sometimes assertions: a long transaction could not be ended cleanly"}
+{"event":"sample","property_id":"06abf67c4beb1ec385d61d4678b6d6a5","kind":"example","input_hash":"7058561239060458667","vtime":55.064179700100794}
+{"event":"property","property_id":"c61c25ca07531e644b156715f6baa51c","name":"Sometimes assertions: a workload user's statement was denied"}
+{"event":"sample","property_id":"c61c25ca07531e644b156715f6baa51c","kind":"counterexample","input_hash":"-4998684331852979892","vtime":36.896514035761356}
+{"event":"property","property_id":"0742659118ee5944b807c3b26c399af7","name":"Sometimes assertions: an evict-leader scheduler was added for a store"}
+{"event":"sample","property_id":"0742659118ee5944b807c3b26c399af7","kind":"example","input_hash":"5339895156084973976","vtime":36.88232414750382}
+{"event":"property","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","name":"Sometimes assertions: a scheduler the operator added was removed"}
+{"event":"sample","property_id":"b1b9602d3b2c38d7ee48336f057ccc12","kind":"counterexample","input_hash":"5339895156084973976","vtime":36.88234750949778}
+{"event":"sample","property_id":"dfe2e40cd318599028f4b7a9dc559129","kind":"counterexample","input_hash":"5339895156084973976","vtime":36.88237079558894}
+{"event":"property","property_id":"0eccc338a31d4eac4f12938fa053ea2b","name":"No unexpected crashes"}
+{"event":"property","property_id":"e53149ec615815960c9792a18191c9e1","name":"AlwaysOrUnreachable assertions"}
+{"event":"property","property_id":"e7d20adf1e32cdff9c00db806f587344","name":"No unexpected container exits"}
+{"event":"property","property_id":"f89befe7485e292c126e186e67446416","name":"Unreachability assertions"}
+{"event":"verdict","property_id":"0eccc338a31d4eac4f12938fa053ea2b","verdict":"passed","name":"No unexpected crashes"}
+{"event":"verdict","property_id":"0ef9cdaeee9a10d07026724a1ee43eb9","verdict":"passed","name":"Always: Commands finish with zero exit code: main/serial_driver_wait"}
+{"event":"property","property_id":"1ea488bbfbf3331fc8687430e90262fb","name":"No Antithesis errors"}
+{"event":"verdict","property_id":"1ea488bbfbf3331fc8687430e90262fb","verdict":"passed","name":"No Antithesis errors"}
+{"event":"property","property_id":"56b0358d3246d2df435d0840cce295db","name":"Always: Commands finish with zero exit code: main/first_start_workload"}
+{"event":"sample","property_id":"56b0358d3246d2df435d0840cce295db","kind":"example","input_hash":"-8688425239486008453","vtime":36.76495057460852}
+{"event":"verdict","property_id":"56b0358d3246d2df435d0840cce295db","verdict":"passed","name":"Always: Commands finish with zero exit code: main/first_start_workload"}
+{"event":"property","property_id":"7b0742317b22d173e73633cf341e645a","name":"Never: Invalid commands found"}
+{"event":"verdict","property_id":"7b0742317b22d173e73633cf341e645a","verdict":"passed","name":"Never: Invalid commands found"}
+{"event":"verdict","property_id":"a94d805f2fba1bec1ed539f47a35904c","verdict":"passed","name":"Always assertions: transaction commits within 300 s after faults stop"}
+{"event":"property","property_id":"c4386cb75c3a5407227cac7868a1249d","name":"Peak memory usage"}
+{"event":"sample","property_id":"c4386cb75c3a5407227cac7868a1249d","kind":"example","input_hash":"2105658041223716643","vtime":5.869454049505293}
+{"event":"verdict","property_id":"c4386cb75c3a5407227cac7868a1249d","verdict":"passed","name":"Peak memory usage"}
+{"event":"property","property_id":"c6f964d74a977b187e6b0ceb163e527b","name":"Antithesis SDK version is supported: Language name: Python, sdk version: 0.4.1"}
+{"event":"sample","property_id":"c6f964d74a977b187e6b0ceb163e527b","kind":"example","input_hash":"-7124222016531218506","vtime":7.201201328076422}
+{"event":"verdict","property_id":"c6f964d74a977b187e6b0ceb163e527b","verdict":"passed","name":"Antithesis SDK version is supported: Language name: Python, sdk version: 0.4.1"}
+{"event":"verdict","property_id":"e53149ec615815960c9792a18191c9e1","verdict":"passed","name":"AlwaysOrUnreachable assertions"}
+{"event":"verdict","property_id":"e7d20adf1e32cdff9c00db806f587344","verdict":"passed","name":"No unexpected container exits"}
+{"event":"verdict","property_id":"f89befe7485e292c126e186e67446416","verdict":"passed","name":"Unreachability assertions"}
+{"event":"property","property_id":"f97736702cf9edf747b7eb46feb80ae8","name":"Antithesis SDK version is supported: Language name: Go, sdk version: 0.9.0"}
+{"event":"sample","property_id":"f97736702cf9edf747b7eb46feb80ae8","kind":"example","input_hash":"-2646365713597264231","vtime":6.765790947014466}
+{"event":"verdict","property_id":"f97736702cf9edf747b7eb46feb80ae8","verdict":"passed","name":"Antithesis SDK version is supported: Language name: Go, sdk version: 0.9.0"}
+{"event":"completed","run_id":"7259e77ef5b148aa805a335078c5cf5a-68-0"}

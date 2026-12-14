@@ -1,0 +1,409 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.48kB done
+#1 DONE 0.0s
+
+#2 [driver internal] load build definition from Dockerfile.driver-cover
+#2 transferring dockerfile: 842B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 4)
+#2 DONE 0.0s
+
+#3 [tidb1 internal] load build definition from Dockerfile.go-cover
+#3 transferring dockerfile: 1.24kB 0.0s done
+#3 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 22)
+#3 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 22)
+#3 DONE 0.1s
+
+#4 [driver internal] load metadata for docker.io/library/linkedin-tidb-driver:86a7619efaee
+#4 DONE 0.1s
+
+#5 [pd1 internal] load metadata for docker.io/library/golang:1.25.12-bookworm
+#5 ...
+
+#6 [tidb1 internal] load metadata for docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb
+#6 DONE 0.1s
+
+#7 [pd1 internal] load metadata for docker.io/library/linkedin-tidb-pd:4ecadf2f
+#7 DONE 0.1s
+
+#8 [driver internal] load .dockerignore
+#8 transferring context: 56B done
+#8 DONE 0.1s
+
+#5 [pd1 internal] load metadata for docker.io/library/golang:1.25.12-bookworm
+#5 DONE 0.2s
+
+#9 [pd1 internal] load .dockerignore
+#9 transferring context: 165B done
+#9 DONE 0.0s
+
+#10 [pd1 internal] load build context
+#10 DONE 0.0s
+
+#11 [pd1 build 1/7] FROM docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82
+#11 resolve docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82
+#11 resolve docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82 0.1s done
+#11 CACHED
+
+#10 [pd1 internal] load build context
+#10 transferring context: 107B done
+#10 DONE 0.1s
+
+#12 [pd1 stage-1 1/3] FROM docker.io/library/linkedin-tidb-pd:4ecadf2f@sha256:3e259fd879df8e990eebcfe86a315c378c1bca236fa347c73043d8c1e9c9b779
+#12 resolve docker.io/library/linkedin-tidb-pd:4ecadf2f@sha256:3e259fd879df8e990eebcfe86a315c378c1bca236fa347c73043d8c1e9c9b779 0.1s done
+#12 DONE 0.3s
+
+#13 [driver 1/4] FROM docker.io/library/linkedin-tidb-driver:86a7619efaee@sha256:030ed8ec6e9bc2ecc25449b042d23417bea373ccddf6eb80f5012a56a57b2990
+#13 resolve docker.io/library/linkedin-tidb-driver:86a7619efaee@sha256:030ed8ec6e9bc2ecc25449b042d23417bea373ccddf6eb80f5012a56a57b2990 0.1s done
+#13 DONE 0.5s
+
+#14 [tidb1 stage-1 1/3] FROM docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb@sha256:ca563bac52a679f42395cd2cd33f8b3c0b6af15bc59966f75e072009443fd78d
+#14 resolve docker.io/library/linkedin-tidb-tidb-node:8b857efa-2277130993bb@sha256:ca563bac52a679f42395cd2cd33f8b3c0b6af15bc59966f75e072009443fd78d 0.1s done
+#14 DONE 0.4s
+
+#15 [driver 2/4] RUN pip install --no-cache-dir coverage && python -m antithesis.catalog /driver/tidb_driver -o /catalog.json  || python -m antithesis.catalog /driver -o /catalog.json
+#15 1.912 Collecting coverage
+#15 2.060   Downloading coverage-7.18.0-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#15 2.072 Downloading coverage-7.18.0-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+#15 2.371 Installing collected packages: coverage
+#15 2.646 Successfully installed coverage-7.18.0
+#15 2.647 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 2.648 
+#15 2.648 [notice] A new release of pip is available: 26.3 -> 26.3.1
+#15 2.648 [notice] To update, run: pip install --upgrade pip
+#15 3.232 91 assertion(s) cataloged
+#15 DONE 3.4s
+
+#16 [pd1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#16 0.548 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#16 0.570 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#16 0.570 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#16 0.708 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#16 0.836 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#16 0.923 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#16 2.147 Fetched 9429 kB in 2s (5864 kB/s)
+#16 2.147 Reading package lists...
+#16 3.234 Reading package lists...
+#16 ...
+
+#17 [driver 3/4] RUN printf '[run]\nsigterm = True\nparallel = True\n' > /coveragerc
+#17 DONE 0.5s
+
+#16 [pd1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#16 3.234 Reading package lists...
+#16 4.282 Building dependency tree...
+#16 4.579 Reading state information...#16 ...
+
+#18 [driver 4/4] RUN sed -i 's#^exec python -u -m tidb_driver.main#exec python -u -m coverage run --rcfile=/coveragerc --data-file=/coverage/driver/.coverage --source=/driver/tidb_driver -m tidb_driver.main#' /entrypoint.sh  && sed -i 's#^cd /driver$#mkdir -p /coverage/driver; cd /driver#' /entrypoint.sh && grep -n coverage /entrypoint.sh
+#18 0.525 16:mkdir -p /coverage/driver; cd /driver
+#18 0.525 17:exec python -u -m coverage run --rcfile=/coveragerc --data-file=/coverage/driver/.coverage --source=/driver/tidb_driver -m tidb_driver.main
+#18 DONE 0.6s
+
+#16 [pd1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#16 4.579 Reading state information...
+#16 5.010 git is already the newest version (1:2.39.5-0+deb12u3).
+#16 5.010 The following additional packages will be installed:
+#16 5.013   bzip2 dpkg-dev libdpkg-perl liblzma5 patch xz-utils
+#16 5.015 Suggested packages:
+#16 5.015   bzip2-doc debian-keyring bzr ed diffutils-doc
+#16 5.015 Recommended packages:
+#16 5.015   fakeroot libalgorithm-merge-perl libfile-fcntllock-perl
+#16 5.015   liblocale-gettext-perl
+#16 5.070 The following NEW packages will be installed:
+#16 5.073   build-essential bzip2 dpkg-dev libdpkg-perl patch xz-utils
+#16 5.075 The following packages will be upgraded:
+#16 5.077   ca-certificates liblzma5
+#16 5.122 2 upgraded, 6 newly installed, 0 to remove and 39 not upgraded.
+#16 5.122 Need to get 2977 kB of archives.
+#16 5.122 After this operation, 5457 kB of additional disk space will be used.
+#16 5.122 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 liblzma5 amd64 5.4.1-1+deb12u2 [206 kB]
+#16 5.130 Get:2 http://deb.debian.org/debian bookworm/main amd64 bzip2 amd64 1.0.8-5+b1 [49.8 kB]
+#16 5.131 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#16 5.132 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 xz-utils amd64 5.4.1-1+deb12u2 [471 kB]
+#16 5.137 Get:5 http://deb.debian.org/debian bookworm/main amd64 libdpkg-perl all 1.21.23 [604 kB]
+#16 5.148 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 patch amd64 2.7.6-7+deb12u1 [123 kB]
+#16 5.148 Get:7 http://deb.debian.org/debian bookworm/main amd64 dpkg-dev all 1.21.23 [1354 kB]
+#16 5.163 Get:8 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#16 5.511 debconf: delaying package configuration, since apt-utils is not installed
+
+#16 ...
+
+#19 [driver] exporting to image
+#19 exporting layers 0.4s done
+#19 exporting manifest sha256:8951c80c671ffac15ce8212945b047c801edd904f81ea6221ccc99d644397adb 0.0s done
+#19 exporting config sha256:5ae14795979a0a9fda27860ece4e18a417086bb54ba263e5477328c0d0da2bbb 0.0s done
+#19 exporting attestation manifest sha256:01d7b05c873ddc90f9cb49bbbd8af54ee32e0a9da89f2ad3b3f5ea6af90d8ccb 0.1s done
+#19 exporting manifest list sha256:a4267fa3ed56794241b0c391948c82b51852504dd3f24ada5818fa676e17c394 0.0s done
+#19 naming to docker.io/library/linkedin-tidb-driver-cover:local done
+#19 unpacking to docker.io/library/linkedin-tidb-driver-cover:local 0.2s done
+#19 DONE 0.8s
+
+#16 [pd1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#16 5.590 Fetched 2977 kB in 0s (44.1 MB/s)
+#16 5.665 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%#16 ...
+
+#20 [driver] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#16 [pd1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#16 5.665 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#16 5.811 Preparing to unpack .../liblzma5_5.4.1-1+deb12u2_amd64.deb ...
+#16 5.873 Unpacking liblzma5:amd64 (5.4.1-1+deb12u2) over (5.4.1-1+deb12u1) ...
+#16 6.056 Setting up liblzma5:amd64 (5.4.1-1+deb12u2) ...
+#16 6.150 Selecting previously unselected package bzip2.
+#16 6.150 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#16 6.169 Preparing to unpack .../0-bzip2_1.0.8-5+b1_amd64.deb ...
+#16 6.178 Unpacking bzip2 (1.0.8-5+b1) ...
+#16 6.312 Preparing to unpack .../1-ca-certificates_20250419~deb12u2_all.deb ...
+#16 6.347 Unpacking ca-certificates (20250419~deb12u2) over (20230311+deb12u1) ...
+#16 7.714 Selecting previously unselected package xz-utils.
+#16 7.716 Preparing to unpack .../2-xz-utils_5.4.1-1+deb12u2_amd64.deb ...
+#16 7.730 Unpacking xz-utils (5.4.1-1+deb12u2) ...
+#16 7.858 Selecting previously unselected package libdpkg-perl.
+#16 7.862 Preparing to unpack .../3-libdpkg-perl_1.21.23_all.deb ...
+#16 7.872 Unpacking libdpkg-perl (1.21.23) ...
+#16 8.023 Selecting previously unselected package patch.
+#16 8.027 Preparing to unpack .../4-patch_2.7.6-7+deb12u1_amd64.deb ...
+#16 8.045 Unpacking patch (2.7.6-7+deb12u1) ...
+#16 8.159 Selecting previously unselected package dpkg-dev.
+#16 8.159 Preparing to unpack .../5-dpkg-dev_1.21.23_all.deb ...
+#16 8.166 Unpacking dpkg-dev (1.21.23) ...
+#16 8.361 Selecting previously unselected package build-essential.
+#16 8.362 Preparing to unpack .../6-build-essential_12.9_amd64.deb ...
+#16 8.374 Unpacking build-essential (12.9) ...
+#16 8.462 Setting up bzip2 (1.0.8-5+b1) ...
+#16 8.499 Setting up ca-certificates (20250419~deb12u2) ...
+#16 8.635 debconf: unable to initialize frontend: Dialog
+#16 8.635 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#16 8.635 debconf: falling back to frontend: Readline
+#16 8.643 debconf: unable to initialize frontend: Readline
+#16 8.643 debconf: (This frontend requires a controlling tty.)
+#16 8.643 debconf: falling back to frontend: Teletype
+#16 ...
+
+#21 [tidb1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#21 0.547 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#21 0.571 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#21 0.571 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#21 0.711 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#21 0.877 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#21 0.938 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#21 2.302 Fetched 9429 kB in 2s (5354 kB/s)
+#21 2.302 Reading package lists...
+#21 3.376 Reading package lists...
+#21 4.521 Building dependency tree...
+#21 4.941 Reading state information...
+#21 5.293 git is already the newest version (1:2.39.5-0+deb12u3).
+#21 5.293 The following additional packages will be installed:
+#21 5.296   bzip2 dpkg-dev libdpkg-perl liblzma5 patch xz-utils
+#21 5.299 Suggested packages:
+#21 5.299   bzip2-doc debian-keyring bzr ed diffutils-doc
+#21 5.299 Recommended packages:
+#21 5.299   fakeroot libalgorithm-merge-perl libfile-fcntllock-perl
+#21 5.299   liblocale-gettext-perl
+#21 5.352 The following NEW packages will be installed:
+#21 5.356   build-essential bzip2 dpkg-dev libdpkg-perl patch xz-utils
+#21 5.358 The following packages will be upgraded:
+#21 5.363   ca-certificates liblzma5
+#21 5.411 2 upgraded, 6 newly installed, 0 to remove and 39 not upgraded.
+#21 5.411 Need to get 2977 kB of archives.
+#21 5.411 After this operation, 5457 kB of additional disk space will be used.
+#21 5.411 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 liblzma5 amd64 5.4.1-1+deb12u2 [206 kB]
+#21 5.418 Get:2 http://deb.debian.org/debian bookworm/main amd64 bzip2 amd64 1.0.8-5+b1 [49.8 kB]
+#21 5.419 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#21 5.421 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 xz-utils amd64 5.4.1-1+deb12u2 [471 kB]
+#21 5.429 Get:5 http://deb.debian.org/debian bookworm/main amd64 libdpkg-perl all 1.21.23 [604 kB]
+#21 5.440 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 patch amd64 2.7.6-7+deb12u1 [123 kB]
+#21 5.442 Get:7 http://deb.debian.org/debian bookworm/main amd64 dpkg-dev all 1.21.23 [1354 kB]
+#21 5.453 Get:8 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#21 5.715 debconf: delaying package configuration, since apt-utils is not installed
+#21 5.791 Fetched 2977 kB in 0s (42.2 MB/s)
+#21 5.863 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#21 5.894 Preparing to unpack .../liblzma5_5.4.1-1+deb12u2_amd64.deb ...
+#21 5.962 Unpacking liblzma5:amd64 (5.4.1-1+deb12u2) over (5.4.1-1+deb12u1) ...
+#21 6.130 Setting up liblzma5:amd64 (5.4.1-1+deb12u2) ...
+#21 6.210 Selecting previously unselected package bzip2.
+#21 6.210 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#21 6.238 Preparing to unpack .../0-bzip2_1.0.8-5+b1_amd64.deb ...
+#21 6.247 Unpacking bzip2 (1.0.8-5+b1) ...
+#21 6.371 Preparing to unpack .../1-ca-certificates_20250419~deb12u2_all.deb ...
+#21 6.413 Unpacking ca-certificates (20250419~deb12u2) over (20230311+deb12u1) ...
+#21 7.745 Selecting previously unselected package xz-utils.
+#21 7.749 Preparing to unpack .../2-xz-utils_5.4.1-1+deb12u2_amd64.deb ...
+#21 7.761 Unpacking xz-utils (5.4.1-1+deb12u2) ...
+#21 7.889 Selecting previously unselected package libdpkg-perl.
+#21 7.890 Preparing to unpack .../3-libdpkg-perl_1.21.23_all.deb ...
+#21 7.898 Unpacking libdpkg-perl (1.21.23) ...
+#21 8.045 Selecting previously unselected package patch.
+#21 8.045 Preparing to unpack .../4-patch_2.7.6-7+deb12u1_amd64.deb ...
+#21 8.058 Unpacking patch (2.7.6-7+deb12u1) ...
+#21 8.143 Selecting previously unselected package dpkg-dev.
+#21 8.143 Preparing to unpack .../5-dpkg-dev_1.21.23_all.deb ...
+#21 8.157 Unpacking dpkg-dev (1.21.23) ...
+#21 8.358 Selecting previously unselected package build-essential.
+#21 8.358 Preparing to unpack .../6-build-essential_12.9_amd64.deb ...
+#21 8.367 Unpacking build-essential (12.9) ...
+#21 8.454 Setting up bzip2 (1.0.8-5+b1) ...
+#21 8.490 Setting up ca-certificates (20250419~deb12u2) ...
+#21 8.630 debconf: unable to initialize frontend: Dialog
+#21 8.630 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#21 8.630 debconf: falling back to frontend: Readline
+#21 8.644 debconf: unable to initialize frontend: Readline
+#21 8.644 debconf: (This frontend requires a controlling tty.)
+#21 8.644 debconf: falling back to frontend: Teletype
+#21 ...
+
+#16 [pd1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#16 11.31 Updating certificates in /etc/ssl/certs...
+#16 12.79 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#16 12.80 21 added, 15 removed; done.
+#16 12.88 Setting up xz-utils (5.4.1-1+deb12u2) ...
+#16 12.92 update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+#16 12.94 Setting up patch (2.7.6-7+deb12u1) ...
+#16 12.98 Setting up libdpkg-perl (1.21.23) ...
+#16 13.03 Setting up dpkg-dev (1.21.23) ...
+#16 13.10 Setting up build-essential (12.9) ...
+#16 13.15 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#16 13.31 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#16 13.33 Updating certificates in /etc/ssl/certs...
+#16 14.25 0 added, 0 removed; done.
+#16 14.25 Running hooks in /etc/ca-certificates/update.d...
+#16 14.25 done.
+#16 DONE 14.4s
+
+#21 [tidb1 build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#21 11.35 Updating certificates in /etc/ssl/certs...
+#21 12.78 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#21 12.79 21 added, 15 removed; done.
+#21 12.88 Setting up xz-utils (5.4.1-1+deb12u2) ...
+#21 12.92 update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+#21 12.94 Setting up patch (2.7.6-7+deb12u1) ...
+#21 12.99 Setting up libdpkg-perl (1.21.23) ...
+#21 13.02 Setting up dpkg-dev (1.21.23) ...
+#21 13.09 Setting up build-essential (12.9) ...
+#21 13.13 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#21 13.31 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#21 13.33 Updating certificates in /etc/ssl/certs...
+#21 14.20 0 added, 0 removed; done.
+#21 14.20 Running hooks in /etc/ca-certificates/update.d...
+#21 14.21 done.
+#21 DONE 14.4s
+
+#22 [tidb1 build 3/7] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "8b857efa20363d50a8fa2ea7dd9809a85a61b115"
+#22 0.462 Cloning into '/src'...
+#22 ...
+
+#23 [pd1 build 3/7] RUN git clone --filter=blob:none "https://github.com/tikv/pd" /src && git -C /src checkout --detach "4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7"
+#23 0.515 Cloning into '/src'...
+#23 2.904 Updating files:   0% (2/1273)Updating files:   1% (13/1273)Updating files:   2% (26/1273)Updating files:   3% (39/1273)Updating files:   4% (51/1273)Updating files:   5% (64/1273)Updating files:   6% (77/1273)Updating files:   7% (90/1273)Updating files:   8% (102/1273)Updating files:   9% (115/1273)Updating files:  10% (128/1273)Updating files:  11% (141/1273)Updating files:  12% (153/1273)Updating files:  13% (166/1273)Updating files:  14% (179/1273)Updating files:  15% (191/1273)Updating files:  16% (204/1273)Updating files:  17% (217/1273)Updating files:  18% (230/1273)Updating files:  19% (242/1273)Updating files:  20% (255/1273)Updating files:  21% (268/1273)Updating files:  22% (281/1273)Updating files:  23% (293/1273)Updating files:  24% (306/1273)Updating files:  25% (319/1273)Updating files:  26% (331/1273)Updating files:  27% (344/1273)Updating files:  28% (357/1273)Updating files:  29% (370/1273)Updating files:  30% (382/1273)Updating files:  31% (395/1273)Updating files:  32% (408/1273)Updating files:  33% (421/1273)Updating files:  34% (433/1273)Updating files:  35% (446/1273)Updating files:  36% (459/1273)Updating files:  37% (472/1273)Updating files:  38% (484/1273)Updating files:  39% (497/1273)Updating files:  40% (510/1273)Updating files:  41% (522/1273)Updating files:  42% (535/1273)Updating files:  43% (548/1273)Updating files:  44% (561/1273)Updating files:  45% (573/1273)Updating files:  46% (586/1273)Updating files:  47% (599/1273)Updating files:  48% (612/1273)Updating files:  49% (624/1273)Updating files:  50% (637/1273)Updating files:  51% (650/1273)Updating files:  52% (662/1273)Updating files:  53% (675/1273)Updating files:  54% (688/1273)Updating files:  55% (701/1273)Updating files:  56% (713/1273)Updating files:  57% (726/1273)Updating files:  58% (739/1273)Updating files:  59% (752/1273)Updating files:  60% (764/1273)Updating files:  61% (777/1273)Updating files:  62% (790/1273)Updating files:  63% (802/1273)Updating files:  64% (815/1273)Updating files:  65% (828/1273)Updating files:  66% (841/1273)Updating files:  67% (853/1273)Updating files:  68% (866/1273)Updating files:  69% (879/1273)Updating files:  70% (892/1273)Updating files:  71% (904/1273)Updating files:  72% (917/1273)Updating files:  73% (930/1273)Updating files:  74% (943/1273)Updating files:  75% (955/1273)Updating files:  76% (968/1273)Updating files:  77% (981/1273)Updating files:  78% (993/1273)Updating files:  79% (1006/1273)Updating files:  80% (1019/1273)Updating files:  81% (1032/1273)Updating files:  82% (1044/1273)Updating files:  83% (1057/1273)Updating files:  84% (1070/1273)Updating files:  85% (1083/1273)Updating files:  86% (1095/1273)Updating files:  87% (1108/1273)Updating files:  88% (1121/1273)Updating files:  89% (1133/1273)Updating files:  90% (1146/1273)Updating files:  91% (1159/1273)Updating files:  92% (1172/1273)Updating files:  93% (1184/1273)Updating files:  94% (1197/1273)Updating files:  95% (1210/1273)Updating files:  96% (1223/1273)Updating files:  97% (1235/1273)Updating files:  98% (1248/1273)Updating files:  99% (1261/1273)Updating files: 100% (1273/1273)Updating files: 100% (1273/1273), done.
+#23 4.346 HEAD is now at 4ecadf2f [backport] resourcemanager: assign tokens to the slot whose ru tracker isn't initialized (#11150)
+#23 DONE 4.6s
+
+#24 [pd1 build 4/7] COPY patches/ /patches/
+#24 DONE 0.2s
+
+#22 [tidb1 build 3/7] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "8b857efa20363d50a8fa2ea7dd9809a85a61b115"
+#22 ...
+
+#25 [pd1 build 5/7] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do git -C /src apply --whitespace=nowarn "$p"; done; fi
+#25 DONE 0.4s
+
+#22 [tidb1 build 3/7] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "8b857efa20363d50a8fa2ea7dd9809a85a61b115"
+#22 ...
+
+#26 [pd1 build 6/7] WORKDIR /src
+#26 DONE 0.1s
+
+#27 [pd1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/tikv/pd/..." -o /out/server "./cmd/pd-server"
+#27 ...
+
+#22 [tidb1 build 3/7] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "8b857efa20363d50a8fa2ea7dd9809a85a61b115"
+#22 13.64 Updating files:   0% (2/8059)Updating files:   1% (81/8059)Updating files:   2% (162/8059)Updating files:   3% (242/8059)Updating files:   4% (323/8059)Updating files:   5% (403/8059)Updating files:   6% (484/8059)Updating files:   7% (565/8059)Updating files:   8% (645/8059)Updating files:   9% (726/8059)Updating files:  10% (806/8059)Updating files:  11% (887/8059)Updating files:  12% (968/8059)Updating files:  13% (1048/8059)Updating files:  14% (1129/8059)Updating files:  15% (1209/8059)Updating files:  16% (1290/8059)Updating files:  17% (1371/8059)Updating files:  18% (1451/8059)Updating files:  19% (1532/8059)Updating files:  20% (1612/8059)Updating files:  21% (1693/8059)Updating files:  22% (1773/8059)Updating files:  23% (1854/8059)Updating files:  24% (1935/8059)Updating files:  25% (2015/8059)Updating files:  26% (2096/8059)Updating files:  27% (2176/8059)Updating files:  28% (2257/8059)Updating files:  29% (2338/8059)Updating files:  30% (2418/8059)Updating files:  31% (2499/8059)Updating files:  32% (2579/8059)Updating files:  33% (2660/8059)Updating files:  34% (2741/8059)Updating files:  35% (2821/8059)Updating files:  36% (2902/8059)Updating files:  37% (2982/8059)Updating files:  38% (3063/8059)Updating files:  39% (3144/8059)Updating files:  40% (3224/8059)Updating files:  41% (3305/8059)Updating files:  42% (3385/8059)Updating files:  43% (3466/8059)Updating files:  44% (3546/8059)Updating files:  45% (3627/8059)Updating files:  45% (3677/8059)Updating files:  46% (3708/8059)Updating files:  47% (3788/8059)Updating files:  48% (3869/8059)Updating files:  49% (3949/8059)Updating files:  50% (4030/8059)Updating files:  51% (4111/8059)Updating files:  52% (4191/8059)Updating files:  53% (4272/8059)Updating files:  54% (4352/8059)Updating files:  55% (4433/8059)Updating files:  56% (4514/8059)Updating files:  57% (4594/8059)Updating files:  58% (4675/8059)Updating files:  59% (4755/8059)Updating files:  60% (4836/8059)Updating files:  61% (4916/8059)Updating files:  62% (4997/8059)Updating files:  63% (5078/8059)Updating files:  64% (5158/8059)Updating files:  65% (5239/8059)Updating files:  66% (5319/8059)Updating files:  67% (5400/8059)Updating files:  68% (5481/8059)Updating files:  69% (5561/8059)Updating files:  70% (5642/8059)Updating files:  71% (5722/8059)Updating files:  72% (5803/8059)Updating files:  73% (5884/8059)Updating files:  74% (5964/8059)Updating files:  75% (6045/8059)Updating files:  76% (6125/8059)Updating files:  77% (6206/8059)Updating files:  78% (6287/8059)Updating files:  79% (6367/8059)Updating files:  80% (6448/8059)Updating files:  81% (6528/8059)Updating files:  82% (6609/8059)Updating files:  83% (6689/8059)Updating files:  84% (6770/8059)Updating files:  85% (6851/8059)Updating files:  86% (6931/8059)Updating files:  87% (7012/8059)Updating files:  88% (7092/8059)Updating files:  89% (7173/8059)Updating files:  90% (7254/8059)Updating files:  91% (7334/8059)Updating files:  92% (7415/8059)Updating files:  93% (7495/8059)Updating files:  94% (7576/8059)Updating files:  95% (7657/8059)Updating files:  96% (7737/8059)Updating files:  97% (7818/8059)Updating files:  98% (7898/8059)Updating files:  99% (7979/8059)Updating files: 100% (8059/8059)Updating files: 100% (8059/8059), done.
+#22 20.07 HEAD is now at 8b857efa20 OWNERS_ALIASES: replace Benjamin2037 with bb7133 (#70414)
+#22 DONE 20.5s
+
+#27 [pd1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/tikv/pd/..." -o /out/server "./cmd/pd-server"
+#27 ...
+
+#28 [tidb1 build 4/7] COPY patches/ /patches/
+#28 DONE 0.3s
+
+#27 [pd1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/tikv/pd/..." -o /out/server "./cmd/pd-server"
+#27 ...
+
+#29 [tidb1 build 5/7] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do git -C /src apply --whitespace=nowarn "$p"; done; fi
+#29 DONE 0.5s
+
+#27 [pd1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/tikv/pd/..." -o /out/server "./cmd/pd-server"
+#27 ...
+
+#30 [tidb1 build 6/7] WORKDIR /src
+#30 DONE 0.1s
+
+#31 [tidb1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/..." -o /out/server "./cmd/tidb-server"
+#31 ...
+
+#27 [pd1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/tikv/pd/..." -o /out/server "./cmd/pd-server"
+#27 DONE 119.8s
+
+#31 [tidb1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/..." -o /out/server "./cmd/tidb-server"
+#31 ...
+
+#32 [pd1 stage-1 2/3] COPY --from=build /out/server /usr/local/bin/pd-server
+#32 DONE 0.4s
+
+#31 [tidb1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/..." -o /out/server "./cmd/tidb-server"
+#31 ...
+
+#33 [pd1 stage-1 3/3] RUN mkdir -p /coverage
+#33 DONE 0.5s
+
+#31 [tidb1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/..." -o /out/server "./cmd/tidb-server"
+#31 ...
+
+#34 [pd1] exporting to image
+#34 exporting layers
+#34 exporting layers 9.2s done
+#34 exporting manifest sha256:43363203d56b69dfa08725bf1c418150cca2541a6f79968d42612645d6b78156 0.0s done
+#34 exporting config sha256:68106cfffb1e452f12ac8e8d74bad4a10a923601f54507fe49eacfab792be82e 0.0s done
+#34 exporting attestation manifest sha256:f7d4766ba6afe33fda79cc38fa9c07607780e125211d90fda77f820be3bcf80e 0.1s done
+#34 exporting manifest list sha256:d2044f51f5266c4bd5693bb2aa5c8b22b8d7e27e9e7ef030d8d887f8fd0d680e
+#34 exporting manifest list sha256:d2044f51f5266c4bd5693bb2aa5c8b22b8d7e27e9e7ef030d8d887f8fd0d680e 0.0s done
+#34 naming to docker.io/library/linkedin-tidb-pd-cover:4ecadf2f done
+#34 unpacking to docker.io/library/linkedin-tidb-pd-cover:4ecadf2f
+#34 unpacking to docker.io/library/linkedin-tidb-pd-cover:4ecadf2f 1.3s done
+#34 DONE 10.7s
+
+#31 [tidb1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/..." -o /out/server "./cmd/tidb-server"
+#31 ...
+
+#35 [pd1] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#31 [tidb1 build 7/7] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build     go build -tags=codes,without_dashboard -cover -coverpkg="github.com/pingcap/tidb/pkg/..." -o /out/server "./cmd/tidb-server"
+#31 DONE 285.2s
+
+#36 [tidb1 stage-1 2/3] COPY --from=build /out/server /usr/local/bin/tidb-server
+#36 DONE 1.4s
+
+#37 [tidb1 stage-1 3/3] RUN mkdir -p /coverage
+#37 DONE 0.5s
+
+#38 [tidb1] exporting to image
+#38 exporting layers
+#38 exporting layers 19.5s done
+#38 exporting manifest sha256:a997df49ed5bae47b4a1641ea9ea9d2c5a1a1de4c00eb8587684abc027db29e0 0.0s done
+#38 exporting config sha256:6f9b6256d6a3ed73a6aff924f35183f055c40456846f88ec35073e45304e1c17 0.1s done
+#38 exporting attestation manifest sha256:58f938839292af86deeff87fdb51b7c288e7d0681a66be609f98271edf6e6b67
+#38 exporting attestation manifest sha256:58f938839292af86deeff87fdb51b7c288e7d0681a66be609f98271edf6e6b67 0.1s done
+#38 exporting manifest list sha256:f873a3d222e1ffe67f681c1623dbd48b65ef10eeba4d175caa314a5926a4272c 0.0s done
+#38 naming to docker.io/library/linkedin-tidb-tidb-node-cover:8b857efa done
+#38 unpacking to docker.io/library/linkedin-tidb-tidb-node-cover:8b857efa
+#38 unpacking to docker.io/library/linkedin-tidb-tidb-node-cover:8b857efa 2.3s done
+#38 DONE 22.1s
+
+#39 [tidb1] resolving provenance for metadata file
+#39 DONE 0.0s
+ linkedin-tidb-driver-cover:local  Built
+ linkedin-tidb-tidb-node-cover:8b857efa  Built
+ linkedin-tidb-pd-cover:4ecadf2f  Built
+exit 0

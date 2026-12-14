@@ -1,0 +1,4 @@
+{
+  "description": "local check of Guarantee 2's durability check: run it every 30 s of driver time, recovery check rarely",
+  "cooldowns": {"durability_check": 30, "recovery_check": 600}
+}

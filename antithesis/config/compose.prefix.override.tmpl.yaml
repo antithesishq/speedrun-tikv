@@ -1,0 +1,84 @@
+# Pre-fix (v8.5.2, LinkedIn's version) override: only SUT refs, toolchains and image tags change.
+# Node-layer tag suffixes are filled in from scripts/image-tags.sh at render time (TIKVH / TIDBH).
+services:
+  pd1:
+    build:
+      args:
+        SUT_REF: 4cd009c4db3c15215341a96521dd53e53c55e5bd
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    image: linkedin-tidb-pd:4cd009c4
+  pd2:
+    build:
+      args:
+        SUT_REF: 4cd009c4db3c15215341a96521dd53e53c55e5bd
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    image: linkedin-tidb-pd:4cd009c4
+  pd3:
+    build:
+      args:
+        SUT_REF: 4cd009c4db3c15215341a96521dd53e53c55e5bd
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    image: linkedin-tidb-pd:4cd009c4
+  tikv1:
+    build:
+      args:
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_SHORT: a150e456
+        RUST_TOOLCHAIN: nightly-2023-12-28
+    image: linkedin-tidb-tikv-node:a150e456-TIKVH
+  tikv2:
+    build:
+      args:
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_SHORT: a150e456
+        RUST_TOOLCHAIN: nightly-2023-12-28
+    image: linkedin-tidb-tikv-node:a150e456-TIKVH
+  tikv3:
+    build:
+      args:
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_SHORT: a150e456
+        RUST_TOOLCHAIN: nightly-2023-12-28
+    image: linkedin-tidb-tikv-node:a150e456-TIKVH
+  tikv4:
+    build:
+      args:
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_SHORT: a150e456
+        RUST_TOOLCHAIN: nightly-2023-12-28
+    image: linkedin-tidb-tikv-node:a150e456-TIKVH
+  tikv5:
+    build:
+      args:
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_SHORT: a150e456
+        RUST_TOOLCHAIN: nightly-2023-12-28
+    image: linkedin-tidb-tikv-node:a150e456-TIKVH
+  tikv6:
+    build:
+      args:
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_SHORT: a150e456
+        RUST_TOOLCHAIN: nightly-2023-12-28
+    image: linkedin-tidb-tikv-node:a150e456-TIKVH
+  tidb1:
+    build:
+      args:
+        SUT_REF: f43a13324440f92209e2a9f04c0bbe9cf763978d
+        SUT_SHORT: f43a1332
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    image: linkedin-tidb-tidb-node:f43a1332-TIDBH
+  tidb2:
+    build:
+      args:
+        SUT_REF: f43a13324440f92209e2a9f04c0bbe9cf763978d
+        SUT_SHORT: f43a1332
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    image: linkedin-tidb-tidb-node:f43a1332-TIDBH
+  tidb3:
+    build:
+      args:
+        SUT_REF: f43a13324440f92209e2a9f04c0bbe9cf763978d
+        SUT_SHORT: f43a1332
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    image: linkedin-tidb-tidb-node:f43a1332-TIDBH

@@ -1,0 +1,8 @@
+# TiDB configuration for testing (antithesis/scratchbook/tuning.md); same for v8.5.2 and v8.5.8.
+# Memory sysvars (tidb_server_memory_limit, tidb_mem_quota_query) are set by the driver's admin
+# setup with SET GLOBAL, as an operator would.
+[performance]
+max-procs = 2
+
+[log]
+level = "info"

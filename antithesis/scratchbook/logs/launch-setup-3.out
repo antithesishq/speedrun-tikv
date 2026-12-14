@@ -1,0 +1,42 @@
+warning: a bare number for --duration is deprecated; write 5m
+warning: --duration is deprecated, use --max-compute-hours instead
+Image already in a registry, skipping push: docker.io/library/haproxy:2.8@sha256:542e754c8aa91667456f5389791e9511fb8874b01917ac0fd061b24ad4e7674d
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-driver:cec7d271bcc9
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-driver:cec7d271bcc9@sha256:15ad54cdd536bb08f1864de7faa79b358c9fb50c7b24f2571b64646e6ce220a4
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfs:53220dc16c3d
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfs:53220dc16c3d@sha256:4c29721c9d260b14997548975baf546f58ddbc19dbeb9b951cbd1d3eb0326a79
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-pd:4ecadf2f
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-pd:4ecadf2f@sha256:ec2a5120ed2500bb914ad2c6cd2ceb04bc9fb658a61563520cc99a94e8961bba
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe@sha256:62de816a1c2ad0027aeed849a03241a2e01ed557684aada2655508c8d1501be3
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca@sha256:3ee2e5252d14a170b968036bf05aafb051fd4d933f80f8ba983f30990d990b88
+Building config image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config:20261211-224043-a468
+Pushing config image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config:20261211-224043-a468
+Config image pushed successfully: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config@sha256:09a49db8a1053d27564e2fe782cb4239bda0a7e680dd61d90ac2fdf0c17cf712
+
+Requesting Antithesis test run with params:
+{
+  "antithesis.test_name": "speedrun/linkedin-tidb/tidb@a1fdd6a5",
+  "antithesis.description": "speedrun setup #3: first smoke run of the full cluster (v8.5.8), network faults only",
+  "antithesis.duration": "5",
+  "antithesis.source": "speedrun-linkedin-tidb-current",
+  "antithesis.config_image": "snouty-config@sha256:09a49db8a1053d27564e2fe782cb4239bda0a7e680dd61d90ac2fdf0c17cf712",
+  "attrs.tool": "speedrun",
+  "attrs.customer": "linkedin-tidb",
+  "attrs.system": "tidb",
+  "attrs.purpose": "setup",
+  "attrs.build": "current",
+  "attrs.ref": "a1fdd6a5",
+  "attrs.plugin_version": "0.3.0",
+  "attrs.focus": "broad",
+  "custom.exclude_from_faults": "linkedin-tidb-driver",
+  "custom.memory": "20",
+  "run.caller_type": "snouty",
+  "attrs.agent": "claude-code",
+  "attrs.agent_version": "2.1.346",
+  "attrs.agent_session_id": "cb919fd9-0ed2-4b22-a275-0d60a3d02aad"
+}
+{
+  "runId": "2d4b3f92da670b3f307ee28ed12f59f4-68-0"
+}

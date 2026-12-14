@@ -1,0 +1,47 @@
+warning: a bare number for --duration is deprecated; write 5h12m
+warning: --duration is deprecated, use --max-compute-hours instead
+Image already in a registry, skipping push: docker.io/library/haproxy:2.8@sha256:542e754c8aa91667456f5389791e9511fb8874b01917ac0fd061b24ad4e7674d
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-driver:d9e14001ca52
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-driver:d9e14001ca52@sha256:f6cdabada877235a01b50e5f55faf00c142a57179557719719d711014eea9101
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfs:53220dc16c3d
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfs:53220dc16c3d@sha256:98c0772d733f1cec5b6cbc06e606de8069a9be10de42c980fa16e8453fdbd38b
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-pd:4cd009c4
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-pd:4cd009c4@sha256:37587f8ce955936155214036ec1dff82d24c3f8b82438dd923b67ee37ffa7f45
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tidb-node:f43a1332-9ee2bc93e8fe
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tidb-node:f43a1332-9ee2bc93e8fe@sha256:7a8f39aca21b0bd3ca9964e1bc1c89b5d4fdc5c7c39d3282048b6748a5a1deea
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tikv-node:a150e456-2bf78243efca
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-tikv-node:a150e456-2bf78243efca@sha256:307dc2bf5834096acf370b891e7d8a171435a6b934c505817e393a4787fe265e
+Building config image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config:20261211-231118-d987
+Pushing config image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config:20261211-231118-d987
+Config image pushed successfully: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config@sha256:4e54138ac57b5411e59687dd7095fe8b5fb1d1904dc324de1d059ff8a8389396
+
+Requesting Antithesis test run with params:
+{
+  "antithesis.test_name": "speedrun/linkedin-tidb/tidb@a150e456",
+  "antithesis.description": "speedrun known-bug #1 (v8.5.2, LinkedIn's version): hunt the NFS stall that leaves TiKV unresponsive after faults stop; same workload as iterate #1",
+  "antithesis.duration": "312",
+  "antithesis.source": "speedrun-linkedin-tidb-prefix",
+  "antithesis.config_image": "snouty-config@sha256:4e54138ac57b5411e59687dd7095fe8b5fb1d1904dc324de1d059ff8a8389396",
+  "attrs.tool": "speedrun",
+  "attrs.customer": "linkedin-tidb",
+  "attrs.system": "tidb",
+  "attrs.purpose": "known-bug",
+  "attrs.build": "prefix",
+  "attrs.ref": "a150e456",
+  "attrs.plugin_version": "0.3.0",
+  "attrs.focus": "broad",
+  "antithesis.performance_tier": "turbo",
+  "custom.exclude_from_faults": "linkedin-tidb-driver",
+  "custom.include_for_node_pause": "linkedin-tidb-nfs linkedin-tidb-pd1 linkedin-tidb-pd2 linkedin-tidb-pd3 linkedin-tidb-tikv1 linkedin-tidb-tikv2 linkedin-tidb-tikv3 linkedin-tidb-tikv4 linkedin-tidb-tikv5 linkedin-tidb-tikv6 linkedin-tidb-tidb1 linkedin-tidb-tidb2 linkedin-tidb-tidb3",
+  "custom.include_for_node_throttle": "linkedin-tidb-nfs linkedin-tidb-pd1 linkedin-tidb-pd2 linkedin-tidb-pd3 linkedin-tidb-tikv1 linkedin-tidb-tikv2 linkedin-tidb-tikv3 linkedin-tidb-tikv4 linkedin-tidb-tikv5 linkedin-tidb-tikv6 linkedin-tidb-tidb1 linkedin-tidb-tidb2 linkedin-tidb-tidb3",
+  "custom.include_for_node_termination": "linkedin-tidb-pd1 linkedin-tidb-pd2 linkedin-tidb-pd3 linkedin-tidb-tikv1 linkedin-tidb-tikv2 linkedin-tidb-tikv3 linkedin-tidb-tikv4 linkedin-tidb-tikv5 linkedin-tidb-tikv6 linkedin-tidb-tidb1 linkedin-tidb-tidb2 linkedin-tidb-tidb3",
+  "custom.clock_skip": "true",
+  "custom.memory": "20",
+  "run.caller_type": "snouty",
+  "attrs.agent": "claude-code",
+  "attrs.agent_version": "2.1.346",
+  "attrs.agent_session_id": "cb919fd9-0ed2-4b22-a275-0d60a3d02aad"
+}
+{
+  "runId": "320a2b4255b5a888cff10e6d39778dbd-68-0"
+}

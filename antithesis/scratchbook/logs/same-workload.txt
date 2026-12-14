@@ -1,0 +1,10 @@
+PASS 1 only SUT build inputs differ (90 changed lines)
+PASS 2 all 12 SUT services carry pre-fix SUT_REF
+PASS 3 linkedin-tidb-pd:4ecadf2f runs 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+PASS 3 linkedin-tidb-tidb-node:8b857efa-40df446afb69 runs 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+PASS 3 linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9 runs a1fdd6a59bb9c8a282c15677e1894501a52425cf
+PASS 3 linkedin-tidb-pd:4cd009c4 runs 4cd009c4db3c15215341a96521dd53e53c55e5bd
+PASS 3 linkedin-tidb-tidb-node:f43a1332-40df446afb69 runs f43a13324440f92209e2a9f04c0bbe9cf763978d
+PASS 3 linkedin-tidb-tikv-node:a150e456-77cc77d197b9 runs a150e4569fda1c64763fda297f4e09775759de4a
+PASS 4 same driver image linkedin-tidb-driver:f66ab9d4e0b2, layers 41e4af83fb0db355
+PASS 5 PATCH_SET unchanged (common on both)

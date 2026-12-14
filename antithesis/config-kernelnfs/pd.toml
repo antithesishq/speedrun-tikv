@@ -1,0 +1,10 @@
+# PD configuration for testing (antithesis/scratchbook/tuning.md); same for v8.5.2 and v8.5.8.
+[replication]
+# LinkedIn's replica factor: 5 copies of every region on 6 TiKV stores.
+max-replicas = 5
+
+[schedule]
+max-store-down-time = "60s"
+split-merge-interval = "30s"
+max-merge-region-size = 1
+max-merge-region-keys = 50

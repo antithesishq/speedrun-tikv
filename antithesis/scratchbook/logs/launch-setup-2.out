@@ -1,0 +1,33 @@
+warning: a bare number for --duration is deprecated; write 5m
+warning: --duration is deprecated, use --max-compute-hours instead
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfsprobe-nfs:v2
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfsprobe-nfs:v2@sha256:0e96e1b6d7849de5d27c3b64884d2e22bfffff613843ac16c5916a1a78f5d551
+Pushing image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfsprobe-nfsclient:v2
+Image pushed: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/linkedin-tidb-nfsprobe-nfsclient:v2@sha256:23d75a1f60c773f67f81085ebfca100f816f599299522c9ab6ecca1b0897c77c
+Building config image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config:20261211-205504-a91d
+Pushing config image: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config:20261211-205504-a91d
+Config image pushed successfully: us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository/snouty-config@sha256:3e8e77ac79b4644c9e44531604442ca15152efdabcb491fa5c657d011b8092c6
+
+Requesting Antithesis test run with params:
+{
+  "antithesis.test_name": "speedrun/linkedin-tidb/nfsprobe@v3",
+  "antithesis.description": "speedrun setup #2: nfs probe v3 (server seccomp unconfined for open_by_handle_at)",
+  "antithesis.duration": "5",
+  "antithesis.source": "speedrun-linkedin-tidb-nfsprobe",
+  "antithesis.config_image": "snouty-config@sha256:3e8e77ac79b4644c9e44531604442ca15152efdabcb491fa5c657d011b8092c6",
+  "attrs.tool": "speedrun",
+  "attrs.customer": "linkedin-tidb",
+  "attrs.system": "tidb",
+  "attrs.purpose": "setup",
+  "attrs.build": "nfsprobe3",
+  "attrs.ref": "nfsprobe",
+  "attrs.plugin_version": "0.3.0",
+  "attrs.focus": "broad",
+  "run.caller_type": "snouty",
+  "attrs.agent": "claude-code",
+  "attrs.agent_version": "2.1.346",
+  "attrs.agent_session_id": "cb919fd9-0ed2-4b22-a275-0d60a3d02aad"
+}
+{
+  "runId": "f7a315ca777d71637b36f7c1d7c843cf-68-0"
+}

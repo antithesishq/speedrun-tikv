@@ -1,0 +1,12 @@
+snouty --json launch \
+  --launcher simulation \
+  --param attrs.tool=speedrun --param attrs.customer=linkedin-tidb --param attrs.system=tidb \
+  --param attrs.purpose=setup --param attrs.build=current --param attrs.ref=a1fdd6a5 \
+  --param attrs.plugin_version=0.3.0 --param attrs.focus=broad \
+  --param "custom.exclude_from_faults=linkedin-tidb-driver" \
+  --param custom.memory=20 \
+  --config antithesis/config \
+  --duration 5 \
+  --source "speedrun-linkedin-tidb-current" \
+  --test-name "speedrun/linkedin-tidb/tidb@a1fdd6a5" \
+  --description "speedrun setup #3: first smoke run of the full cluster (v8.5.8), network faults only"

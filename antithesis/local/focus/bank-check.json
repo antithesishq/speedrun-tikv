@@ -1,0 +1,2 @@
+{"description": "Guarantee 3 local check: transfers and audits dominate",
+ "weights": {"bank_transfer": 20, "bank_audit": 10}}

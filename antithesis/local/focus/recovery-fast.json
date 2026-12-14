@@ -1,0 +1,4 @@
+{
+  "description": "local check of Guarantee 4's recovery check: run it every 30 s of driver time",
+  "cooldowns": {"recovery_check": 30}
+}

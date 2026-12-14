@@ -1,0 +1,177 @@
+{
+  "transaction commits within 300 s after faults stop": {
+    "guarantee": "guarantee-4",
+    "property": "recovers-after-faults",
+    "file": "antithesis/driver/tidb_driver/recovery.py",
+    "role": "check",
+    "type": "always"
+  },
+  "recovery check needed more than one attempt": {
+    "guarantee": "guarantee-4",
+    "property": "recovers-after-faults",
+    "file": "antithesis/driver/tidb_driver/recovery.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "recovery check started while a TiKV node was unreachable or busy": {
+    "guarantee": "guarantee-4",
+    "property": "recovers-after-faults",
+    "file": "antithesis/driver/tidb_driver/recovery.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a statement needing a revoked privilege was refused": {
+    "guarantee": "guarantee-1",
+    "property": "revoked-access-denied",
+    "file": "antithesis/driver/tidb_driver/rules_sec.py",
+    "role": "check",
+    "type": "always"
+  },
+  "a dropped user's new login was refused": {
+    "guarantee": "guarantee-1",
+    "property": "revoked-access-denied",
+    "file": "antithesis/driver/tidb_driver/rules_sec.py",
+    "role": "check",
+    "type": "always"
+  },
+  "a revoked privilege was checked on a different TiDB server within 10 s of the REVOKE": {
+    "guarantee": "guarantee-1",
+    "property": "revoked-access-denied",
+    "file": "antithesis/driver/tidb_driver/rules_sec.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a statement was denied on a server other than the one that ran the REVOKE": {
+    "guarantee": "guarantee-1",
+    "property": "revoked-access-denied",
+    "file": "antithesis/driver/tidb_driver/rules_sec.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a login was refused for a dropped or locked user": {
+    "guarantee": "guarantee-1",
+    "property": "revoked-access-denied",
+    "file": "antithesis/driver/tidb_driver/rules_sec.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a SELECT that reads no column, needing a revoked privilege, was refused": {
+    "guarantee": "guarantee-1",
+    "property": "revoked-access-denied",
+    "file": "antithesis/driver/tidb_driver/rules_sec.py",
+    "role": "check",
+    "type": "always"
+  },
+  "every acknowledged write reads back at its last acknowledged value or a later one": {
+    "guarantee": "guarantee-2",
+    "property": "acked-commits-survive",
+    "file": "antithesis/driver/tidb_driver/durability.py",
+    "role": "check",
+    "type": "always"
+  },
+  "a read that started after a write was acknowledged returned that write or a later one": {
+    "guarantee": "guarantee-2",
+    "property": "acked-commits-survive",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "check",
+    "type": "always"
+  },
+  "durability check read back keys after a TiKV node had been restarted": {
+    "guarantee": "guarantee-2",
+    "property": "acked-commits-survive",
+    "file": "antithesis/driver/tidb_driver/durability.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "durability check ran while a TiKV store was not Up": {
+    "guarantee": "guarantee-2",
+    "property": "acked-commits-survive",
+    "file": "antithesis/driver/tidb_driver/durability.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a kv write had an unknown outcome": {
+    "guarantee": "guarantee-2",
+    "property": "acked-commits-survive",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a point get returned the key's last acknowledged value": {
+    "guarantee": "guarantee-2",
+    "property": "acked-commits-survive",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "every audit snapshot sums to the bank's total": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "check",
+    "type": "always"
+  },
+  "no account balance is negative in an audit snapshot": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "check",
+    "type": "always"
+  },
+  "a transaction re-read accounts in its snapshot and saw the same balances": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "check",
+    "type": "always"
+  },
+  "a transfer re-read its source account after the debit and saw its read minus the amount": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "check",
+    "type": "always"
+  },
+  "an audit read its snapshot while transfers were in flight": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "an audit ran while a transfer with an unknown outcome was pending": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a pessimistic transfer committed": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "an optimistic transfer committed": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a transfer was refused for insufficient funds": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a transfer's COMMIT lost its connection (unknown outcome)": {
+    "guarantee": "guarantee-3",
+    "property": "snapshot-isolation-holds",
+    "file": "antithesis/driver/tidb_driver/rules_data.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  }
+}

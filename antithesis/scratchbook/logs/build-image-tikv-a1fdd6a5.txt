@@ -1,0 +1,2362 @@
+/dev/vda        158G   26G  124G  18% /
+Fri Dec 11 20:35:14 UTC 2026
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 7.21kB done
+#1 DONE 0.2s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#3 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 1.05MB / 15.19MB 0.2s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 7.20MB / 15.19MB 0.3s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 13.63MB / 15.19MB 0.5s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.5s done
+#3 DONE 0.9s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.7s done
+#3 DONE 1.6s
+
+#4 [internal] load metadata for docker.io/library/rust:1-bookworm
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#5 DONE 0.5s
+
+#4 [internal] load metadata for docker.io/library/rust:1-bookworm
+#4 DONE 0.6s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 165B done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#8 DONE 0.2s
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 resolve docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 resolve docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85 0.2s done
+#9 ...
+
+#8 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 DONE 0.4s
+
+#8 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 ...
+
+#7 [internal] load build context
+#7 transferring context: 107B done
+#7 DONE 0.7s
+
+#8 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.2s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 8.39MB / 28.25MB 0.5s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 12.58MB / 28.25MB 0.6s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 16.78MB / 28.25MB 0.8s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 20.97MB / 28.25MB 0.9s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 23.07MB / 28.25MB 1.1s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 26.21MB / 28.25MB 1.4s
+#8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 1.5s done
+#8 DONE 2.1s
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 4.19MB / 224.07MB 0.9s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 7.34MB / 212.33MB 0.8s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 11.70MB / 64.43MB 0.8s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 15.73MB / 64.43MB 0.9s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 20.97MB / 64.43MB 1.1s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 0B / 23.87MB 0.2s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 27.26MB / 64.43MB 1.2s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 2.10MB / 23.87MB 0.5s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 35.65MB / 64.43MB 1.5s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 5.24MB / 23.87MB 0.8s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 44.04MB / 64.43MB 1.8s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 8.39MB / 23.87MB 0.9s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 18.87MB / 212.33MB 2.0s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 50.33MB / 64.43MB 2.0s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 10.49MB / 23.87MB 1.1s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 57.67MB / 64.43MB 2.1s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 12.58MB / 23.87MB 1.2s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 62.91MB / 64.43MB 2.3s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 14.68MB / 23.87MB 1.4s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 16.78MB / 23.87MB 1.7s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 64.43MB / 64.43MB 2.6s done
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 18.87MB / 23.87MB 2.0s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 438.27kB / 48.53MB 0.2s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 23.87MB / 23.87MB 2.3s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 3.65MB / 48.53MB 0.3s
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 15.73MB / 224.07MB 3.2s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 23.87MB / 23.87MB 2.3s done
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 6.29MB / 48.53MB 0.5s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 30.41MB / 212.33MB 3.3s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 12.58MB / 48.53MB 0.6s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 19.92MB / 48.53MB 0.8s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 26.21MB / 48.53MB 0.9s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 29.36MB / 48.53MB 1.1s
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 29.36MB / 224.07MB 4.1s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 33.55MB / 48.53MB 1.2s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 39.34MB / 48.53MB 1.4s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 42.99MB / 212.33MB 4.2s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 44.04MB / 48.53MB 1.5s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 48.53MB / 48.53MB 1.7s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 48.53MB / 48.53MB 1.7s done
+#9 extracting sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 42.99MB / 224.07MB 4.8s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 55.57MB / 212.33MB 4.8s
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 54.53MB / 224.07MB 5.4s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 67.11MB / 212.33MB 5.6s
+#9 ...
+
+#8 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 4.9s done
+#8 DONE 7.0s
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 0.903 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 0.935 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 0.935 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#10 1.210 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#10 1.625 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#10 1.795 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#10 3.385 Fetched 9429 kB in 3s (3770 kB/s)
+#10 3.385 Reading package lists...
+#10 5.385 Reading package lists...
+#10 ...
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 183.50MB / 224.07MB 11.4s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 180.36MB / 212.33MB 11.4s
+#9 extracting sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 6.9s done
+#9 extracting sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 197.13MB / 224.07MB 12.2s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 192.94MB / 212.33MB 12.2s
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 208.52MB / 224.07MB 12.8s
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 205.52MB / 212.33MB 12.8s
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 223.35MB / 224.07MB 13.2s
+#9 sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 224.07MB / 224.07MB 13.5s done
+#9 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 212.33MB / 212.33MB 13.4s done
+#9 extracting sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 2.1s done
+#9 extracting sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8
+#9 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 5.385 Reading package lists...
+#10 6.768 Building dependency tree...
+#10 7.137 Reading state information...
+#10 7.778 The following additional packages will be installed:
+#10 7.778   dmsetup keyutils libbpf1 libbrotli1 libbsd0 libcap2-bin libcurl4
+#10 7.779   libdevmapper1.02.1 libelf1 libevent-core-2.1-7 libexpat1 libfuse3-3
+#10 7.780   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#10 7.780   libldap-2.5-0 libmnl0 libncursesw6 libnfsidmap1 libnghttp2-14 libnsl2
+#10 7.780   libproc2-0 libpsl5 libpython3-stdlib libpython3.11-minimal
+#10 7.793   libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2 libsasl2-modules-db
+#10 7.793   libsqlite3-0 libssh2-1 libssl3 libtirpc-common libtirpc3 libwrap0
+#10 7.793   libxtables12 media-types openssl python3 python3-minimal python3.11
+#10 7.793   python3.11-minimal readline-common rpcbind sensible-utils ucf
+#10 7.793 Suggested packages:
+#10 7.793   iproute2-doc krb5-doc krb5-user open-iscsi watchdog python3-doc python3-tk
+#10 7.793   python3-venv python3.11-venv python3.11-doc binutils binfmt-support
+#10 7.793   readline-doc
+#10 7.793 Recommended packages:
+#10 7.793   libatm1 libpam-cap krb5-locales libldap-common libgpm2 publicsuffix
+#10 7.793   libsasl2-modules psmisc
+#10 8.589 The following NEW packages will be installed:
+#10 8.589   ca-certificates curl dmsetup fuse3 iproute2 keyutils libbpf1 libbrotli1
+#10 8.589   libbsd0 libcap2-bin libcurl4 libdevmapper1.02.1 libelf1 libevent-core-2.1-7
+#10 8.589   libexpat1 libfuse3-3 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#10 8.589   libkrb5support0 libldap-2.5-0 libmnl0 libncursesw6 libnfsidmap1
+#10 8.589   libnghttp2-14 libnsl2 libproc2-0 libpsl5 libpython3-stdlib
+#10 8.589   libpython3.11-minimal libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2
+#10 8.589   libsasl2-modules-db libsqlite3-0 libssh2-1 libssl3 libtirpc-common libtirpc3
+#10 8.589   libwrap0 libxtables12 media-types nfs-common openssl procps python3
+#10 8.589   python3-minimal python3.11 python3.11-minimal readline-common rpcbind
+#10 8.589   sensible-utils ucf
+#10 8.647 0 upgraded, 55 newly installed, 0 to remove and 16 not upgraded.
+#10 8.647 Need to get 16.0 MB of archives.
+#10 8.647 After this operation, 51.6 MB of additional disk space will be used.
+#10 8.647 Get:1 http://deb.debian.org/debian bookworm/main amd64 dmsetup amd64 2:1.02.185-2 [82.0 kB]
+#10 8.659 Get:2 http://deb.debian.org/debian bookworm/main amd64 libdevmapper1.02.1 amd64 2:1.02.185-2 [133 kB]
+#10 8.659 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libevent-core-2.1-7 amd64 2.1.12-stable-8+deb12u1 [131 kB]
+#10 8.664 Get:4 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#10 8.665 Get:5 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#10 8.671 Get:6 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#10 8.673 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#10 8.707 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#10 8.714 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#10 8.714 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#10 8.714 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#10 8.715 Get:12 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#10 8.718 Get:13 http://deb.debian.org/debian bookworm/main amd64 libnfsidmap1 amd64 1:2.6.2-4+deb12u1 [54.9 kB]
+#10 8.719 Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+#10 8.720 Get:15 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
+#10 8.722 Get:16 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
+#10 8.723 Get:17 http://deb.debian.org/debian bookworm/main amd64 libwrap0 amd64 7.6.q-32 [54.9 kB]
+#10 8.725 Get:18 http://deb.debian.org/debian bookworm/main amd64 rpcbind amd64 1.2.6-6+b1 [48.3 kB]
+#10 8.729 Get:19 http://deb.debian.org/debian bookworm/main amd64 sensible-utils all 0.0.17+nmu1 [19.0 kB]
+#10 8.730 Get:20 http://deb.debian.org/debian bookworm/main amd64 ucf all 3.0043+nmu1+deb12u1 [55.3 kB]
+#10 8.732 Get:21 http://deb.debian.org/debian bookworm/main amd64 keyutils amd64 1.6.3-2 [54.5 kB]
+#10 8.738 Get:22 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u9 [821 kB]
+#10 8.754 Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#10 8.754 Get:24 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u9 [2055 kB]
+#10 8.802 Get:25 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
+#10 8.804 Get:26 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
+#10 8.813 Get:27 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
+#10 8.814 Get:28 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
+#10 8.819 Get:29 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
+#10 8.823 Get:30 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
+#10 8.834 Get:31 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u9 [1798 kB]
+#10 8.852 Get:32 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11 amd64 3.11.2-6+deb12u9 [575 kB]
+#10 8.858 Get:33 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
+#10 8.859 Get:34 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
+#10 8.860 Get:35 http://deb.debian.org/debian bookworm/main amd64 nfs-common amd64 1:2.6.2-4+deb12u1 [260 kB]
+#10 8.878 Get:36 http://deb.debian.org/debian bookworm/main amd64 libelf1 amd64 0.188-2.1 [174 kB]
+#10 8.880 Get:37 http://deb.debian.org/debian bookworm/main amd64 libbpf1 amd64 1:1.1.2-0+deb12u1 [145 kB]
+#10 8.882 Get:38 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#10 8.885 Get:39 http://deb.debian.org/debian bookworm/main amd64 libmnl0 amd64 1.0.4-3 [12.5 kB]
+#10 8.887 Get:40 http://deb.debian.org/debian bookworm/main amd64 libxtables12 amd64 1.8.9-2 [30.8 kB]
+#10 8.888 Get:41 http://deb.debian.org/debian bookworm/main amd64 libcap2-bin amd64 1:2.66-4+deb12u3+b1 [35.2 kB]
+#10 8.889 Get:42 http://deb.debian.org/debian bookworm/main amd64 iproute2 amd64 6.1.0-3 [1046 kB]
+#10 8.923 Get:43 http://deb.debian.org/debian bookworm/main amd64 libproc2-0 amd64 2:4.0.2-3 [62.8 kB]
+#10 8.925 Get:44 http://deb.debian.org/debian bookworm/main amd64 procps amd64 2:4.0.2-3 [709 kB]
+#10 8.932 Get:45 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#10 8.947 Get:46 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#10 8.950 Get:47 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#10 8.959 Get:48 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#10 8.959 Get:49 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#10 8.959 Get:50 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#10 8.962 Get:51 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#10 8.965 Get:52 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#10 8.969 Get:53 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#10 8.979 Get:54 http://deb.debian.org/debian bookworm/main amd64 libfuse3-3 amd64 3.14.0-4 [88.1 kB]
+#10 8.979 Get:55 http://deb.debian.org/debian bookworm/main amd64 fuse3 amd64 3.14.0-4 [35.9 kB]
+#10 9.465 debconf: delaying package configuration, since apt-utils is not installed
+#10 9.523 Fetched 16.0 MB in 0s (43.9 MB/s)
+#10 9.600 Selecting previously unselected package dmsetup.
+#10 9.606 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#10 9.633 Preparing to unpack .../00-dmsetup_2%3a1.02.185-2_amd64.deb ...
+#10 9.667 Unpacking dmsetup (2:1.02.185-2) ...
+#10 9.801 Selecting previously unselected package libdevmapper1.02.1:amd64.
+#10 9.809 Preparing to unpack .../01-libdevmapper1.02.1_2%3a1.02.185-2_amd64.deb ...
+#10 9.857 Unpacking libdevmapper1.02.1:amd64 (2:1.02.185-2) ...
+#10 10.01 Selecting previously unselected package libevent-core-2.1-7:amd64.
+#10 10.01 Preparing to unpack .../02-libevent-core-2.1-7_2.1.12-stable-8+deb12u1_amd64.deb ...
+#10 10.02 Unpacking libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+#10 10.18 Selecting previously unselected package libkrb5support0:amd64.
+#10 10.18 Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#10 10.25 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#10 10.44 Selecting previously unselected package libk5crypto3:amd64.
+#10 10.44 Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#10 10.46 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#10 10.65 Selecting previously unselected package libkeyutils1:amd64.
+#10 10.65 Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
+#10 10.67 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#10 11.25 Selecting previously unselected package libssl3:amd64.
+#10 11.26 Preparing to unpack .../06-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#10 11.31 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 11.96 Selecting previously unselected package libkrb5-3:amd64.
+#10 11.96 Preparing to unpack .../07-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#10 11.97 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#10 12.25 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#10 12.25 Preparing to unpack .../08-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#10 12.27 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#10 12.43 Selecting previously unselected package libsasl2-modules-db:amd64.
+#10 12.43 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 12.45 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 12.77 Selecting previously unselected package libsasl2-2:amd64.
+#10 12.77 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 12.79 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 12.97 Selecting previously unselected package libldap-2.5-0:amd64.
+#10 12.97 Preparing to unpack .../11-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#10 13.03 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 13.25 Selecting previously unselected package libnfsidmap1:amd64.
+#10 13.25 Preparing to unpack .../12-libnfsidmap1_1%3a2.6.2-4+deb12u1_amd64.deb ...
+#10 13.27 Unpacking libnfsidmap1:amd64 (1:2.6.2-4+deb12u1) ...
+#10 13.41 Selecting previously unselected package libtirpc-common.
+#10 13.42 Preparing to unpack .../13-libtirpc-common_1.3.3+ds-1_all.deb ...
+#10 13.44 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#10 13.60 Selecting previously unselected package libtirpc3:amd64.
+#10 13.60 Preparing to unpack .../14-libtirpc3_1.3.3+ds-1_amd64.deb ...
+#10 13.62 Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 13.79 Selecting previously unselected package libnsl2:amd64.
+#10 13.79 Preparing to unpack .../15-libnsl2_1.3.0-2_amd64.deb ...
+#10 13.83 Unpacking libnsl2:amd64 (1.3.0-2) ...
+#10 13.98 Selecting previously unselected package libwrap0:amd64.
+#10 13.98 Preparing to unpack .../16-libwrap0_7.6.q-32_amd64.deb ...
+#10 14.00 Unpacking libwrap0:amd64 (7.6.q-32) ...
+#10 14.25 Selecting previously unselected package rpcbind.
+#10 14.25 Preparing to unpack .../17-rpcbind_1.2.6-6+b1_amd64.deb ...
+#10 14.32 Unpacking rpcbind (1.2.6-6+b1) ...
+#10 14.48 Selecting previously unselected package sensible-utils.
+#10 14.48 Preparing to unpack .../18-sensible-utils_0.0.17+nmu1_all.deb ...
+#10 14.51 Unpacking sensible-utils (0.0.17+nmu1) ...
+#10 14.68 Selecting previously unselected package ucf.
+#10 14.68 Preparing to unpack .../19-ucf_3.0043+nmu1+deb12u1_all.deb ...
+#10 14.71 Moving old data out of the way
+#10 14.71 Unpacking ucf (3.0043+nmu1+deb12u1) ...
+#10 ...
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 extracting sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 7.2s done
+#9 DONE 22.1s
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 14.93 Selecting previously unselected package keyutils.
+#10 14.93 Preparing to unpack .../20-keyutils_1.6.3-2_amd64.deb ...
+#10 14.95 Unpacking keyutils (1.6.3-2) ...
+#10 15.15 Selecting previously unselected package libpython3.11-minimal:amd64.
+#10 15.17 Preparing to unpack .../21-libpython3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#10 15.17 Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#10 15.52 Selecting previously unselected package libexpat1:amd64.
+#10 15.52 Preparing to unpack .../22-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#10 15.54 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 15.75 Selecting previously unselected package python3.11-minimal.
+#10 15.75 Preparing to unpack .../23-python3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#10 15.78 Unpacking python3.11-minimal (3.11.2-6+deb12u9) ...
+#10 16.27 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 16.31 Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#10 16.39 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 16.46 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#10 18.26 Selecting previously unselected package python3-minimal.
+#10 18.26 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6670 files and directories currently installed.)
+#10 18.27 Preparing to unpack .../0-python3-minimal_3.11.2-1+b1_amd64.deb ...
+#10 18.29 Unpacking python3-minimal (3.11.2-1+b1) ...
+#10 18.46 Selecting previously unselected package media-types.
+#10 18.46 Preparing to unpack .../1-media-types_10.0.0_all.deb ...
+#10 18.48 Unpacking media-types (10.0.0) ...
+#10 18.64 Selecting previously unselected package libncursesw6:amd64.
+#10 18.64 Preparing to unpack .../2-libncursesw6_6.4-4_amd64.deb ...
+#10 18.65 Unpacking libncursesw6:amd64 (6.4-4) ...
+#10 18.77 Selecting previously unselected package readline-common.
+#10 18.77 Preparing to unpack .../3-readline-common_8.2-1.3_all.deb ...
+#10 18.78 Unpacking readline-common (8.2-1.3) ...
+#10 18.96 Selecting previously unselected package libreadline8:amd64.
+#10 18.96 Preparing to unpack .../4-libreadline8_8.2-1.3_amd64.deb ...
+#10 18.98 Unpacking libreadline8:amd64 (8.2-1.3) ...
+#10 19.26 Selecting previously unselected package libsqlite3-0:amd64.
+#10 19.26 Preparing to unpack .../5-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
+#10 19.28 Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#10 19.52 Selecting previously unselected package libpython3.11-stdlib:amd64.
+#10 19.52 Preparing to unpack .../6-libpython3.11-stdlib_3.11.2-6+deb12u9_amd64.deb ...
+#10 19.54 Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#10 19.91 Selecting previously unselected package python3.11.
+#10 19.91 Preparing to unpack .../7-python3.11_3.11.2-6+deb12u9_amd64.deb ...
+#10 19.91 Unpacking python3.11 (3.11.2-6+deb12u9) ...
+#10 20.07 Selecting previously unselected package libpython3-stdlib:amd64.
+#10 20.07 Preparing to unpack .../8-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
+#10 20.08 Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#10 20.18 Setting up python3-minimal (3.11.2-1+b1) ...
+#10 20.67 Selecting previously unselected package python3.
+#10 20.67 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7122 files and directories currently installed.)
+#10 20.67 Preparing to unpack .../00-python3_3.11.2-1+b1_amd64.deb ...
+#10 20.70 Unpacking python3 (3.11.2-1+b1) ...
+#10 20.90 Selecting previously unselected package nfs-common.
+#10 20.90 Preparing to unpack .../01-nfs-common_1%3a2.6.2-4+deb12u1_amd64.deb ...
+#10 20.92 Unpacking nfs-common (1:2.6.2-4+deb12u1) ...
+#10 21.12 Selecting previously unselected package libelf1:amd64.
+#10 21.12 Preparing to unpack .../02-libelf1_0.188-2.1_amd64.deb ...
+#10 21.13 Unpacking libelf1:amd64 (0.188-2.1) ...
+#10 21.27 Selecting previously unselected package libbpf1:amd64.
+#10 21.27 Preparing to unpack .../03-libbpf1_1%3a1.1.2-0+deb12u1_amd64.deb ...
+#10 21.30 Unpacking libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#10 21.46 Selecting previously unselected package libbsd0:amd64.
+#10 21.46 Preparing to unpack .../04-libbsd0_0.11.7-2_amd64.deb ...
+#10 21.47 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#10 21.61 Selecting previously unselected package libmnl0:amd64.
+#10 21.61 Preparing to unpack .../05-libmnl0_1.0.4-3_amd64.deb ...
+#10 21.62 Unpacking libmnl0:amd64 (1.0.4-3) ...
+#10 21.73 Selecting previously unselected package libxtables12:amd64.
+#10 21.73 Preparing to unpack .../06-libxtables12_1.8.9-2_amd64.deb ...
+#10 21.75 Unpacking libxtables12:amd64 (1.8.9-2) ...
+#10 21.84 Selecting previously unselected package libcap2-bin.
+#10 21.85 Preparing to unpack .../07-libcap2-bin_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#10 21.87 Unpacking libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#10 22.02 Selecting previously unselected package iproute2.
+#10 22.02 Preparing to unpack .../08-iproute2_6.1.0-3_amd64.deb ...
+#10 22.03 Unpacking iproute2 (6.1.0-3) ...
+#10 22.42 Selecting previously unselected package libproc2-0:amd64.
+#10 22.43 Preparing to unpack .../09-libproc2-0_2%3a4.0.2-3_amd64.deb ...
+#10 22.44 Unpacking libproc2-0:amd64 (2:4.0.2-3) ...
+#10 22.64 Selecting previously unselected package procps.
+#10 22.64 Preparing to unpack .../10-procps_2%3a4.0.2-3_amd64.deb ...
+#10 22.68 Unpacking procps (2:4.0.2-3) ...
+#10 22.92 Selecting previously unselected package openssl.
+#10 22.92 Preparing to unpack .../11-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#10 22.94 Unpacking openssl (3.0.22-1~deb12u2) ...
+#10 23.41 Selecting previously unselected package ca-certificates.
+#10 23.41 Preparing to unpack .../12-ca-certificates_20250419~deb12u2_all.deb ...
+#10 23.44 Unpacking ca-certificates (20250419~deb12u2) ...
+#10 23.63 Selecting previously unselected package libbrotli1:amd64.
+#10 23.63 Preparing to unpack .../13-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#10 23.64 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 23.79 Selecting previously unselected package libnghttp2-14:amd64.
+#10 23.79 Preparing to unpack .../14-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#10 23.80 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 23.90 Selecting previously unselected package libpsl5:amd64.
+#10 23.90 Preparing to unpack .../15-libpsl5_0.21.2-1_amd64.deb ...
+#10 23.92 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#10 24.05 Selecting previously unselected package librtmp1:amd64.
+#10 24.05 Preparing to unpack .../16-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#10 24.06 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 24.18 Selecting previously unselected package libssh2-1:amd64.
+#10 24.18 Preparing to unpack .../17-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#10 24.20 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 24.39 Selecting previously unselected package libcurl4:amd64.
+#10 24.39 Preparing to unpack .../18-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#10 24.40 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#10 24.51 Selecting previously unselected package curl.
+#10 24.51 Preparing to unpack .../19-curl_7.88.1-10+deb12u15_amd64.deb ...
+#10 24.52 Unpacking curl (7.88.1-10+deb12u15) ...
+#10 24.71 Selecting previously unselected package libfuse3-3:amd64.
+#10 24.71 Preparing to unpack .../20-libfuse3-3_3.14.0-4_amd64.deb ...
+#10 24.72 Unpacking libfuse3-3:amd64 (3.14.0-4) ...
+#10 24.86 Selecting previously unselected package fuse3.
+#10 24.86 Preparing to unpack .../21-fuse3_3.14.0-4_amd64.deb ...
+#10 24.87 Unpacking fuse3 (3.14.0-4) ...
+#10 ...
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 extracting sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b
+#9 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 25.08 Setting up media-types (10.0.0) ...
+#10 25.28 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#10 25.34 Setting up libpsl5:amd64 (0.21.2-1) ...
+#10 25.39 Setting up libtirpc-common (1.3.3+ds-1) ...
+#10 25.44 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 25.47 Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#10 25.52 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 25.56 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#10 25.61 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 25.66 Setting up libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#10 25.70 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 25.73 Setting up libproc2-0:amd64 (2:4.0.2-3) ...
+#10 25.77 Setting up libmnl0:amd64 (1.0.4-3) ...
+#10 25.80 Setting up libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+#10 25.87 Setting up libncursesw6:amd64 (6.4-4) ...
+#10 25.89 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#10 25.95 Setting up libfuse3-3:amd64 (3.14.0-4) ...
+#10 25.99 Setting up libxtables12:amd64 (1.8.9-2) ...
+#10 26.02 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 26.06 Setting up keyutils (1.6.3-2) ...
+#10 26.10 Setting up sensible-utils (0.0.17+nmu1) ...
+#10 26.13 Setting up procps (2:4.0.2-3) ...
+#10 26.25 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 26.27 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#10 26.32 Setting up openssl (3.0.22-1~deb12u2) ...
+#10 26.40 Setting up libbsd0:amd64 (0.11.7-2) ...
+#10 26.45 Setting up libelf1:amd64 (0.188-2.1) ...
+#10 26.50 Setting up readline-common (8.2-1.3) ...
+#10 26.55 Setting up libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#10 26.58 Setting up libreadline8:amd64 (8.2-1.3) ...
+#10 26.62 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 26.65 Setting up fuse3 (3.14.0-4) ...
+#10 26.73 Setting up ca-certificates (20250419~deb12u2) ...
+#10 26.92 debconf: unable to initialize frontend: Dialog
+#10 26.92 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 26.92 debconf: falling back to frontend: Readline
+#10 26.92 debconf: unable to initialize frontend: Readline
+#10 26.92 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 26.92 debconf: falling back to frontend: Teletype
+#10 28.52 Updating certificates in /etc/ssl/certs...
+#10 ...
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 extracting sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 14.9s done
+#9 DONE 37.0s
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 extracting sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc
+#9 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 30.41 148 added, 0 removed; done.
+#10 30.49 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#10 30.52 Setting up ucf (3.0043+nmu1+deb12u1) ...
+#10 30.86 debconf: unable to initialize frontend: Dialog
+#10 30.86 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 30.86 debconf: falling back to frontend: Readline
+#10 30.86 debconf: unable to initialize frontend: Readline
+#10 30.86 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 30.86 debconf: falling back to frontend: Teletype
+#10 30.93 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#10 30.97 Setting up curl (7.88.1-10+deb12u15) ...
+#10 31.01 Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 31.06 Setting up libnfsidmap1:amd64 (1:2.6.2-4+deb12u1) ...
+#10 31.12 Setting up iproute2 (6.1.0-3) ...
+#10 31.42 debconf: unable to initialize frontend: Dialog
+#10 31.42 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 31.42 debconf: falling back to frontend: Readline
+#10 31.42 debconf: unable to initialize frontend: Readline
+#10 31.42 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 31.42 debconf: falling back to frontend: Teletype
+#10 31.49 Setting up libnsl2:amd64 (1.3.0-2) ...
+#10 31.54 Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#10 31.57 Setting up libwrap0:amd64 (7.6.q-32) ...
+#10 31.63 Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#10 31.69 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#10 33.11 Setting up rpcbind (1.2.6-6+b1) ...
+#10 33.45 invoke-rc.d: could not determine current runlevel
+#10 33.46 invoke-rc.d: policy-rc.d denied execution of start.
+#10 34.05 Setting up python3 (3.11.2-1+b1) ...
+#10 34.09 running python rtupdate hooks for python3.11...
+#10 34.09 running python post-rtupdate hooks for python3.11...
+#10 34.30 Setting up libdevmapper1.02.1:amd64 (2:1.02.185-2) ...
+#10 34.33 Setting up dmsetup (2:1.02.185-2) ...
+#10 34.44 Setting up nfs-common (1:2.6.2-4+deb12u1) ...
+#10 34.75 debconf: unable to initialize frontend: Dialog
+#10 34.75 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 34.75 debconf: falling back to frontend: Readline
+#10 34.75 debconf: unable to initialize frontend: Readline
+#10 34.75 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 34.75 debconf: falling back to frontend: Teletype
+#10 34.89 
+#10 34.89 Creating config file /etc/idmapd.conf with new version
+#10 35.15 debconf: unable to initialize frontend: Dialog
+#10 35.15 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 35.15 debconf: falling back to frontend: Readline
+#10 35.15 debconf: unable to initialize frontend: Readline
+#10 35.15 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 35.15 debconf: falling back to frontend: Teletype
+#10 35.56 debconf: unable to initialize frontend: Dialog
+#10 35.56 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 35.56 debconf: falling back to frontend: Readline
+#10 35.56 debconf: unable to initialize frontend: Readline
+#10 35.56 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 35.56 debconf: falling back to frontend: Teletype
+#10 35.72 
+#10 35.72 Creating config file /etc/nfs.conf with new version
+#10 35.83 Adding system user `statd' (UID 101) ...
+#10 35.83 Adding new user `statd' (UID 101) with group `nogroup' ...
+#10 35.92 Not creating home directory `/var/lib/nfs'.
+#10 35.97 invoke-rc.d: could not determine current runlevel
+#10 35.97 invoke-rc.d: policy-rc.d denied execution of start.
+#10 36.19 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#10 36.25 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#10 36.31 Updating certificates in /etc/ssl/certs...
+#10 38.58 0 added, 0 removed; done.
+#10 38.58 Running hooks in /etc/ca-certificates/update.d...
+#10 38.58 done.
+#10 DONE 41.2s
+
+#9 [build  1/11] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 extracting sha256:288ecf7056b68ee304729f9b3b50ff20e66978f5aad5584e50ad7d9fab83b3bc 13.1s done
+#9 DONE 50.1s
+
+#11 [build  2/11] RUN apt-get update && apt-get install -y --no-install-recommends       git ca-certificates curl build-essential cmake perl python3 pkg-config unzip       clang libclang-dev protobuf-compiler golang-go binutils  && rm -rf /var/lib/apt/lists/*
+#11 1.322 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#11 1.399 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#11 1.463 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#11 1.610 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#11 2.100 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#11 2.100 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#11 3.983 Fetched 9429 kB in 3s (3489 kB/s)
+#11 3.983 Reading package lists...
+#11 5.268 Reading package lists...
+#11 6.409 Building dependency tree...
+#11 6.704 Reading state information...
+#11 7.277 git is already the newest version (1:2.39.5-0+deb12u3).
+#11 7.277 ca-certificates is already the newest version (20250419~deb12u2).
+#11 7.277 curl is already the newest version (7.88.1-10+deb12u15).
+#11 7.277 perl is already the newest version (5.36.0-7+deb12u4).
+#11 7.277 perl set to manually installed.
+#11 7.277 python3 is already the newest version (3.11.2-1+b1).
+#11 7.277 python3 set to manually installed.
+#11 7.277 pkg-config is already the newest version (1.8.1-1).
+#11 7.277 pkg-config set to manually installed.
+#11 7.277 unzip is already the newest version (6.0-28+deb12u1).
+#11 7.277 binutils is already the newest version (2.40-2).
+#11 7.277 binutils set to manually installed.
+#11 7.277 The following additional packages will be installed:
+#11 7.277   clang-14 cmake-data golang-1.19-go golang-1.19-src golang-src libarchive13
+#11 7.277   libclang-14-dev libclang-common-14-dev libclang-cpp14 libclang1-14 libgc1
+#11 7.277   libjsoncpp25 libllvm14 libobjc-12-dev libobjc4 libprotobuf32 libprotoc32
+#11 7.277   librhash0 libuv1 libz3-4 llvm-14-linker-tools
+#11 7.280 Suggested packages:
+#11 7.280   clang-14-doc wasi-libc cmake-doc cmake-format elpa-cmake-mode ninja-build
+#11 7.280   bzr | brz lrzip protobuf-mode-el
+#11 7.280 Recommended packages:
+#11 7.280   llvm-14-dev libclang-rt-14-dev libprotobuf-dev
+#11 7.626 The following NEW packages will be installed:
+#11 7.627   build-essential clang clang-14 cmake cmake-data golang-1.19-go
+#11 7.627   golang-1.19-src golang-go golang-src libarchive13 libclang-14-dev
+#11 7.627   libclang-common-14-dev libclang-cpp14 libclang-dev libclang1-14 libgc1
+#11 7.628   libjsoncpp25 libllvm14 libobjc-12-dev libobjc4 libprotobuf32 libprotoc32
+#11 7.629   librhash0 libuv1 libz3-4 llvm-14-linker-tools protobuf-compiler
+#11 7.695 0 upgraded, 27 newly installed, 0 to remove and 21 not upgraded.
+#11 7.695 Need to get 166 MB of archives.
+#11 7.695 After this operation, 1009 MB of additional disk space will be used.
+#11 7.695 Get:1 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#11 7.704 Get:2 http://deb.debian.org/debian bookworm/main amd64 libz3-4 amd64 4.8.12-3.1 [7216 kB]
+#11 7.932 Get:3 http://deb.debian.org/debian bookworm/main amd64 libllvm14 amd64 1:14.0.6-12 [21.8 MB]
+#11 8.301 Get:4 http://deb.debian.org/debian bookworm/main amd64 libclang-cpp14 amd64 1:14.0.6-12 [11.1 MB]
+#11 8.473 Get:5 http://deb.debian.org/debian bookworm/main amd64 libgc1 amd64 1:8.2.2-3 [245 kB]
+#11 8.486 Get:6 http://deb.debian.org/debian bookworm/main amd64 libobjc4 amd64 12.2.0-14+deb12u1 [43.2 kB]
+#11 8.486 Get:7 http://deb.debian.org/debian bookworm/main amd64 libobjc-12-dev amd64 12.2.0-14+deb12u1 [170 kB]
+#11 8.487 Get:8 http://deb.debian.org/debian bookworm/main amd64 libclang-common-14-dev all 1:14.0.6-12 [890 kB]
+#11 8.502 Get:9 http://deb.debian.org/debian bookworm/main amd64 llvm-14-linker-tools amd64 1:14.0.6-12 [1288 kB]
+#11 8.520 Get:10 http://deb.debian.org/debian bookworm/main amd64 libclang1-14 amd64 1:14.0.6-12 [6157 kB]
+#11 8.606 Get:11 http://deb.debian.org/debian bookworm/main amd64 clang-14 amd64 1:14.0.6-12 [102 kB]
+#11 8.608 Get:12 http://deb.debian.org/debian bookworm/main amd64 clang amd64 1:14.0-55.7~deb12u1 [5144 B]
+#11 8.608 Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 libarchive13 amd64 3.6.2-1+deb12u5 [345 kB]
+#11 8.612 Get:14 http://deb.debian.org/debian bookworm/main amd64 libjsoncpp25 amd64 1.9.5-4 [78.6 kB]
+#11 8.616 Get:15 http://deb.debian.org/debian bookworm/main amd64 librhash0 amd64 1.4.3-3 [134 kB]
+#11 8.616 Get:16 http://deb.debian.org/debian bookworm/main amd64 libuv1 amd64 1.44.2-1+deb12u1 [136 kB]
+#11 8.616 Get:17 http://deb.debian.org/debian bookworm/main amd64 cmake-data all 3.25.1-1 [2026 kB]
+#11 8.657 Get:18 http://deb.debian.org/debian bookworm/main amd64 cmake amd64 3.25.1-1 [8692 kB]
+#11 8.789 Get:19 http://deb.debian.org/debian bookworm/main amd64 golang-1.19-src all 1.19.8-2 [18.3 MB]
+#11 9.321 Get:20 http://deb.debian.org/debian bookworm/main amd64 golang-1.19-go amd64 1.19.8-2 [62.7 MB]
+#11 10.33 Get:21 http://deb.debian.org/debian bookworm/main amd64 golang-src all 2:1.19~1 [5756 B]
+#11 10.34 Get:22 http://deb.debian.org/debian bookworm/main amd64 golang-go amd64 2:1.19~1 [45.0 kB]
+#11 10.34 Get:23 http://deb.debian.org/debian bookworm/main amd64 libclang-14-dev amd64 1:14.0.6-12 [23.1 MB]
+#11 10.65 Get:24 http://deb.debian.org/debian bookworm/main amd64 libclang-dev amd64 1:14.0-55.7~deb12u1 [4728 B]
+#11 10.65 Get:25 http://deb.debian.org/debian bookworm/main amd64 libprotobuf32 amd64 3.21.12-3+deb12u1 [932 kB]
+#11 10.66 Get:26 http://deb.debian.org/debian bookworm/main amd64 libprotoc32 amd64 3.21.12-3+deb12u1 [830 kB]
+#11 10.67 Get:27 http://deb.debian.org/debian bookworm/main amd64 protobuf-compiler amd64 3.21.12-3+deb12u1 [84.2 kB]
+#11 11.17 debconf: delaying package configuration, since apt-utils is not installed
+#11 11.28 Fetched 166 MB in 3s (55.2 MB/s)
+#11 11.35 Selecting previously unselected package build-essential.
+#11 11.35 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 23260 files and directories currently installed.)
+#11 11.41 Preparing to unpack .../00-build-essential_12.9_amd64.deb ...
+#11 11.42 Unpacking build-essential (12.9) ...
+#11 11.58 Selecting previously unselected package libz3-4:amd64.
+#11 11.59 Preparing to unpack .../01-libz3-4_4.8.12-3.1_amd64.deb ...
+#11 11.62 Unpacking libz3-4:amd64 (4.8.12-3.1) ...
+#11 12.86 Selecting previously unselected package libllvm14:amd64.
+#11 12.86 Preparing to unpack .../02-libllvm14_1%3a14.0.6-12_amd64.deb ...
+#11 12.88 Unpacking libllvm14:amd64 (1:14.0.6-12) ...
+#11 14.97 Selecting previously unselected package libclang-cpp14.
+#11 14.98 Preparing to unpack .../03-libclang-cpp14_1%3a14.0.6-12_amd64.deb ...
+#11 15.00 Unpacking libclang-cpp14 (1:14.0.6-12) ...
+#11 16.22 Selecting previously unselected package libgc1:amd64.
+#11 16.23 Preparing to unpack .../04-libgc1_1%3a8.2.2-3_amd64.deb ...
+#11 16.25 Unpacking libgc1:amd64 (1:8.2.2-3) ...
+#11 16.60 Selecting previously unselected package libobjc4:amd64.
+#11 16.60 Preparing to unpack .../05-libobjc4_12.2.0-14+deb12u1_amd64.deb ...
+#11 16.62 Unpacking libobjc4:amd64 (12.2.0-14+deb12u1) ...
+#11 16.78 Selecting previously unselected package libobjc-12-dev:amd64.
+#11 16.79 Preparing to unpack .../06-libobjc-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+#11 16.82 Unpacking libobjc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#11 17.03 Selecting previously unselected package libclang-common-14-dev.
+#11 17.03 Preparing to unpack .../07-libclang-common-14-dev_1%3a14.0.6-12_all.deb ...
+#11 17.08 Unpacking libclang-common-14-dev (1:14.0.6-12) ...
+#11 17.55 Selecting previously unselected package llvm-14-linker-tools.
+#11 17.55 Preparing to unpack .../08-llvm-14-linker-tools_1%3a14.0.6-12_amd64.deb ...
+#11 17.58 Unpacking llvm-14-linker-tools (1:14.0.6-12) ...
+#11 17.99 Selecting previously unselected package libclang1-14.
+#11 17.99 Preparing to unpack .../09-libclang1-14_1%3a14.0.6-12_amd64.deb ...
+#11 18.03 Unpacking libclang1-14 (1:14.0.6-12) ...
+#11 18.96 Selecting previously unselected package clang-14.
+#11 18.96 Preparing to unpack .../10-clang-14_1%3a14.0.6-12_amd64.deb ...
+#11 18.98 Unpacking clang-14 (1:14.0.6-12) ...
+#11 19.18 Selecting previously unselected package clang.
+#11 19.19 Preparing to unpack .../11-clang_1%3a14.0-55.7~deb12u1_amd64.deb ...
+#11 19.21 Unpacking clang (1:14.0-55.7~deb12u1) ...
+#11 19.34 Selecting previously unselected package libarchive13:amd64.
+#11 19.35 Preparing to unpack .../12-libarchive13_3.6.2-1+deb12u5_amd64.deb ...
+#11 19.36 Unpacking libarchive13:amd64 (3.6.2-1+deb12u5) ...
+#11 19.53 Selecting previously unselected package libjsoncpp25:amd64.
+#11 19.53 Preparing to unpack .../13-libjsoncpp25_1.9.5-4_amd64.deb ...
+#11 19.54 Unpacking libjsoncpp25:amd64 (1.9.5-4) ...
+#11 19.71 Selecting previously unselected package librhash0:amd64.
+#11 19.71 Preparing to unpack .../14-librhash0_1.4.3-3_amd64.deb ...
+#11 19.73 Unpacking librhash0:amd64 (1.4.3-3) ...
+#11 19.95 Selecting previously unselected package libuv1:amd64.
+#11 19.95 Preparing to unpack .../15-libuv1_1.44.2-1+deb12u1_amd64.deb ...
+#11 19.98 Unpacking libuv1:amd64 (1.44.2-1+deb12u1) ...
+#11 20.19 Selecting previously unselected package cmake-data.
+#11 20.20 Preparing to unpack .../16-cmake-data_3.25.1-1_all.deb ...
+#11 20.23 Unpacking cmake-data (3.25.1-1) ...
+#11 21.59 Selecting previously unselected package cmake.
+#11 21.59 Preparing to unpack .../17-cmake_3.25.1-1_amd64.deb ...
+#11 21.61 Unpacking cmake (3.25.1-1) ...
+#11 22.89 Selecting previously unselected package golang-1.19-src.
+#11 22.90 Preparing to unpack .../18-golang-1.19-src_1.19.8-2_all.deb ...
+#11 22.92 Unpacking golang-1.19-src (1.19.8-2) ...
+#11 28.60 Selecting previously unselected package golang-1.19-go.
+#11 28.61 Preparing to unpack .../19-golang-1.19-go_1.19.8-2_amd64.deb ...
+#11 28.65 Unpacking golang-1.19-go (1.19.8-2) ...
+#11 35.00 Selecting previously unselected package golang-src.
+#11 35.01 Preparing to unpack .../20-golang-src_2%3a1.19~1_all.deb ...
+#11 35.02 Unpacking golang-src (2:1.19~1) ...
+#11 35.13 Selecting previously unselected package golang-go:amd64.
+#11 35.13 Preparing to unpack .../21-golang-go_2%3a1.19~1_amd64.deb ...
+#11 35.15 Unpacking golang-go:amd64 (2:1.19~1) ...
+#11 35.29 Selecting previously unselected package libclang-14-dev.
+#11 35.30 Preparing to unpack .../22-libclang-14-dev_1%3a14.0.6-12_amd64.deb ...
+#11 35.33 Unpacking libclang-14-dev (1:14.0.6-12) ...
+#11 39.16 Selecting previously unselected package libclang-dev.
+#11 39.16 Preparing to unpack .../23-libclang-dev_1%3a14.0-55.7~deb12u1_amd64.deb ...
+#11 39.18 Unpacking libclang-dev (1:14.0-55.7~deb12u1) ...
+#11 39.28 Selecting previously unselected package libprotobuf32:amd64.
+#11 39.28 Preparing to unpack .../24-libprotobuf32_3.21.12-3+deb12u1_amd64.deb ...
+#11 39.29 Unpacking libprotobuf32:amd64 (3.21.12-3+deb12u1) ...
+#11 39.54 Selecting previously unselected package libprotoc32:amd64.
+#11 39.54 Preparing to unpack .../25-libprotoc32_3.21.12-3+deb12u1_amd64.deb ...
+#11 39.55 Unpacking libprotoc32:amd64 (3.21.12-3+deb12u1) ...
+#11 39.77 Selecting previously unselected package protobuf-compiler.
+#11 39.77 Preparing to unpack .../26-protobuf-compiler_3.21.12-3+deb12u1_amd64.deb ...
+#11 39.79 Unpacking protobuf-compiler (3.21.12-3+deb12u1) ...
+#11 39.99 Setting up libarchive13:amd64 (3.6.2-1+deb12u5) ...
+#11 40.07 Setting up golang-1.19-src (1.19.8-2) ...
+#11 40.11 Setting up libz3-4:amd64 (4.8.12-3.1) ...
+#11 40.13 Setting up libuv1:amd64 (1.44.2-1+deb12u1) ...
+#11 40.17 Setting up libjsoncpp25:amd64 (1.9.5-4) ...
+#11 40.19 Setting up libgc1:amd64 (1:8.2.2-3) ...
+#11 40.22 Setting up libllvm14:amd64 (1:14.0.6-12) ...
+#11 40.25 Setting up libprotobuf32:amd64 (3.21.12-3+deb12u1) ...
+#11 40.28 Setting up librhash0:amd64 (1.4.3-3) ...
+#11 40.30 Setting up build-essential (12.9) ...
+#11 40.37 Setting up cmake-data (3.25.1-1) ...
+#11 40.41 Setting up llvm-14-linker-tools (1:14.0.6-12) ...
+#11 40.44 Setting up golang-src (2:1.19~1) ...
+#11 40.47 Setting up libprotoc32:amd64 (3.21.12-3+deb12u1) ...
+#11 40.49 Setting up golang-1.19-go (1.19.8-2) ...
+#11 40.51 Setting up protobuf-compiler (3.21.12-3+deb12u1) ...
+#11 40.54 Setting up golang-go:amd64 (2:1.19~1) ...
+#11 40.59 Setting up libclang1-14 (1:14.0.6-12) ...
+#11 40.62 Setting up libobjc4:amd64 (12.2.0-14+deb12u1) ...
+#11 40.64 Setting up libclang-common-14-dev (1:14.0.6-12) ...
+#11 40.67 Setting up libclang-cpp14 (1:14.0.6-12) ...
+#11 40.69 Setting up libobjc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#11 40.71 Setting up libclang-14-dev (1:14.0.6-12) ...
+#11 40.75 Setting up cmake (3.25.1-1) ...
+#11 40.78 Setting up clang-14 (1:14.0.6-12) ...
+#11 40.81 Setting up libclang-dev (1:14.0-55.7~deb12u1) ...
+#11 40.85 Setting up clang (1:14.0-55.7~deb12u1) ...
+#11 40.97 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#11 DONE 46.7s
+
+#12 [build  3/11] RUN git clone --filter=blob:none "https://github.com/tikv/tikv" /src && git -C /src checkout --detach "a1fdd6a59bb9c8a282c15677e1894501a52425cf"
+#12 0.691 Cloning into '/src'...
+#12 4.548 Updating files:   0% (2/1557)Updating files:   1% (16/1557)Updating files:   2% (32/1557)Updating files:   3% (47/1557)Updating files:   4% (63/1557)Updating files:   5% (78/1557)Updating files:   6% (94/1557)Updating files:   7% (109/1557)Updating files:   8% (125/1557)Updating files:   9% (141/1557)Updating files:  10% (156/1557)Updating files:  11% (172/1557)Updating files:  12% (187/1557)Updating files:  13% (203/1557)Updating files:  14% (218/1557)Updating files:  15% (234/1557)Updating files:  16% (250/1557)Updating files:  17% (265/1557)Updating files:  18% (281/1557)Updating files:  19% (296/1557)Updating files:  20% (312/1557)Updating files:  21% (327/1557)Updating files:  22% (343/1557)Updating files:  23% (359/1557)Updating files:  24% (374/1557)Updating files:  25% (390/1557)Updating files:  26% (405/1557)Updating files:  27% (421/1557)Updating files:  28% (436/1557)Updating files:  29% (452/1557)Updating files:  30% (468/1557)Updating files:  31% (483/1557)Updating files:  32% (499/1557)Updating files:  33% (514/1557)Updating files:  34% (530/1557)Updating files:  35% (545/1557)Updating files:  36% (561/1557)Updating files:  37% (577/1557)Updating files:  38% (592/1557)Updating files:  39% (608/1557)Updating files:  40% (623/1557)Updating files:  41% (639/1557)Updating files:  42% (654/1557)Updating files:  43% (670/1557)Updating files:  44% (686/1557)Updating files:  45% (701/1557)Updating files:  46% (717/1557)Updating files:  47% (732/1557)Updating files:  48% (748/1557)Updating files:  49% (763/1557)Updating files:  50% (779/1557)Updating files:  51% (795/1557)Updating files:  52% (810/1557)Updating files:  53% (826/1557)Updating files:  54% (841/1557)Updating files:  55% (857/1557)Updating files:  56% (872/1557)Updating files:  57% (888/1557)Updating files:  58% (904/1557)Updating files:  59% (919/1557)Updating files:  60% (935/1557)Updating files:  61% (950/1557)Updating files:  62% (966/1557)Updating files:  63% (981/1557)Updating files:  64% (997/1557)Updating files:  65% (1013/1557)Updating files:  66% (1028/1557)Updating files:  67% (1044/1557)Updating files:  68% (1059/1557)Updating files:  69% (1075/1557)Updating files:  70% (1090/1557)Updating files:  71% (1106/1557)Updating files:  72% (1122/1557)Updating files:  73% (1137/1557)Updating files:  74% (1153/1557)Updating files:  75% (1168/1557)Updating files:  76% (1184/1557)Updating files:  77% (1199/1557)Updating files:  78% (1215/1557)Updating files:  79% (1231/1557)Updating files:  80% (1246/1557)Updating files:  81% (1262/1557)Updating files:  82% (1277/1557)Updating files:  83% (1293/1557)Updating files:  84% (1308/1557)Updating files:  85% (1324/1557)Updating files:  86% (1340/1557)Updating files:  87% (1355/1557)Updating files:  88% (1371/1557)Updating files:  89% (1386/1557)Updating files:  90% (1402/1557)Updating files:  91% (1417/1557)Updating files:  92% (1433/1557)Updating files:  93% (1449/1557)Updating files:  94% (1464/1557)Updating files:  95% (1480/1557)Updating files:  96% (1495/1557)Updating files:  97% (1511/1557)Updating files:  98% (1526/1557)Updating files:  99% (1542/1557)Updating files: 100% (1557/1557)Updating files: 100% (1557/1557), done.
+#12 6.644 HEAD is now at a1fdd6a59 server: retry raft address resolution when store is not found (#19993) (#19999)
+#12 DONE 6.9s
+
+#13 [build  4/11] COPY patches/ /patches/
+#13 DONE 0.2s
+
+#14 [build  5/11] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do echo "applying $p"; git -C /src apply --whitespace=nowarn "$p"; done;     fi
+#14 DONE 0.5s
+
+#15 [build  6/11] WORKDIR /src
+#15 DONE 0.1s
+
+#16 [build  7/11] RUN set -e; want=$(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml rust-toolchain 2>/dev/null | head -1);     echo "ref wants toolchain: ${want}; RUST_TOOLCHAIN=nightly-2026-01-30";     if [ -n "$want" ] && [ "$want" != "nightly-2026-01-30" ]; then       echo "ERROR: pass --build-arg RUST_TOOLCHAIN=${want} for this ref" >&2; exit 1; fi;     rustup toolchain install "nightly-2026-01-30" --profile minimal && rustc --version && cargo --version
+#16 0.525 ref wants toolchain: nightly-2026-01-30; RUST_TOOLCHAIN=nightly-2026-01-30
+#16 0.540 info: syncing channel updates for nightly-2026-01-30-x86_64-unknown-linux-gnu
+#16 1.037 info: latest update on 2026-01-30 for version 1.95.0-nightly (842bd5be2 2026-01-29)
+#16 1.037 info: downloading 3 components
+#16 17.34 
+#16 17.36   nightly-2026-01-30-x86_64-unknown-linux-gnu installed - rustc 1.95.0-nightly (842bd5be2 2026-01-29)
+#16 17.36 
+#16 17.36 info: checking for self-update (current version: 1.29.3)
+#16 17.48 rustc 1.95.0-nightly (842bd5be2 2026-01-29)
+#16 17.52 cargo 1.95.0-nightly (efcd9f586 2026-01-23)
+#16 DONE 19.3s
+
+#17 [build  8/11] RUN set -e; mkdir -p /opt/antithesis-instrumentation;     curl -fsSLA antithesis-skill "https://crates.io/api/v1/crates/antithesis-instrumentation/0.1.1/download"       | tar xz --strip-components=1 -C /opt/antithesis-instrumentation;     minor=$(rustc --version | sed -E 's/^rustc 1\.([0-9]+).*/\1/');     if [ "$minor" -lt 85 ]; then       echo "rustc 1.$minor < 1.85: porting antithesis-instrumentation to edition 2021";       cd /opt/antithesis-instrumentation;       sed -i -e 's/^edition = "2024"/edition = "2021"/' -e '/^autolib *=/d' Cargo.toml;       sed -i 's/cargo::/cargo:/g' build.rs;       sed -i -e 's/^unsafe extern "C" {/extern "C" {/'              -e 's/#\[unsafe(link_section = "\.init_array")\]/#[link_section = ".init_array"]/' src/lib.rs;       cat src/lib.rs | tail -12;     fi
+#17 DONE 0.8s
+
+#18 [build  9/11] RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=cargo-git,target=/usr/local/cargo/git     set -e;     for c in tikv-server tikv-ctl; do       cargo add --manifest-path cmd/$c/Cargo.toml antithesis-instrumentation --path /opt/antithesis-instrumentation;       printf '\n// Antithesis coverage instrumentation runtime shim (speedrun build).\nuse antithesis_instrumentation as _;\n' >> cmd/$c/src/main.rs;     done;     git -C /src status --short
+#18 0.552       Adding antithesis-instrumentation (local) to dependencies
+#18 0.630     Updating git repository `https://github.com/rust-lang/cmake-rs`
+#18 0.820     Updating git repository `https://github.com/tikv/fs2-rs`
+#18 0.921     Updating git repository `https://github.com/pingcap/rust-protobuf`
+#18 2.308     Updating git submodule `https://github.com/google/protobuf`
+#18 12.39     Updating git submodule `https://github.com/google/benchmark.git`
+#18 12.57     Updating git repository `https://github.com/tikv/raft-rs`
+#18 13.41     Updating git repository `https://github.com/tikv/rust-snappy.git`
+#18 13.50     Updating git submodule `https://github.com/google/snappy.git`
+#18 13.85     Updating git repository `https://github.com/tikv/sysinfo`
+#18 14.39     Updating git repository `https://github.com/tikv/tame-oauth`
+#18 14.58     Updating crates.io index
+#18 14.71     Updating git repository `https://github.com/pingcap/kvproto.git`
+#18 21.85     Updating git repository `https://github.com/tikv/raft-engine.git`
+#18 22.40     Updating git repository `https://github.com/tikv/slog-global.git`
+#18 22.89     Updating git repository `https://github.com/tikv/tokio`
+#18 23.50     Updating git repository `https://github.com/tikv/yatp.git`
+#18 24.15     Updating git repository `https://github.com/tikv/procinfo-rs`
+#18 24.86     Updating git repository `https://github.com/tikv/tracing-active-tree.git`
+#18 25.01     Updating git repository `https://github.com/tikv/rust-rocksdb.git`
+#18 26.87     Updating git submodule `https://github.com/tikv/rocksdb.git`
+#18 63.32     Updating git submodule `https://github.com/tikv/titan.git`
+#18 63.97     Updating git repository `https://github.com/tikv/encoding_rs.git`
+#18 66.60     Updating git repository `https://github.com/pingcap/tipb.git`
+#18 71.44      Locking 1 package to latest compatible version
+#18 71.44       Adding antithesis-instrumentation v0.1.1 (/opt/antithesis-instrumentation)
+#18 71.84       Adding antithesis-instrumentation (local) to dependencies
+#18 72.66  M Cargo.lock
+#18 72.66  M cmd/tikv-ctl/Cargo.toml
+#18 72.66  M cmd/tikv-ctl/src/main.rs
+#18 72.66  M cmd/tikv-server/Cargo.toml
+#18 72.66  M cmd/tikv-server/src/main.rs
+#18 DONE 74.2s
+
+#19 [build 10/11] RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=cargo-git,target=/usr/local/cargo/git     --mount=type=cache,id=tikv-target-a1fdd6a59bb9c8a282c15677e1894501a52425cf,target=/src/target     set -e;     export TIKV_BUILD_GIT_HASH=$(git rev-parse HEAD)            TIKV_BUILD_GIT_TAG=$(git describe --tags --always 2>/dev/null || echo unknown)            TIKV_BUILD_GIT_BRANCH=HEAD            TIKV_ENABLE_FEATURES="memory-engine jemalloc portable sse test-engine-kv-rocksdb test-engine-raft-raft-engine trace-async-tasks openssl-vendored" TIKV_PROFILE=release            CARGO_BUILD_JOBS=16 CARGO_BUILD_PIPELINING=true;     cargo build --release --no-default-features --features "memory-engine jemalloc portable sse test-engine-kv-rocksdb test-engine-raft-raft-engine trace-async-tasks openssl-vendored"       --config 'build.target = "x86_64-unknown-linux-gnu"'       --config 'profile.release.debug = true'       --config 'profile.release.lto = false'       --config 'target.x86_64-unknown-linux-gnu.rustflags = ["-Ccodegen-units=1", "-Cpasses=sancov-module", "-Cllvm-args=-sanitizer-coverage-level=3", "-Cllvm-args=-sanitizer-coverage-trace-pc-guard", "-Cllvm-args=-sanitizer-coverage-pc-table", "-Clink-args=-Wl,--build-id"]';     mkdir -p /out;     cp target/x86_64-unknown-linux-gnu/release/tikv-server target/x86_64-unknown-linux-gnu/release/tikv-ctl /out/
+#19 1.525  Downloading crates ...
+#19 1.617   Downloaded RustyXML v0.3.0
+#19 1.621   Downloaded async-stream v0.2.0
+#19 1.628   Downloaded crossbeam-channel v0.5.15
+#19 1.637   Downloaded anyhow v1.0.103
+#19 1.650   Downloaded equivalent v1.0.1
+#19 1.655   Downloaded ahash v0.7.8
+#19 1.663   Downloaded foreign-types-shared v0.1.1
+#19 1.666   Downloaded darling_macro v0.10.1
+#19 1.668   Downloaded foreign-types v0.3.2
+#19 1.672   Downloaded find-msvc-tools v0.1.9
+#19 1.699   Downloaded heck v0.5.0
+#19 1.719   Downloaded hex v0.3.2
+#19 1.735   Downloaded httparse v1.10.1
+#19 1.749   Downloaded ipnetwork v0.15.1
+#19 1.757   Downloaded mur3 v0.1.0
+#19 1.763   Downloaded hyper-util v0.1.20
+#19 1.779   Downloaded bytes v1.11.1
+#19 1.791   Downloaded itoa v1.0.17
+#19 1.797   Downloaded lazycell v1.3.0
+#19 1.805   Downloaded mime_guess v2.0.5
+#19 1.811   Downloaded parking_lot v0.11.1
+#19 1.834   Downloaded powerfmt v0.2.0
+#19 1.847   Downloaded ref-cast-impl v1.0.25
+#19 1.849   Downloaded quinn-udp v0.5.14
+#19 1.861   Downloaded rand_core v0.5.1
+#19 1.882   Downloaded rand_core v0.9.5
+#19 1.895   Downloaded semver v0.9.0
+#19 1.906   Downloaded take_mut v0.2.2
+#19 1.907   Downloaded term v0.7.0
+#19 1.920   Downloaded serde_qs v0.8.5
+#19 1.932   Downloaded time-macros-impl v0.1.2
+#19 1.946   Downloaded thiserror-impl v2.0.12
+#19 1.970   Downloaded utf8_iter v1.0.4
+#19 1.970   Downloaded zstd-safe v5.0.2+zstd.1.5.2
+#19 1.978   Downloaded uuid v0.8.2
+#19 1.991   Downloaded zerovec-derive v0.10.3
+#19 1.994   Downloaded zstd-safe v7.2.1
+#19 1.999   Downloaded vec_map v0.8.1
+#19 2.004   Downloaded which v4.2.4
+#19 2.011   Downloaded zstd v0.11.2+zstd.1.5.2
+#19 2.023   Downloaded writeable v0.5.5
+#19 2.032   Downloaded write16 v1.0.0
+#19 2.041   Downloaded syn v2.0.117
+#19 2.069   Downloaded xmlparser v0.13.6
+#19 2.075   Downloaded protobuf v3.7.2
+#19 2.106   Downloaded tokio-util v0.7.18
+#19 2.123   Downloaded tower-http v0.6.8
+#19 2.141   Downloaded url v2.5.4
+#19 2.150   Downloaded unicode-segmentation v1.3.0
+#19 2.156   Downloaded tonic v0.14.5
+#19 2.165   Downloaded zerovec v0.10.4
+#19 2.187   Downloaded serde_with v3.21.0
+#19 2.220   Downloaded time v0.3.47
+#19 2.255   Downloaded webpki-roots v1.0.7
+#19 2.266   Downloaded zerocopy v0.7.32
+#19 2.304   Downloaded tracing-subscriber v0.3.23
+#19 2.342   Downloaded regex-syntax v0.8.11
+#19 2.384   Downloaded chrono-tz v0.5.3
+#19 2.414   Downloaded zerocopy v0.8.27
+#19 2.459   Downloaded syn v1.0.103
+#19 2.491   Downloaded openssl v0.10.80
+#19 2.514   Downloaded bstr v0.2.8
+#19 2.534   Downloaded reqwest v0.11.23
+#19 2.549   Downloaded bzip2-sys v0.1.11+1.0.8
+#19 2.573   Downloaded object v0.26.2
+#19 2.593   Downloaded tracing v0.1.44
+#19 2.630   Downloaded aws-sdk-kms v1.103.0
+#19 2.716   Downloaded ring v0.17.14
+#19 2.795   Downloaded regex-automata v0.4.14
+#19 2.828   Downloaded unicase v2.9.0
+#19 2.833   Downloaded tower v0.5.3
+#19 2.860   Downloaded tokio-native-tls v0.3.0
+#19 2.873   Downloaded libc v0.2.176
+#19 2.941   Downloaded textwrap v0.15.0
+#19 2.948   Downloaded serde_core v1.0.228
+#19 2.978   Downloaded icu_properties_data v1.5.0
+#19 2.978   Downloaded serde_with_macros v3.21.0
+#19 2.978   Downloaded linux-raw-sys v0.1.4
+#19 3.021   Downloaded libz-sys v1.1.22
+#19 3.065   Downloaded tinyvec v1.6.0
+#19 3.073   Downloaded thiserror v1.0.40
+#19 3.080   Downloaded tikv-jemalloc-sys v0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7
+#19 3.147   Downloaded sha2 v0.10.8
+#19 3.155   Downloaded tokio v1.50.0
+#19 3.228   Downloaded waker-fn v1.1.0
+#19 3.231   Downloaded ucd-trie v0.1.3
+#19 3.234   Downloaded typenum v1.16.0
+#19 3.239   Downloaded toml v0.5.7
+#19 3.249   Downloaded tokio-rustls v0.26.4
+#19 3.254   Downloaded symbolic-demangle v12.8.0
+#19 3.273   Downloaded zstd-sys v2.0.13+zstd.1.5.6
+#19 3.352   Downloaded slog-json v2.3.0
+#19 3.355   Downloaded serde v1.0.228
+#19 3.364   Downloaded zerofrom-derive v0.1.5
+#19 3.367   Downloaded walkdir v2.3.1
+#19 3.371   Downloaded aws-sdk-s3 v1.126.0
+#19 3.556   Downloaded twox-hash v1.6.3
+#19 3.560   Downloaded hyper v0.14.28
+#19 3.575   Downloaded bindgen v0.65.1
+#19 3.588   Downloaded unicode-ident v1.0.5
+#19 3.595   Downloaded tz-rs v0.6.14
+#19 3.603   Downloaded slog v2.5.2
+#19 3.608   Downloaded rustls v0.23.40
+#19 3.631   Downloaded rayon v1.5.3
+#19 3.647   Downloaded clap v3.1.6
+#19 3.664   Downloaded tracing-core v0.1.36
+#19 3.671   Downloaded rhai v1.7.0
+#19 3.696   Downloaded linux-raw-sys v0.4.12
+#19 3.766   Downloaded zstd v0.13.2
+#19 3.774   Downloaded zmij v1.0.21
+#19 3.779   Downloaded zerofrom v0.1.5
+#19 3.779   Downloaded yoke-derive v0.7.5
+#19 3.782   Downloaded version_check v0.9.4
+#19 3.786   Downloaded version_check v0.1.5
+#19 3.790   Downloaded utf16_iter v1.0.5
+#19 3.799   Downloaded tower-layer v0.3.3
+#19 3.799   Downloaded shlex v1.3.0
+#19 3.799   Downloaded rustls-webpki v0.103.13
+#19 3.808   Downloaded yoke v0.7.5
+#19 3.812   Downloaded want v0.3.0
+#19 3.815   Downloaded vsimd v0.8.0
+#19 3.819   Downloaded vcpkg v0.2.11
+#19 3.822   Downloaded uuid v1.7.0
+#19 3.828   Downloaded unicode-width v0.1.6
+#19 3.832   Downloaded time-macros v0.2.27
+#19 3.837   Downloaded tame-gcs v0.10.0
+#19 3.846   Downloaded signal-hook-registry v1.4.0
+#19 3.848   Downloaded signal-hook v0.3.14
+#19 3.854   Downloaded rustix v0.36.16
+#19 3.893   Downloaded regex-automata v0.1.8
+#19 3.900   Downloaded quick-xml v0.22.0
+#19 3.915   Downloaded untrusted v0.9.0
+#19 3.919   Downloaded try-lock v0.2.2
+#19 3.921   Downloaded tracing-attributes v0.1.31
+#19 3.928   Downloaded tower-service v0.3.3
+#19 3.930   Downloaded tokio-openssl v0.6.1
+#19 3.933   Downloaded tinyvec_macros v0.1.1
+#19 3.936   Downloaded tinystr v0.7.6
+#19 3.939   Downloaded time v0.2.27
+#19 3.947   Downloaded sync_wrapper v1.0.2
+#19 3.949   Downloaded strum_macros v0.20.1
+#19 3.953   Downloaded strum v0.20.0
+#19 3.955   Downloaded spin v0.10.1
+#19 3.961   Downloaded sharded-slab v0.1.7
+#19 3.971   Downloaded serde_json v1.0.149
+#19 3.987   Downloaded serde_derive v1.0.228
+#19 3.994   Downloaded ryu v1.0.23
+#19 4.003   Downloaded regex-lite v0.1.5
+#19 4.010   Downloaded aws-sdk-sts v1.100.0
+#19 4.042   Downloaded zeroize v1.8.2
+#19 4.046   Downloaded urlencoding v2.1.3
+#19 4.049   Downloaded tonic-prost v0.14.5
+#19 4.052   Downloaded tokio-stream v0.1.18
+#19 4.066   Downloaded tokio-macros v2.6.1
+#19 4.066   Downloaded time-macros v0.1.1
+#19 4.067   Downloaded time-core v0.1.8
+#19 4.070   Downloaded thiserror v2.0.12
+#19 4.084   Downloaded textwrap v0.11.0
+#19 4.088   Downloaded termtree v0.5.1
+#19 4.092   Downloaded tempfile v3.8.0
+#19 4.098   Downloaded symbolic-common v12.8.0
+#19 4.100   Downloaded subtle v2.5.0
+#19 4.106   Downloaded grpcio-sys v0.10.3+1.44.0-patched
+#19 4.923   Downloaded protobuf-build v0.15.1
+#19 5.000   Downloaded strsim v0.9.2
+#19 5.003   Downloaded static_assertions v1.1.0
+#19 5.007   Downloaded stable_deref_trait v1.2.0
+#19 5.010   Downloaded serde_path_to_error v0.1.5
+#19 5.013   Downloaded semver-parser v0.10.2
+#19 5.017   Downloaded reqwest v0.12.28
+#19 5.029   Downloaded rand v0.9.4
+#19 5.038   Downloaded quick-xml v0.31.0
+#19 5.052   Downloaded protobuf-parse v3.7.2
+#19 5.065   Downloaded tikv-jemallocator v0.6.1
+#19 5.069   Downloaded tikv-jemalloc-ctl v0.6.1
+#19 5.073   Downloaded thread_local v1.1.4
+#19 5.076   Downloaded thiserror-impl v1.0.40
+#19 5.081   Downloaded termcolor v1.1.3
+#19 5.083   Downloaded synstructure v0.13.1
+#19 5.085   Downloaded sync_wrapper v0.1.1
+#19 5.087   Downloaded strum_macros v0.26.4
+#19 5.093   Downloaded strsim v0.11.1
+#19 5.097   Downloaded strsim v0.10.0
+#19 5.101   Downloaded strsim v0.8.0
+#19 5.105   Downloaded str_stack v0.1.0
+#19 5.107   Downloaded standback v0.2.17
+#19 5.116   Downloaded slog_derive v0.2.0
+#19 5.116   Downloaded slog-term v2.8.1
+#19 5.121   Downloaded slog-async v2.6.0
+#19 5.124   Downloaded slab v0.4.11
+#19 5.129   Downloaded serde_repr v0.1.9
+#19 5.133   Downloaded semver v0.11.0
+#19 5.139   Downloaded schemars v1.0.3
+#19 5.182   Downloaded schemars v0.9.0
+#19 5.202   Downloaded crc-fast v1.9.0
+#19 5.232   Downloaded strum v0.26.3
+#19 5.234   Downloaded socket2 v0.5.7
+#19 5.241   Downloaded serde_urlencoded v0.7.1
+#19 5.245   Downloaded semver v1.0.4
+#19 5.252   Downloaded rustls-pki-types v1.14.1
+#19 5.262   Downloaded rand v0.8.5
+#19 5.276   Downloaded socket2 v0.6.3
+#19 5.282   Downloaded smartstring v1.0.1
+#19 5.287   Downloaded sha1 v0.10.6
+#19 5.290   Downloaded semver-parser v0.7.0
+#19 5.295   Downloaded rustversion v1.0.22
+#19 5.301   Downloaded rustls-pemfile v2.2.0
+#19 5.308   Downloaded rustix v0.38.19
+#19 5.375   Downloaded lz4-sys v1.9.5
+#19 5.417   Downloaded hyper v1.9.0
+#19 5.432   Downloaded clap v2.33.0
+#19 5.457   Downloaded async-compression v0.4.27
+#19 5.482   Downloaded rustc_version v0.2.3
+#19 5.484   Downloaded rustc-hash v1.0.1
+#19 5.487   Downloaded rand_core v0.6.4
+#19 5.492   Downloaded rand v0.7.3
+#19 5.505   Downloaded prost-types v0.14.3
+#19 5.516   Downloaded smallvec v1.13.2
+#19 5.523   Downloaded rustls-native-certs v0.8.3
+#19 5.529   Downloaded rhai_codegen v1.4.1
+#19 5.546   Downloaded protobuf-codegen v3.7.2
+#19 5.561   Downloaded pprof v0.15.0
+#19 5.578   Downloaded pin-project v1.0.11
+#19 5.647   Downloaded parse-zoneinfo v0.3.0
+#19 5.654   Downloaded aws-config v1.8.15
+#19 5.688   Downloaded serde_ignored v0.1.2
+#19 5.691   Downloaded semver v0.10.0
+#19 5.696   Downloaded seahash v4.1.0
+#19 5.701   Downloaded scopeguard v1.1.0
+#19 5.704   Downloaded same-file v1.0.5
+#19 5.707   Downloaded rustc_version v0.4.0
+#19 5.711   Downloaded rustc-hash v2.1.2
+#19 5.714   Downloaded rustc-demangle v0.1.23
+#19 5.718   Downloaded rev_lines v0.2.1
+#19 5.720   Downloaded regex v1.12.4
+#19 5.732   Downloaded ref-cast v1.0.25
+#19 5.738   Downloaded rand_chacha v0.3.0
+#19 5.740   Downloaded quinn-proto v0.11.15
+#19 5.753   Downloaded quinn v0.11.9
+#19 5.760   Downloaded prometheus v0.13.0
+#19 5.768   Downloaded procfs v0.12.0
+#19 5.777   Downloaded prettyplease v0.2.34
+#19 5.790   Downloaded pest v2.1.3
+#19 5.799   Downloaded oauth2 v4.4.2
+#19 5.806   Downloaded num_threads v0.1.6
+#19 5.811   Downloaded aws-sigv4 v1.4.2
+#19 5.910   Downloaded aws-runtime v1.7.2
+#19 5.921   Downloaded aho-corasick v1.1.2
+#19 5.935   Downloaded rustc_version v0.3.3
+#19 5.938   Downloaded rgb v0.8.50
+#19 5.946   Downloaded rayon-core v1.9.3
+#19 5.955   Downloaded rand_chacha v0.9.0
+#19 5.959   Downloaded quote v1.0.37
+#19 5.964   Downloaded proc-macro-error-attr v1.0.4
+#19 5.967   Downloaded pnet_sys v0.25.0
+#19 5.969   Downloaded pin-utils v0.1.0
+#19 5.971   Downloaded parking_lot_core v0.9.1
+#19 5.976   Downloaded openssl-sys v0.9.117
+#19 5.987   Downloaded num-traits v0.2.17
+#19 5.993   Downloaded nom v5.1.0
+#19 6.012   Downloaded nix v0.24.1
+#19 6.037   Downloaded mio v1.1.0
+#19 6.050   Downloaded mio v0.6.23
+#19 6.063   Downloaded minimal-lexical v0.2.1
+#19 6.073   Downloaded iri-string v0.7.12
+#19 6.091   Downloaded indexmap v2.11.1
+#19 6.101   Downloaded farmhash v1.1.5
+#19 6.136   Downloaded bon-macros v3.7.1
+#19 6.162   Downloaded prost-derive v0.14.3
+#19 6.165   Downloaded pnet_datalink v0.23.1
+#19 6.171   Downloaded once_cell v1.19.0
+#19 6.176   Downloaded notify v4.0.17
+#19 6.190   Downloaded nom v2.2.1
+#19 6.200   Downloaded nix v0.26.2
+#19 6.234   Downloaded itertools v0.14.0
+#19 6.265   Downloaded inferno v0.11.3
+#19 6.286   Downloaded icu_properties v1.5.1
+#19 6.286   Downloaded icu_normalizer v1.5.0
+#19 6.299   Downloaded backtrace v0.3.61
+#19 6.320   Downloaded rand_chacha v0.2.1
+#19 6.321   Downloaded predicates v3.1.3
+#19 6.334   Downloaded ppv-lite86 v0.2.21
+#19 6.336   Downloaded pin-project-lite v0.2.15
+#19 6.353   Downloaded pin-project-internal v1.0.11
+#19 6.356   Downloaded ordered-float v2.10.0
+#19 6.365   Downloaded lazy_static v1.4.0
+#19 6.369   Downloaded http v0.2.12
+#19 6.377   Downloaded prometheus-static-metric v0.5.1
+#19 6.382   Downloaded proc-macro-hack v0.5.20+deprecated
+#19 6.390   Downloaded proc-macro-error v1.0.4
+#19 6.400   Downloaded predicates-tree v1.0.12
+#19 6.402   Downloaded predicates-core v1.0.9
+#19 6.404   Downloaded num-integer v0.1.45
+#19 6.418   Downloaded num-format v0.4.0
+#19 6.425   Downloaded itertools v0.10.0
+#19 6.443   Downloaded idna v1.0.3
+#19 6.449   Downloaded icu_provider v1.5.0
+#19 6.454   Downloaded icu_normalizer_data v1.5.0
+#19 6.457   Downloaded http-types v2.12.0
+#19 6.499   Downloaded http v1.4.0
+#19 6.513   Downloaded aws-smithy-types v1.4.6
+#19 6.525   Downloaded protobuf-support v3.7.2
+#19 6.527   Downloaded prost v0.14.3
+#19 6.531   Downloaded proc-macro2 v1.0.95
+#19 6.538   Downloaded pkg-config v0.3.16
+#19 6.540   Downloaded percent-encoding v2.3.1
+#19 6.542   Downloaded peeking_take_while v0.1.2
+#19 6.545   Downloaded parking_lot_core v0.8.3
+#19 6.549   Downloaded parking_lot v0.12.1
+#19 6.555   Downloaded parking v2.1.0
+#19 6.559   Downloaded page_size v0.4.2
+#19 6.562   Downloaded outref v0.5.1
+#19 6.562   Downloaded openssl-probe v0.2.1
+#19 6.567   Downloaded openssl-probe v0.1.2
+#19 6.570   Downloaded num_cpus v1.16.0
+#19 6.585   Downloaded num-iter v0.1.43
+#19 6.588   Downloaded num-derive v0.4.2
+#19 6.593   Downloaded num-conv v0.2.0
+#19 6.595   Downloaded num-complex v0.3.0
+#19 6.602   Downloaded num v0.3.0
+#19 6.605   Downloaded nom v7.1.3
+#19 6.621   Downloaded nodrop v0.1.13
+#19 6.623   Downloaded net2 v0.2.37
+#19 6.630   Downloaded native-tls v0.2.12
+#19 6.659   Downloaded mockall_derive v0.13.1
+#19 6.666   Downloaded mockall v0.13.1
+#19 6.671   Downloaded mio-extras v2.0.6
+#19 6.679   Downloaded miniz_oxide v0.4.4
+#19 6.681   Downloaded mime v0.3.16
+#19 6.684   Downloaded memoffset v0.6.4
+#19 6.688   Downloaded memmap2 v0.9.3
+#19 6.694   Downloaded md5 v0.8.0
+#19 6.699   Downloaded md5 v0.7.0
+#19 6.700   Downloaded match-template v0.0.1
+#19 6.703   Downloaded lru-slab v0.1.2
+#19 6.705   Downloaded log v0.4.28
+#19 6.714   Downloaded libloading v0.7.0
+#19 6.720   Downloaded jobserver v0.1.32
+#19 6.729   Downloaded io-lifetimes v1.0.4
+#19 6.737   Downloaded inotify v0.7.1
+#19 6.739   Downloaded clang-sys v1.1.1
+#19 6.746   Downloaded cc v1.2.61
+#19 6.754   Downloaded bitflags v2.11.1
+#19 6.761   Downloaded base64 v0.21.7
+#19 6.771   Downloaded aws-smithy-http-client v1.1.12
+#19 6.783   Downloaded aws-smithy-async v1.2.14
+#19 6.789   Downloaded pnet_base v0.22.0
+#19 6.794   Downloaded pdqselect v0.1.0
+#19 6.794   Downloaded paste v1.0.4
+#19 6.804   Downloaded os_str_bytes v6.0.0
+#19 6.809   Downloaded openssl-macros v0.1.1
+#19 6.812   Downloaded num-rational v0.3.0
+#19 6.815   Downloaded more-asserts v0.2.1
+#19 6.820   Downloaded md-5 v0.10.6
+#19 6.825   Downloaded litemap v0.7.4
+#19 6.830   Downloaded icu_locid_transform v1.5.0
+#19 6.837   Downloaded icu_locid v1.5.0
+#19 6.849   Downloaded http-body-util v0.1.3
+#19 6.851   Downloaded memchr v2.7.1
+#19 6.870   Downloaded lru v0.16.3
+#19 6.870   Downloaded lock_api v0.4.6
+#19 6.870   Downloaded ipnet v2.12.0
+#19 6.874   Downloaded inotify-sys v0.1.5
+#19 6.875   Downloaded indextree v4.6.0
+#19 6.881   Downloaded idna_adapter v1.2.0
+#19 6.881   Downloaded icu_locid_transform_data v1.5.0
+#19 6.887   Downloaded humantime v2.1.0
+#19 6.890   Downloaded azure_security_keyvault v0.18.0
+#19 6.905   Downloaded azure_identity v0.18.1
+#19 6.919   Downloaded itoa v0.4.4
+#19 6.922   Downloaded iovec v0.1.4
+#19 6.925   Downloaded instant v0.1.12
+#19 6.929   Downloaded keyed_priority_queue v0.4.1
+#19 6.933   Downloaded ident_case v1.0.1
+#19 6.934   Downloaded cfg-if v1.0.0
+#19 6.938   Downloaded c2-chacha v0.2.2
+#19 6.942   Downloaded is-terminal v0.4.2
+#19 6.944   Downloaded infer v0.2.3
+#19 6.953   Downloaded indexmap v1.9.3
+#19 6.961   Downloaded if_chain v1.0.2
+#19 6.964   Downloaded icu_provider_macros v1.5.0
+#19 6.966   Downloaded icu_collections v1.5.0
+#19 6.981   Downloaded hmac v0.12.1
+#19 6.985   Downloaded crc64fast v0.1.0
+#19 6.990   Downloaded cpufeatures v0.2.12
+#19 6.993   Downloaded arc-swap v0.4.8
+#19 6.998   Downloaded hyper-rustls v0.27.9
+#19 7.004   Downloaded http-body v0.4.6
+#19 7.008   Downloaded hashbrown v0.16.1
+#19 7.055   Downloaded google-cloud-auth v1.0.0
+#19 7.055   Downloaded bs58 v0.5.1
+#19 7.055   Downloaded bitflags v1.3.2
+#19 7.061   Downloaded bitfield v0.13.2
+#19 7.065   Downloaded azure_storage v0.18.0
+#19 7.072   Downloaded aws-smithy-json v0.62.5
+#19 7.077   Downloaded aws-smithy-http v0.63.6
+#19 7.084   Downloaded aws-smithy-checksums v0.64.6
+#19 7.089   Downloaded async-lock v3.4.1
+#19 7.096   Downloaded memoffset v0.7.1
+#19 7.100   Downloaded httpdate v1.0.0
+#19 7.103   Downloaded h2 v0.4.13
+#19 7.123   Downloaded google-cloud-wkt v1.0.0
+#19 7.143   Downloaded gimli v0.25.0
+#19 7.187   Downloaded encoding_rs v0.8.33
+#19 7.254   Downloaded crossbeam-deque v0.8.3
+#19 7.257   Downloaded bytes-utils v0.1.4
+#19 7.262   Downloaded byteorder v1.4.3
+#19 7.271   Downloaded aws-smithy-xml v0.60.15
+#19 7.276   Downloaded async-stream-impl v0.2.0
+#19 7.278   Downloaded async-channel v1.6.1
+#19 7.280   Downloaded arrayvec v0.4.11
+#19 7.288   Downloaded iana-time-zone v0.1.60
+#19 7.293   Downloaded hyper-tls v0.5.0
+#19 7.298   Downloaded hyper-timeout v0.5.2
+#19 7.298   Downloaded http-body v1.0.1
+#19 7.300   Downloaded hashbrown v0.15.1
+#19 7.311   Downloaded hashbrown v0.14.0
+#19 7.317   Downloaded h2 v0.3.26
+#19 7.344   Downloaded grpcio v0.10.4
+#19 7.353   Downloaded protobuf-src v1.1.0+21.5
+#19 7.792   Downloaded google-cloud-kms-v1 v1.0.0
+#19 7.800   Downloaded futures-util v0.3.31
+#19 7.823   Downloaded env_logger v0.10.0
+#19 7.828   Downloaded crossbeam v0.8.2
+#19 7.831   Downloaded crc-catalog v2.4.0
+#19 7.834   Downloaded cpu-time v1.0.0
+#19 7.838   Downloaded const_fn v0.4.11
+#19 7.840   Downloaded concurrent-queue v1.2.2
+#19 7.844   Downloaded cfg_aliases v0.2.1
+#19 7.846   Downloaded cfg-if v0.1.10
+#19 7.852   Downloaded cache-padded v1.1.1
+#19 7.855   Downloaded boolinator v2.4.0
+#19 7.857   Downloaded block-buffer v0.10.4
+#19 7.858   Downloaded aws-smithy-query v0.60.15
+#19 7.860   Downloaded autotools v0.2.6
+#19 7.864   Downloaded atty v0.2.13
+#19 7.865   Downloaded atomic v0.5.0
+#19 7.867   Downloaded async-stream-impl v0.3.6
+#19 7.869   Downloaded hex v0.4.3
+#19 7.872   Downloaded heck v0.3.1
+#19 7.875   Downloaded hashbrown v0.12.3
+#19 7.886   Downloaded google-cloud-rpc v1.0.0
+#19 7.886   Downloaded google-cloud-longrunning v1.0.0
+#19 7.890   Downloaded google-cloud-gax-internal v0.7.0
+#19 7.898   Downloaded glob v0.3.0
+#19 7.902   Downloaded getrandom v0.2.11
+#19 7.909   Downloaded generic-array v0.14.4
+#19 7.911   Downloaded futures-executor v0.3.15
+#19 7.915   Downloaded futures v0.1.31
+#19 7.941   Downloaded equator-macro v0.2.1
+#19 7.943   Downloaded equator v0.2.2
+#19 7.945   Downloaded either v1.6.1
+#19 7.948   Downloaded deranged v0.5.3
+#19 7.953   Downloaded cexpr v0.6.0
+#19 7.968   Downloaded base64-simd v0.8.0
+#19 7.974   Downloaded azure_svc_blobstorage v0.18.0
+#19 8.007   Downloaded azure_core v0.18.0
+#19 8.010   Downloaded aws-smithy-runtime-api v1.11.6
+#19 8.019   Downloaded aws-smithy-observability v0.2.6
+#19 8.021   Downloaded autocfg v1.1.0
+#19 8.028   Downloaded ahash v0.8.11
+#19 8.033   Downloaded google-cloud-type v1.0.0
+#19 8.036   Downloaded google-cloud-storage v1.0.0
+#19 8.059   Downloaded google-cloud-iam-v1 v1.0.0
+#19 8.063   Downloaded getrandom v0.3.4
+#19 8.069   Downloaded getrandom v0.1.12
+#19 8.073   Downloaded futures-timer v3.0.2
+#19 8.077   Downloaded futures-task v0.3.31
+#19 8.079   Downloaded futures-sink v0.3.31
+#19 8.081   Downloaded futures-macro v0.3.31
+#19 8.083   Downloaded futures-lite v1.13.0
+#19 8.086   Downloaded futures-core v0.3.31
+#19 8.089   Downloaded futures-channel v0.3.31
+#19 8.094   Downloaded fragile v2.0.0
+#19 8.098   Downloaded form_urlencoded v1.2.1
+#19 8.099   Downloaded fnv v1.0.7
+#19 8.101   Downloaded flate2 v1.0.11
+#19 8.109   Downloaded fastrand v2.3.0
+#19 8.112   Downloaded fastrand v1.9.0
+#19 8.115   Downloaded errno v0.3.14
+#19 8.118   Downloaded enum_dispatch v0.3.8
+#19 8.123   Downloaded downcast v0.11.0
+#19 8.126   Downloaded displaydoc v0.2.5
+#19 8.132   Downloaded dirs-sys-next v0.1.2
+#19 8.134   Downloaded dirs-next v2.0.0
+#19 8.136   Downloaded digest v0.10.7
+#19 8.139   Downloaded derive_more v0.99.3
+#19 8.142   Downloaded derivative v2.2.0
+#19 8.158   Downloaded debugid v0.8.0
+#19 8.161   Downloaded data-encoding v2.5.0
+#19 8.163   Downloaded dashmap v5.2.0
+#19 8.168   Downloaded darling_macro v0.23.0
+#19 8.170   Downloaded darling_macro v0.21.3
+#19 8.172   Downloaded darling_core v0.23.0
+#19 8.184   Downloaded darling_core v0.10.1
+#19 8.193   Downloaded darling v0.21.3
+#19 8.203   Downloaded darling v0.10.1
+#19 8.208   Downloaded crossbeam-utils v0.8.20
+#19 8.213   Downloaded crossbeam-skiplist v0.1.3
+#19 8.217   Downloaded crossbeam-epoch v0.9.20
+#19 8.221   Downloaded crc32fast v1.4.0
+#19 8.228   Downloaded chrono v0.4.45
+#19 8.240   Downloaded bytemuck v1.16.3
+#19 8.247   Downloaded bon v3.7.1
+#19 8.261   Downloaded base64 v0.22.1
+#19 8.270   Downloaded base64 v0.13.0
+#19 8.279   Downloaded azure_storage_blobs v0.18.0
+#19 8.307   Downloaded aws-smithy-runtime v1.10.3
+#19 8.320   Downloaded atomic-waker v1.1.2
+#19 8.323   Downloaded async-speed-limit v0.4.2
+#19 8.326   Downloaded anstyle v1.0.10
+#19 8.352   Downloaded heck v0.4.1
+#19 8.369   Downloaded grpcio-health v0.10.4
+#19 8.384   Downloaded grpcio-compiler v0.10.4
+#19 8.396   Downloaded google-cloud-lro v1.0.0
+#19 8.414   Downloaded openssl-src v300.5.2+3.5.2
+#19 9.163   Downloaded google-cloud-location v1.0.0
+#19 9.167   Downloaded google-cloud-gax v1.0.0
+#19 9.173   Downloaded getset v0.1.1
+#19 9.177   Downloaded gag v1.0.0
+#19 9.185   Downloaded fxhash v0.2.1
+#19 9.186   Downloaded futures-io v0.3.31
+#19 9.188   Downloaded futures v0.3.15
+#19 9.198   Downloaded foldhash v0.2.0
+#19 9.199   Downloaded findshlibs v0.10.1
+#19 9.204   Downloaded filetime v0.2.14
+#19 9.211   Downloaded filedescriptor v0.8.1
+#19 9.213   Downloaded fail v0.5.1
+#19 9.217   Downloaded event-listener-strategy v0.5.4
+#19 9.219   Downloaded event-listener v5.4.2
+#19 9.223   Downloaded event-listener v2.5.1
+#19 9.227   Downloaded dyn-clone v1.0.4
+#19 9.230   Downloaded darling v0.23.0
+#19 9.243   Downloaded crypto-common v0.1.6
+#19 9.245   Downloaded crc32c v0.6.8
+#19 9.247   Downloaded crc v3.3.0
+#19 9.251   Downloaded coarsetime v0.1.33
+#19 9.253   Downloaded clap_derive v3.1.4
+#19 9.257   Downloaded aws-smithy-eventstream v0.60.20
+#19 9.262   Downloaded async-trait v0.1.69
+#19 9.396   Downloaded async-stream v0.3.6
+#19 9.398   Downloaded aligned-vec v0.6.1
+#19 9.402   Downloaded darling_core v0.21.3
+#19 9.422   Downloaded aws-types v1.3.14
+#19 9.429   Downloaded aws-credential-types v1.2.14
+#19 9.433   Downloaded allocator-api2 v0.2.14
+#19 9.438   Downloaded addr2line v0.16.0
+#19 9.440   Downloaded crossbeam-queue v0.3.5
+#19 9.445   Downloaded ansi_term v0.11.0
+#19 9.446   Downloaded adler v1.0.2
+#19 10.28    Compiling proc-macro2 v1.0.95
+#19 10.28    Compiling unicode-ident v1.0.5
+#19 10.28    Compiling libc v0.2.176
+#19 10.28    Compiling cfg-if v1.0.0
+#19 10.28    Compiling shlex v1.3.0
+#19 10.28    Compiling find-msvc-tools v0.1.9
+#19 10.31    Compiling serde_core v1.0.228
+#19 10.31    Compiling serde v1.0.228
+#19 10.31    Compiling autocfg v1.1.0
+#19 10.31    Compiling memchr v2.7.1
+#19 10.31    Compiling smallvec v1.13.2
+#19 10.31    Compiling pin-project-lite v0.2.15
+#19 10.31    Compiling futures-core v0.3.31
+#19 10.31    Compiling scopeguard v1.1.0
+#19 10.31    Compiling futures-io v0.3.31
+#19 10.53    Compiling itoa v1.0.17
+#19 10.65    Compiling slab v0.4.11
+#19 10.82    Compiling lock_api v0.4.6
+#19 10.87    Compiling futures v0.1.31
+#19 11.22    Compiling once_cell v1.19.0
+#19 11.26    Compiling pin-utils v0.1.0
+#19 11.83    Compiling futures-sink v0.3.31
+#19 11.89    Compiling version_check v0.9.4
+#19 11.93    Compiling parking_lot_core v0.9.1
+#19 12.06    Compiling futures-task v0.3.31
+#19 12.09    Compiling syn v1.0.103
+#19 12.12    Compiling pkg-config v0.3.16
+#19 12.20    Compiling futures-channel v0.3.31
+#19 12.37    Compiling log v0.4.28
+#19 12.41    Compiling fnv v1.0.7
+#19 12.50    Compiling equivalent v1.0.1
+#19 12.67    Compiling hashbrown v0.15.1
+#19 12.79    Compiling tracing-core v0.1.36
+#19 12.79    Compiling percent-encoding v2.3.1
+#19 12.87    Compiling stable_deref_trait v1.2.0
+#19 12.87    Compiling ryu v1.0.23
+#19 13.06    Compiling vcpkg v0.2.11
+#19 13.29    Compiling litemap v0.7.4
+#19 13.30    Compiling writeable v0.5.5
+#19 13.53    Compiling num-traits v0.2.17
+#19 13.80    Compiling httparse v1.10.1
+#19 14.02    Compiling form_urlencoded v1.2.1
+#19 14.22    Compiling tower-service v0.3.3
+#19 14.41    Compiling icu_locid_transform_data v1.5.0
+#19 14.50    Compiling quote v1.0.37
+#19 14.54    Compiling try-lock v0.2.2
+#19 14.74    Compiling icu_properties_data v1.5.0
+#19 15.00    Compiling want v0.3.0
+#19 15.04    Compiling lazy_static v1.4.0
+#19 15.24    Compiling syn v2.0.117
+#19 15.63    Compiling icu_normalizer_data v1.5.0
+#19 15.85    Compiling utf16_iter v1.0.5
+#19 15.90    Compiling write16 v1.0.0
+#19 15.91    Compiling utf8_iter v1.0.4
+#19 16.12    Compiling zerocopy v0.8.27
+#19 16.22    Compiling thiserror v1.0.40
+#19 16.53    Compiling bitflags v2.11.1
+#19 16.96    Compiling indexmap v2.11.1
+#19 17.05    Compiling atomic v0.5.0
+#19 17.43    Compiling jobserver v0.1.32
+#19 17.45    Compiling regex-syntax v0.8.11
+#19 17.50    Compiling zmij v1.0.21
+#19 17.76    Compiling serde_json v1.0.149
+#19 17.79    Compiling ipnet v2.12.0
+#19 18.38    Compiling either v1.6.1
+#19 18.51    Compiling mime v0.3.16
+#19 18.60    Compiling cc v1.2.61
+#19 18.63    Compiling aho-corasick v1.1.2
+#19 18.93    Compiling httpdate v1.0.0
+#19 19.34    Compiling unicode-segmentation v1.3.0
+#19 19.82    Compiling foreign-types-shared v0.1.1
+#19 19.96    Compiling openssl v0.10.80
+#19 19.99    Compiling foreign-types v0.3.2
+#19 20.17    Compiling crossbeam-utils v0.8.20
+#19 20.45    Compiling heck v0.3.1
+#19 20.50    Compiling bitflags v1.3.2
+#19 20.63    Compiling protobuf v2.8.0 (https://github.com/pingcap/rust-protobuf?branch=v2.8#de31a47f)
+#19 21.03    Compiling bytes v1.11.1
+#19 21.27    Compiling getrandom v0.3.4
+#19 21.39    Compiling hex v0.3.2
+#19 22.31    Compiling signal-hook-registry v1.4.0
+#19 22.73    Compiling mio v1.1.0
+#19 23.22    Compiling parking_lot v0.12.1
+#19 23.35    Compiling socket2 v0.6.3
+#19 23.46    Compiling getrandom v0.2.11
+#19 23.61    Compiling openssl-src v300.5.2+3.5.2
+#19 23.83    Compiling num_cpus v1.16.0
+#19 24.34    Compiling socket2 v0.5.7
+#19 25.30    Compiling cmake v0.1.54 (https://github.com/rust-lang/cmake-rs#fd56c5a6)
+#19 25.37    Compiling autotools v0.2.6
+#19 27.30    Compiling ppv-lite86 v0.2.21
+#19 27.46    Compiling regex-automata v0.4.14
+#19 27.79    Compiling native-tls v0.2.12
+#19 29.12    Compiling openssl-probe v0.1.2
+#19 29.23    Compiling rand_core v0.9.5
+#19 29.30    Compiling instant v0.1.12
+#19 29.64    Compiling parking_lot_core v0.8.3
+#19 29.67    Compiling openssl-sys v0.9.117
+#19 29.73    Compiling libz-sys v1.1.22
+#19 29.92    Compiling protobuf-src v1.1.0+21.5
+#19 29.98    Compiling rand_chacha v0.9.0
+#19 30.09    Compiling rand_core v0.6.4
+#19 30.43    Compiling standback v0.2.17
+#19 30.80    Compiling byteorder v1.4.3
+#19 30.95    Compiling rand_chacha v0.3.0
+#19 31.21    Compiling parking_lot v0.11.1
+#19 31.54    Compiling rand v0.9.4
+#19 32.02    Compiling tikv-jemalloc-sys v0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7
+#19 32.03    Compiling encoding_rs v0.8.33
+#19 32.78    Compiling crossbeam-epoch v0.9.20
+#19 33.66    Compiling slog v2.5.2
+#19 33.73    Compiling base64 v0.21.7
+#19 33.86    Compiling paste v1.0.4
+#19 34.01    Compiling rand v0.8.5
+#19 34.10    Compiling hex v0.4.3
+#19 34.61    Compiling proc-macro-hack v0.5.20+deprecated
+#19 35.38    Compiling same-file v1.0.5
+#19 35.90    Compiling walkdir v2.3.1
+#19 36.36    Compiling synstructure v0.13.1
+#19 37.95    Compiling proc-macro-error-attr v1.0.4
+#19 38.04    Compiling num-conv v0.2.0
+#19 38.07    Compiling async-trait v0.1.69
+#19 38.41    Compiling const_fn v0.4.11
+#19 38.51    Compiling powerfmt v0.2.0
+#19 38.54    Compiling time-core v0.1.8
+#19 39.36    Compiling time-macros v0.2.27
+#19 39.38    Compiling grpcio-sys v0.10.3+1.44.0-patched
+#19 40.08    Compiling proc-macro-error v1.0.4
+#19 40.36    Compiling iana-time-zone v0.1.60
+#19 40.89    Compiling regex v1.12.4
+#19 41.08    Compiling protobuf-codegen v2.8.0 (https://github.com/pingcap/rust-protobuf?branch=v2.8#de31a47f)
+#19 41.86    Compiling grpcio-compiler v0.10.4
+#19 43.03    Compiling static_assertions v1.1.0
+#19 43.03    Compiling num_threads v0.1.6
+#19 43.15    Compiling semver v1.0.4
+#19 44.23    Compiling time v0.2.27
+#19 44.45    Compiling crossbeam-deque v0.8.3
+#19 45.02    Compiling crossbeam-channel v0.5.15
+#19 45.09    Compiling rayon-core v1.9.3
+#19 45.45    Compiling fxhash v0.2.1
+#19 45.79    Compiling atty v0.2.13
+#19 45.84    Compiling prometheus v0.13.0
+#19 46.43    Compiling rayon v1.5.3
+#19 46.89    Compiling thread_local v1.1.4
+#19 47.03    Compiling crossbeam-queue v0.3.5
+#19 47.69    Compiling semver-parser v0.7.0
+#19 47.82    Compiling crc32fast v1.4.0
+#19 48.69    Compiling semver v0.9.0
+#19 49.25    Compiling rustc_version v0.4.0
+#19 49.50    Compiling dirs-sys-next v0.1.2
+#19 49.61    Compiling miniz_oxide v0.4.4
+#19 49.86    Compiling zeroize v1.8.2
+#19 50.02    Compiling rustc_version v0.2.3
+#19 50.59    Compiling dirs-next v2.0.0
+#19 50.66    Compiling fail v0.5.1
+#19 50.75    Compiling backtrace v0.3.61
+#19 50.78    Compiling memoffset v0.6.4
+#19 50.99    Compiling serde_derive v1.0.228
+#19 50.99    Compiling futures-macro v0.3.31
+#19 51.14    Compiling tokio-macros v2.6.1
+#19 51.44    Compiling tracing-attributes v0.1.31
+#19 51.58    Compiling zerofrom-derive v0.1.5
+#19 52.53    Compiling yoke-derive v0.7.5
+#19 53.16    Compiling zerovec-derive v0.10.3
+#19 54.68    Compiling displaydoc v0.2.5
+#19 55.05    Compiling icu_provider_macros v1.5.0
+#19 56.25    Compiling thiserror-impl v1.0.40
+#19 56.75    Compiling pin-project-internal v1.0.11
+#19 56.80    Compiling futures-util v0.3.31
+#19 59.85    Compiling openssl-macros v0.1.1
+#19 60.57    Compiling time-macros-impl v0.1.2
+#19 60.94    Compiling tracing v0.1.44
+#19 62.18    Compiling getset v0.1.1
+#19 62.69    Compiling anyhow v1.0.103
+#19 63.23    Compiling zerofrom v0.1.5
+#19 64.19    Compiling yoke v0.7.5
+#19 64.30    Compiling rustc-demangle v0.1.23
+#19 64.31    Compiling gimli v0.25.0
+#19 64.65    Compiling adler v1.0.2
+#19 65.05    Compiling pin-project v1.0.11
+#19 65.44    Compiling prometheus-static-metric v0.5.1
+#19 65.79    Compiling zerovec v0.10.4
+#19 66.14    Compiling term v0.7.0
+#19 66.26    Compiling procinfo v0.4.2 (https://github.com/tikv/procinfo-rs?rev=7693954bd1dd86eb1709572fd7b62fd5f7ff2ea1#7693954b)
+#19 66.95    Compiling crossbeam v0.8.2
+#19 67.23    Compiling crossbeam-skiplist v0.1.3
+#19 67.51    Compiling dashmap v5.2.0
+#19 68.62    Compiling fs2 v0.4.3 (https://github.com/tikv/fs2-rs?branch=tikv#cd503764)
+#19 68.68    Compiling object v0.26.2
+#19 69.21    Compiling arc-swap v0.4.8
+#19 69.74    Compiling time-macros v0.1.1
+#19 69.86    Compiling online_config_derive v0.1.0 (/src/components/online_config/online_config_derive)
+#19 69.89    Compiling strum_macros v0.20.1
+#19 71.33    Compiling futures-executor v0.3.15
+#19 71.69    Compiling tinystr v0.7.6
+#19 72.12    Compiling icu_locid v1.5.0
+#19 72.38    Compiling icu_collections v1.5.0
+#19 72.75    Compiling futures v0.3.15
+#19 72.87    Compiling slog-global v0.1.0 (https://github.com/tikv/slog-global.git?rev=d592f88e4dbba5eb439998463054f1a44fbf17b9#d592f88e)
+#19 73.05    Compiling addr2line v0.16.0
+#19 73.40    Compiling tokio-executor v0.1.9 (https://github.com/tikv/tokio?branch=tokio-timer-hotfix#4394380f)
+#19 74.20    Compiling futures-timer v3.0.2
+#19 74.61    Compiling subtle v2.5.0
+#19 74.74    Compiling take_mut v0.2.2
+#19 74.90    Compiling icu_provider v1.5.0
+#19 74.95    Compiling nom v2.2.1
+#19 74.95    Compiling async-speed-limit v0.4.2
+#19 75.27    Compiling slog-async v2.6.0
+#19 75.84    Compiling tokio-timer v0.2.13 (https://github.com/tikv/tokio?branch=tokio-timer-hotfix#4394380f)
+#19 76.42    Compiling serde_urlencoded v0.7.1
+#19 76.51    Compiling deranged v0.5.3
+#19 77.18    Compiling chrono v0.4.45
+#19 77.51    Compiling toml v0.5.7
+#19 78.08    Compiling icu_locid_transform v1.5.0
+#19 79.01    Compiling strum v0.20.0
+#19 79.39    Compiling sysinfo v0.26.9 (https://github.com/tikv/sysinfo?branch=0.26-fix-cpu#5a1bcf08)
+#19 80.99    Compiling nix v0.24.1
+#19 80.99    Compiling crossbeam-skiplist v0.1.3 (/src/components/crossbeam-skiplist)
+#19 81.87    Compiling tokio v1.50.0
+#19 82.58    Compiling http v0.2.12
+#19 82.75    Compiling icu_properties v1.5.1
+#19 91.12    Compiling http-body v0.4.6
+#19 91.75    Compiling icu_normalizer v1.5.0
+#19 91.99    Compiling http v1.4.0
+#19 92.02    Compiling time v0.3.47
+#19 92.31    Compiling slog-term v2.8.1
+#19 94.54    Compiling idna_adapter v1.2.0
+#19 94.91    Compiling idna v1.0.3
+#19 96.61    Compiling url v2.5.4
+#19 96.97    Compiling http-body v1.0.1
+#19 97.48    Compiling http-body-util v0.1.3
+#19 98.54    Compiling online_config v0.1.0 (/src/components/online_config)
+#19 99.02    Compiling slog-json v2.3.0
+#19 99.51    Compiling derive_more v0.99.3
+#19 99.85    Compiling procfs v0.12.0
+#19 102.1    Compiling page_size v0.4.2
+#19 102.6    Compiling cpu-time v1.0.0
+#19 102.6    Compiling rustix v0.38.19
+#19 102.9    Compiling ident_case v1.0.1
+#19 103.1    Compiling fastrand v2.3.0
+#19 103.2    Compiling num-integer v0.1.45
+#19 103.3    Compiling atomic-waker v1.1.2
+#19 103.5    Compiling uuid v0.8.2
+#19 103.6    Compiling typenum v1.16.0
+#19 104.5    Compiling tokio-util v0.7.18
+#19 105.1    Compiling generic-array v0.14.4
+#19 105.4    Compiling linux-raw-sys v0.4.12
+#19 105.6    Compiling strsim v0.11.1
+#19 105.8    Compiling rustversion v1.0.22
+#19 106.3    Compiling crypto v0.0.1 (/src/components/crypto)
+#19 106.6    Compiling prettyplease v0.2.34
+#19 106.8    Compiling h2 v0.3.26
+#19 107.2    Compiling h2 v0.4.13
+#19 107.6    Compiling vsimd v0.8.0
+#19 108.6    Compiling base64 v0.22.1
+#19 109.3    Compiling outref v0.5.1
+#19 109.6    Compiling base64-simd v0.8.0
+#19 109.6    Compiling bytes-utils v0.1.4
+#19 110.0    Compiling uuid v1.7.0
+#19 110.2    Compiling block-buffer v0.10.4
+#19 110.6    Compiling crypto-common v0.1.6
+#19 110.9    Compiling rustls-pki-types v1.14.1
+#19 111.0    Compiling ring v0.17.14
+#19 111.5    Compiling cfg-if v0.1.10
+#19 111.7    Compiling digest v0.10.7
+#19 111.8    Compiling aws-smithy-types v1.4.6
+#19 112.5    Compiling darling_core v0.23.0
+#19 113.0    Compiling untrusted v0.9.0
+#19 113.1    Compiling tempfile v3.8.0
+#19 114.1    Compiling farmhash v1.1.5
+#19 115.4    Compiling hyper v0.14.28
+#19 115.5    Compiling base64 v0.13.0
+#19 116.3    Compiling thiserror v2.0.12
+#19 116.9    Compiling rustls v0.23.40
+#19 116.9    Compiling aws-smithy-async v1.2.14
+#19 117.4    Compiling thiserror-impl v2.0.12
+#19 117.6    Compiling cpufeatures v0.2.12
+#19 117.7    Compiling aws-smithy-runtime-api v1.11.6
+#19 119.8    Compiling zstd-sys v2.0.13+zstd.1.5.6
+#19 121.4    Compiling sync_wrapper v1.0.2
+#19 121.6    Compiling hyper v1.9.0
+#19 121.9    Compiling tower-layer v0.3.3
+#19 122.5    Compiling tower v0.5.3
+#19 127.8    Compiling hyper-util v0.1.20
+#19 129.0    Compiling sha2 v0.10.8
+#19 131.4    Compiling darling_macro v0.23.0
+#19 133.1    Compiling darling v0.23.0
+#19 133.3    Compiling serde_with_macros v3.21.0
+#19 136.4    Compiling darling_core v0.21.3
+#19 139.2    Compiling unicase v2.9.0
+#19 139.2    Compiling serde_with v3.21.0
+#19 139.7    Compiling getrandom v0.1.12
+#19 139.9    Compiling mime_guess v2.0.5
+#19 140.7    Compiling itertools v0.14.0
+#19 141.2    Compiling parking v2.1.0
+#19 141.7    Compiling webpki-roots v1.0.7
+#19 141.7    Compiling iri-string v0.7.12
+#19 141.8    Compiling openssl-probe v0.2.1
+#19 142.8    Compiling rustls-native-certs v0.8.3
+#19 145.5    Compiling rand_core v0.5.1
+#19 146.2    Compiling hyper-timeout v0.5.2
+#19 146.5    Compiling aws-smithy-eventstream v0.60.20
+#19 146.6    Compiling prost-derive v0.14.3
+#19 146.9    Compiling tokio-stream v0.1.18
+#19 147.0    Compiling google-cloud-auth v1.0.0
+#19 147.7    Compiling c2-chacha v0.2.2
+#19 150.2    Compiling google-cloud-wkt v1.0.0
+#19 150.5    Compiling cache-padded v1.1.1
+#19 150.7    Compiling concurrent-queue v1.2.2
+#19 151.3    Compiling tower-http v0.6.8
+#19 152.6    Compiling darling_macro v0.21.3
+#19 152.8    Compiling rand_chacha v0.2.1
+#19 153.0    Compiling aws-smithy-http v0.63.6
+#19 153.5    Compiling rustls-pemfile v2.2.0
+#19 153.9    Compiling darling v0.21.3
+#19 154.1    Compiling bon-macros v3.7.1
+#19 154.6    Compiling google-cloud-gax-internal v0.7.0
+#19 154.9    Compiling lz4-sys v1.9.5
+#19 155.2    Compiling fastrand v1.9.0
+#19 156.0    Compiling event-listener v2.5.1
+#19 156.0    Compiling http-types v2.12.0
+#19 156.3    Compiling waker-fn v1.1.0
+#19 156.6    Compiling futures-lite v1.13.0
+#19 157.1    Compiling async-channel v1.6.1
+#19 157.8    Compiling prost v0.14.3
+#19 157.9    Compiling rand v0.7.3
+#19 159.3    Compiling aws-credential-types v1.2.14
+#19 160.3    Compiling google-cloud-rpc v1.0.0
+#19 162.4    Compiling google-cloud-gax v1.0.0
+#19 164.0    Compiling prost-types v0.14.3
+#19 165.0    Compiling serde_qs v0.8.5
+#19 170.2    Compiling rustls-webpki v0.103.13
+#19 182.5    Compiling aws-types v1.3.14
+#19 183.4    Compiling azure_core v0.18.0
+#19 183.9    Compiling allocator-api2 v0.2.14
+#19 185.5    Compiling glob v0.3.0
+#19 185.9    Compiling infer v0.2.3
+#19 188.3    Compiling clang-sys v1.1.1
+#19 190.4    Compiling aws-smithy-http-client v1.1.12
+#19 190.4    Compiling bon v3.7.1
+#19 190.5    Compiling aws-smithy-observability v0.2.6
+#19 190.9    Compiling hmac v0.12.1
+#19 191.8    Compiling quick-xml v0.31.0
+#19 191.8    Compiling dyn-clone v1.0.4
+#19 192.0    Compiling aws-sigv4 v1.4.2
+#19 193.4    Compiling aws-smithy-runtime v1.10.3
+#19 196.3    Compiling event-listener v5.4.2
+#19 197.4    Compiling bzip2-sys v0.1.11+1.0.8
+#19 198.2    Compiling snappy-sys v0.1.0 (https://github.com/tikv/rust-snappy.git?branch=static-link#8c12738b)
+#19 198.8    Compiling minimal-lexical v0.2.1
+#19 199.6    Compiling nom v7.1.3
+#19 201.8    Compiling tokio-rustls v0.26.4
+#19 202.6    Compiling hyper-rustls v0.27.9
+#19 205.4    Compiling reqwest v0.12.28
+#19 208.3    Compiling tonic v0.14.5
+#19 209.7    Compiling aws-runtime v1.7.2
+#19 219.0    Compiling tonic-prost v0.14.5
+#19 231.4    Compiling event-listener-strategy v0.5.4
+#19 231.7    Compiling libloading v0.7.0
+#19 232.4    Compiling aws-smithy-json v0.62.5
+#19 240.1    Compiling match-template v0.0.1
+#19 242.4    Compiling crc32c v0.6.8
+#19 243.7    Compiling spin v0.10.1
+#19 245.0    Compiling crc-catalog v2.4.0
+#19 245.4    Compiling bindgen v0.65.1
+#19 247.1    Compiling regex-lite v0.1.5
+#19 252.5    Compiling xmlparser v0.13.6
+#19 253.0    Compiling rustc-hash v1.0.1
+#19 253.3    Compiling aws-smithy-xml v0.60.15
+#19 254.3    Compiling google-cloud-longrunning v1.0.0
+#19 256.5    Compiling crc v3.3.0
+#19 258.0    Compiling async-lock v3.4.1
+#19 260.2    Compiling cexpr v0.6.0
+#19 260.3    Compiling google-cloud-type v1.0.0
+#19 262.0    Compiling num-derive v0.4.2
+#19 263.7    Compiling parse-zoneinfo v0.3.0
+#19 264.3    Compiling libtitan_sys v0.0.1 (https://github.com/tikv/rust-rocksdb.git#64a092fd)
+#19 265.7    Compiling num-iter v0.1.43
+#19 265.7    Compiling num-rational v0.3.0
+#19 266.2    Compiling lazycell v1.3.0
+#19 266.4    Compiling peeking_take_while v0.1.2
+#19 266.7    Compiling bytemuck v1.16.3
+#19 267.3    Compiling foldhash v0.2.0
+#19 267.5    Compiling urlencoding v2.1.3
+#19 268.0    Compiling hashbrown v0.16.1
+#19 268.3    Compiling aws-smithy-query v0.60.15
+#19 269.4    Compiling google-cloud-iam-v1 v1.0.0
+#19 269.8    Compiling crc-fast v1.9.0
+#19 270.6    Compiling chrono-tz v0.5.3
+#19 271.2    Compiling google-cloud-lro v1.0.0
+#19 272.9    Compiling sha1 v0.10.6
+#19 273.4    Compiling md-5 v0.10.6
+#19 273.4    Compiling serde_path_to_error v0.1.5
+#19 276.0    Compiling encoding_rs v0.8.29 (https://github.com/tikv/encoding_rs.git?rev=68e0bc5a72a37a78228d80cd98047326559cf43c#68e0bc5a)
+#19 276.2    Compiling zstd-safe v7.2.1
+#19 276.5    Compiling RustyXML v0.3.0
+#19 276.9    Compiling oauth2 v4.4.2
+#19 276.9    Compiling semver v0.10.0
+#19 278.9    Compiling lru v0.16.3
+#19 280.6    Compiling aws-sdk-sts v1.100.0
+#19 281.4    Compiling google-cloud-location v1.0.0
+#19 284.5    Compiling twox-hash v1.6.3
+#19 285.4    Compiling async-stream-impl v0.3.6
+#19 285.8    Compiling tz-rs v0.6.14
+#19 286.4    Compiling regex-automata v0.1.8
+#19 287.3    Compiling num-complex v0.3.0
+#19 287.8    Compiling ordered-float v2.10.0
+#19 288.0    Compiling data-encoding v2.5.0
+#19 289.1    Compiling md5 v0.8.0
+#19 290.3    Compiling google-cloud-storage v1.0.0
+#19 291.2    Compiling num v0.3.0
+#19 291.3    Compiling async-stream v0.3.6
+#19 291.6    Compiling bstr v0.2.8
+#19 296.3    Compiling aws-config v1.8.15
+#19 298.2    Compiling google-cloud-kms-v1 v1.0.0
+#19 298.3    Compiling aws-smithy-checksums v0.64.6
+#19 304.8    Compiling aws-sdk-s3 v1.126.0
+#19 310.5    Compiling librocksdb_sys v0.1.0 (https://github.com/tikv/rust-rocksdb.git#64a092fd)
+#19 310.8    Compiling aws-sdk-kms v1.103.0
+#19 314.3    Compiling tame-gcs v0.10.0
+#19 314.5    Compiling bitfield v0.13.2
+#19 315.4    Compiling md5 v0.7.0
+#19 316.3    Compiling boolinator v2.4.0
+#19 316.6    Compiling predicates-core v1.0.9
+#19 317.9    Compiling mockall_derive v0.13.1
+#19 318.4    Compiling slog_derive v0.2.0
+#19 320.5    Compiling termtree v0.5.1
+#19 321.3    Compiling anstyle v1.0.10
+#19 322.4    Compiling protobuf v3.7.2
+#19 322.5    Compiling predicates-tree v1.0.12
+#19 323.3    Compiling predicates v3.1.3
+#19 326.2    Compiling ahash v0.7.8
+#19 326.9    Compiling fragile v2.0.0
+#19 329.5    Compiling downcast v0.11.0
+#19 329.9    Compiling enum_dispatch v0.3.8
+#19 330.2    Compiling itertools v0.10.0
+#19 334.6    Compiling memoffset v0.7.1
+#19 335.3    Compiling indexmap v1.9.3
+#19 335.7    Compiling strsim v0.9.2
+#19 337.4    Compiling ucd-trie v0.1.3
+#19 338.4    Compiling pdqselect v0.1.0
+#19 340.0    Compiling pest v2.1.3
+#19 344.8    Compiling darling_core v0.10.1
+#19 347.5    Compiling protobuf-support v3.7.2
+#19 348.7    Compiling mockall v0.13.1
+#19 350.7    Compiling memory_trace_macros v0.1.0 (/src/components/memory_trace_macros)
+#19 350.7    Compiling derivative v2.2.0
+#19 353.1    Compiling memmap2 v0.9.3
+#19 353.5    Compiling ahash v0.8.11
+#19 354.4    Compiling smartstring v1.0.1
+#19 355.1    Compiling hashbrown v0.12.3
+#19 361.6    Compiling darling_macro v0.10.1
+#19 362.3    Compiling semver-parser v0.10.2
+#19 363.6    Compiling which v4.2.4
+#19 364.2    Compiling zerocopy v0.7.32
+#19 365.2    Compiling heck v0.5.0
+#19 366.2    Compiling arrayvec v0.4.11
+#19 367.0    Compiling strum_macros v0.26.4
+#19 367.7    Compiling semver v0.11.0
+#19 367.8    Compiling darling v0.10.1
+#19 367.9    Compiling nix v0.26.2
+#19 368.5    Compiling rhai_codegen v1.4.1
+#19 368.9    Compiling nodrop v0.1.13
+#19 369.2    Compiling rustc_version v0.3.3
+#19 369.5    Compiling tidb_query_codegen v0.0.1 (/src/components/tidb_query_codegen)
+#19 371.0    Compiling hashbrown v0.14.0
+#19 371.5    Compiling net2 v0.2.37
+#19 375.6    Compiling debugid v0.8.0
+#19 376.5    Compiling flate2 v1.0.11
+#19 377.7    Compiling rhai v1.7.0
+#19 378.7    Compiling serde_repr v0.1.9
+#19 379.6    Compiling equator-macro v0.2.1
+#19 380.3    Compiling findshlibs v0.10.1
+#19 381.0    Compiling iovec v0.1.4
+#19 381.0    Compiling sharded-slab v0.1.7
+#19 383.3    Compiling symbolic-demangle v12.8.0
+#19 384.3    Compiling itoa v0.4.4
+#19 384.7    Compiling version_check v0.1.5
+#19 385.5    Compiling if_chain v1.0.2
+#19 385.6    Compiling tracing-subscriber v0.3.23
+#19 386.0    Compiling strum v0.26.3
+#19 386.2    Compiling num-format v0.4.0
+#19 386.5    Compiling protobuf-parse v3.7.2
+#19 386.8    Compiling nom v5.1.0
+#19 387.8    Compiling equator v0.2.2
+#19 393.5    Compiling protobuf-codegen v3.7.2
+#19 398.2    Compiling mio v0.6.23
+#19 400.3    Compiling symbolic-common v12.8.0
+#19 405.9    Compiling coprocessor_plugin_api v0.1.0 (/src/components/coprocessor_plugin_api)
+#19 406.5    Compiling rgb v0.8.50
+#19 408.6    Compiling inotify-sys v0.1.5
+#19 408.8    Compiling coarsetime v0.1.33
+#19 409.0    Compiling quick-xml v0.22.0
+#19 410.5    Compiling indextree v4.6.0
+#19 410.7    Compiling str_stack v0.1.0
+#19 411.8    Compiling mio-extras v2.0.6
+#19 412.2    Compiling tracing-active-tree v0.1.0 (https://github.com/tikv/tracing-active-tree.git?rev=a71f8f8148f88ab759deb6d3e1d62d07ab218347#a71f8f81)
+#19 412.5    Compiling inferno v0.11.3
+#19 412.5    Compiling inotify v0.7.1
+#19 416.4    Compiling aligned-vec v0.6.1
+#19 417.1    Compiling ipnetwork v0.15.1
+#19 419.9    Compiling async-stream-impl v0.2.0
+#19 420.4    Compiling pprof v0.15.0
+#19 423.0    Compiling filetime v0.2.14
+#19 423.8    Compiling pnet_sys v0.25.0
+#19 423.8    Compiling pnet_base v0.22.0
+#19 423.8    Compiling crc64fast v0.1.0
+#19 424.7    Compiling pnet_datalink v0.23.1
+#19 424.7    Compiling async-stream v0.2.0
+#19 424.8    Compiling notify v4.0.17
+#19 428.9    Compiling keyed_priority_queue v0.4.1
+#19 429.8    Compiling serde_ignored v0.1.2
+#19 431.0    Compiling rev_lines v0.2.1
+#19 431.4    Compiling more-asserts v0.2.1
+#19 431.5    Compiling sync_wrapper v0.1.1
+#19 431.6    Compiling seahash v4.1.0
+#19 432.5    Compiling mur3 v0.1.0
+#19 432.7    Compiling io-lifetimes v1.0.4
+#19 435.0    Compiling antithesis-instrumentation v0.1.1 (/opt/antithesis-instrumentation)
+#19 435.1    Compiling rustix v0.36.16
+#19 436.7    Compiling linux-raw-sys v0.1.4
+#19 436.9    Compiling zstd-safe v5.0.2+zstd.1.5.2
+#19 437.3    Compiling signal-hook v0.3.14
+#19 437.7    Compiling unicode-width v0.1.6
+#19 437.9    Compiling textwrap v0.11.0
+#19 438.8    Compiling vec_map v0.8.1
+#19 439.4    Compiling heck v0.4.1
+#19 440.0    Compiling strsim v0.8.0
+#19 440.3    Compiling termcolor v1.1.3
+#19 440.4    Compiling clap_derive v3.1.4
+#19 442.5    Compiling clap v2.33.0
+#19 444.7    Compiling is-terminal v0.4.2
+#19 444.9    Compiling os_str_bytes v6.0.0
+#19 445.8    Compiling strsim v0.10.0
+#19 448.2    Compiling humantime v2.1.0
+#19 448.9    Compiling textwrap v0.15.0
+#19 450.3    Compiling clap v3.1.6
+#19 450.6    Compiling env_logger v0.10.0
+#19 450.7    Compiling tikv-ctl v0.0.1 (/src/cmd/tikv-ctl)
+#19 451.4    Compiling tikv-server v0.0.1 (/src/cmd/tikv-server)
+#19 451.7    Compiling filedescriptor v0.8.1
+#19 452.6    Compiling gag v1.0.0
+#19 476.3    Compiling zstd v0.13.2
+#19 477.9    Compiling async-compression v0.4.27
+#19 479.5    Compiling zstd v0.11.2+zstd.1.5.2
+#19 531.1    Compiling tikv-jemallocator v0.6.1
+#19 531.3    Compiling tikv-jemalloc-ctl v0.6.1
+#19 532.0    Compiling tikv_alloc v0.1.0 (/src/components/tikv_alloc)
+#19 532.8    Compiling collections v0.1.0 (/src/components/collections)
+#19 532.9    Compiling log_wrappers v0.0.1 (/src/components/log_wrappers)
+#19 590.8    Compiling protobuf-build v0.15.1
+#19 591.8    Compiling raft-proto v0.7.0 (https://github.com/tikv/raft-rs?branch=master#ad13f3d9)
+#19 591.9    Compiling kvproto v0.0.2 (https://github.com/pingcap/kvproto.git?branch=release-8.5#07aa8c6a)
+#19 591.9    Compiling tipb v0.0.1 (https://github.com/pingcap/tipb.git?branch=release-8.5#f9f651ef)
+#19 593.5    Compiling raft v0.7.0 (https://github.com/tikv/raft-rs?branch=master#ad13f3d9)
+#19 609.7    Compiling tokio-native-tls v0.3.0
+#19 609.9    Compiling hyper-tls v0.5.0
+#19 610.2    Compiling reqwest v0.11.23
+#19 610.2    Compiling tame-oauth v0.9.6 (https://github.com/tikv/tame-oauth?branch=fips-0.9#adf4c033)
+#19 610.5    Compiling tokio-openssl v0.6.1
+#19 617.5    Compiling yatp v0.0.1 (https://github.com/tikv/yatp.git?branch=master#9fcf102b)
+#19 617.6    Compiling azure_storage v0.18.0
+#19 617.6    Compiling azure_svc_blobstorage v0.18.0
+#19 618.3    Compiling azure_security_keyvault v0.18.0
+#19 620.6    Compiling azure_identity v0.18.1
+#19 620.8    Compiling raft-engine v0.4.2 (https://github.com/tikv/raft-engine.git?branch=tikv-8.5#3d844051)
+#19 628.5    Compiling azure_storage_blobs v0.18.0
+#19 630.8    Compiling raft-engine-ctl v0.4.2 (https://github.com/tikv/raft-engine.git?branch=tikv-8.5#3d844051)
+#19 1114.0    Compiling grpcio v0.10.4
+#19 1115.5    Compiling grpcio-health v0.10.4
+#19 1135.0    Compiling rocksdb v0.3.0 (https://github.com/tikv/rust-rocksdb.git#64a092fd)
+#19 1162.0    Compiling error_code v0.0.1 (/src/components/error_code)
+#19 1162.0    Compiling tracker v0.0.1 (/src/components/tracker)
+#19 1162.3    Compiling codec v0.0.1 (/src/components/codec)
+#19 1163.0    Compiling tikv_util v0.1.0 (/src/components/tikv_util)
+#19 1169.1    Compiling cloud v0.0.1 (/src/components/cloud)
+#19 1169.1    Compiling file_system v0.1.0 (/src/components/file_system)
+#19 1169.1    Compiling txn_types v0.1.0 (/src/components/txn_types)
+#19 1169.1    Compiling keys v0.1.0 (/src/components/keys)
+#19 1169.1    Compiling health_controller v0.1.0 (/src/components/health_controller)
+#19 1169.1    Compiling resource_metering v0.0.1 (/src/components/resource_metering)
+#19 1169.1    Compiling service v0.0.1 (/src/components/service)
+#19 1170.2    Compiling aws v0.0.1 (/src/components/cloud/aws)
+#19 1170.2    Compiling gcp v0.0.1 (/src/components/cloud/gcp)
+#19 1170.2    Compiling gcp_v2 v0.0.1 (/src/components/cloud/gcp_v2)
+#19 1170.2    Compiling azure v0.0.1 (/src/components/cloud/azure)
+#19 1171.7    Compiling encryption v0.0.1 (/src/components/encryption)
+#19 1180.7    Compiling engine_traits v0.0.1 (/src/components/engine_traits)
+#19 1180.7    Compiling security v0.0.1 (/src/components/security)
+#19 1182.7    Compiling pd_client v0.1.0 (/src/components/pd_client)
+#19 1182.9    Compiling api_version v0.1.0 (/src/components/api_version)
+#19 1182.9    Compiling into_other v0.0.1 (/src/components/into_other)
+#19 1182.9    Compiling engine_panic v0.0.1 (/src/components/engine_panic)
+#19 1182.9    Compiling raft_log_engine v0.0.1 (/src/components/raft_log_engine)
+#19 1186.2    Compiling tidb_query_common v0.0.1 (/src/components/tidb_query_common)
+#19 1187.1    Compiling engine_rocks v0.0.1 (/src/components/engine_rocks)
+#19 1188.5    Compiling tidb_query_datatype v0.0.1 (/src/components/tidb_query_datatype)
+#19 1191.5    Compiling external_storage v0.0.1 (/src/components/external_storage)
+#19 1192.4    Compiling encryption_export v0.0.1 (/src/components/encryption/export)
+#19 1195.7    Compiling resource_control v0.0.1 (/src/components/resource_control)
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:123:65
+#19 1196.0     |
+#19 1196.0 123 |     fn from_local_date(&self, local: &NaiveDate) -> LocalResult<Date<Self>> {
+#19 1196.0     |                                                                 ^^^^
+#19 1196.0     |
+#19 1196.0     = note: `#[warn(deprecated)]` on by default
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:127:26
+#19 1196.0     |
+#19 1196.0 127 |                 .map(|t| Date::from_utc(t.naive_utc(), TzOffset::Local(*t.offset()))),
+#19 1196.0     |                          ^^^^
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:130:26
+#19 1196.0     |
+#19 1196.0 130 |                 .map(|t| Date::from_utc(t.naive_utc(), TzOffset::Fixed(*t.offset()))),
+#19 1196.0     |                          ^^^^
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:133:26
+#19 1196.0     |
+#19 1196.0 133 |                 .map(|t| Date::from_utc(t.naive_utc(), TzOffset::NonFixed(*t.offset()))),
+#19 1196.0     |                          ^^^^
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:151:49
+#19 1196.0     |
+#19 1196.0 151 |     fn from_utc_date(&self, utc: &NaiveDate) -> Date<Self> {
+#19 1196.0     |                                                 ^^^^
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:155:17
+#19 1196.0     |
+#19 1196.0 155 |                 Date::from_utc(t.naive_utc(), TzOffset::Local(*t.offset()))
+#19 1196.0     |                 ^^^^
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:159:17
+#19 1196.0     |
+#19 1196.0 159 |                 Date::from_utc(t.naive_utc(), TzOffset::Fixed(*t.offset()))
+#19 1196.0     |                 ^^^^
+#19 1196.0 
+#19 1196.0 warning: use of deprecated struct `chrono::Date`: Use `NaiveDate` or `DateTime<Tz>` instead
+#19 1196.0    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:163:17
+#19 1196.0     |
+#19 1196.0 163 |                 Date::from_utc(t.naive_utc(), TzOffset::NonFixed(*t.offset()))
+#19 1196.0     |                 ^^^^
+#19 1196.0 
+#19 1197.4    Compiling test_pd_client v0.0.1 (/src/components/test_pd_client)
+#19 1205.1 warning: use of deprecated method `chrono::TimeZone::from_local_date`: use `from_local_datetime()` instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:126:18
+#19 1205.1     |
+#19 1205.1 126 |                 .from_local_date(local)
+#19 1205.1     |                  ^^^^^^^^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated method `chrono::TimeZone::from_local_date`: use `from_local_datetime()` instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:129:18
+#19 1205.1     |
+#19 1205.1 129 |                 .from_local_date(local)
+#19 1205.1     |                  ^^^^^^^^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated method `chrono::TimeZone::from_local_date`: use `from_local_datetime()` instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:132:18
+#19 1205.1     |
+#19 1205.1 132 |                 .from_local_date(local)
+#19 1205.1     |                  ^^^^^^^^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated associated function `chrono::DateTime::<Tz>::from_utc`: Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:141:36
+#19 1205.1     |
+#19 1205.1 141 |                 .map(|t| DateTime::from_utc(t.naive_utc(), TzOffset::Local(*t.offset()))),
+#19 1205.1     |                                    ^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated associated function `chrono::DateTime::<Tz>::from_utc`: Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:144:36
+#19 1205.1     |
+#19 1205.1 144 |                 .map(|t| DateTime::from_utc(t.naive_utc(), TzOffset::Fixed(*t.offset()))),
+#19 1205.1     |                                    ^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated associated function `chrono::DateTime::<Tz>::from_utc`: Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:147:36
+#19 1205.1     |
+#19 1205.1 147 |                 .map(|t| DateTime::from_utc(t.naive_utc(), TzOffset::NonFixed(*t.offset()))),
+#19 1205.1     |                                    ^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated method `chrono::TimeZone::from_utc_date`: use `from_utc_datetime()` instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:154:32
+#19 1205.1     |
+#19 1205.1 154 |                 let t = offset.from_utc_date(utc);
+#19 1205.1     |                                ^^^^^^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated method `chrono::TimeZone::from_utc_date`: use `from_utc_datetime()` instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:158:32
+#19 1205.1     |
+#19 1205.1 158 |                 let t = offset.from_utc_date(utc);
+#19 1205.1     |                                ^^^^^^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated method `chrono::TimeZone::from_utc_date`: use `from_utc_datetime()` instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:162:32
+#19 1205.1     |
+#19 1205.1 162 |                 let t = offset.from_utc_date(utc);
+#19 1205.1     |                                ^^^^^^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated associated function `chrono::DateTime::<Tz>::from_utc`: Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:172:27
+#19 1205.1     |
+#19 1205.1 172 |                 DateTime::from_utc(t.naive_utc(), TzOffset::Local(*t.offset()))
+#19 1205.1     |                           ^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated associated function `chrono::DateTime::<Tz>::from_utc`: Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:176:27
+#19 1205.1     |
+#19 1205.1 176 |                 DateTime::from_utc(t.naive_utc(), TzOffset::Fixed(*t.offset()))
+#19 1205.1     |                           ^^^^^^^^
+#19 1205.1 
+#19 1205.1 warning: use of deprecated associated function `chrono::DateTime::<Tz>::from_utc`: Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead
+#19 1205.1    --> components/tidb_query_datatype/src/codec/mysql/time/tz.rs:180:27
+#19 1205.1     |
+#19 1205.1 180 |                 DateTime::from_utc(t.naive_utc(), TzOffset::NonFixed(*t.offset()))
+#19 1205.1     |                           ^^^^^^^^
+#19 1205.1 
+#19 1205.3 warning: a method with this name may be added to the standard library in the future
+#19 1205.3    --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:917:43
+#19 1205.3     |
+#19 1205.3 917 |         (!strict_mode || ignore_truncate).ok_or(Error::truncated())?;
+#19 1205.3     |                                           ^^^^^
+#19 1205.3     |
+#19 1205.3     = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+#19 1205.3     = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+#19 1205.3     = help: call with fully qualified syntax `ok_or(...)` to keep using the current method
+#19 1205.3     = note: `#[warn(unstable_name_collisions)]` (part of `#[warn(future_incompatible)]`) on by default
+#19 1205.3 help: add `#![feature(bool_to_result)]` to the crate attributes to enable `__core::bool::<impl bool>::ok_or`
+#19 1205.3    --> components/tidb_query_datatype/src/lib.rs:12:1
+#19 1205.3     |
+#19 1205.3  12 + #![feature(bool_to_result)]
+#19 1205.3     |
+#19 1205.3 
+#19 1205.3 warning: a method with this name may be added to the standard library in the future
+#19 1205.3    --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:939:43
+#19 1205.3     |
+#19 1205.3 939 |         (!strict_mode || ignore_truncate).ok_or(Error::truncated())?;
+#19 1205.3     |                                           ^^^^^
+#19 1205.3     |
+#19 1205.3     = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+#19 1205.3     = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+#19 1205.3     = help: call with fully qualified syntax `ok_or(...)` to keep using the current method
+#19 1205.3 help: add `#![feature(bool_to_result)]` to the crate attributes to enable `__core::bool::<impl bool>::ok_or`
+#19 1205.3    --> components/tidb_query_datatype/src/lib.rs:12:1
+#19 1205.3     |
+#19 1205.3  12 + #![feature(bool_to_result)]
+#19 1205.3     |
+#19 1205.3 
+#19 1205.3 warning: a method with this name may be added to the standard library in the future
+#19 1205.3    --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:951:24
+#19 1205.3     |
+#19 1205.3 951 |     allow_invalid_date.ok_or(Error::truncated())?;
+#19 1205.3     |                        ^^^^^
+#19 1205.3     |
+#19 1205.3     = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+#19 1205.3     = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+#19 1205.3     = help: call with fully qualified syntax `ok_or(...)` to keep using the current method
+#19 1205.3 help: add `#![feature(bool_to_result)]` to the crate attributes to enable `__core::bool::<impl bool>::ok_or`
+#19 1205.3    --> components/tidb_query_datatype/src/lib.rs:12:1
+#19 1205.3     |
+#19 1205.3  12 + #![feature(bool_to_result)]
+#19 1205.3     |
+#19 1205.3 
+#19 1205.4 warning: use of deprecated method `chrono::TimeZone::ymd`: use `with_ymd_and_hms()` instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1470:17
+#19 1205.4      |
+#19 1205.4 1470 |             Utc.ymd(2020, 2, 2).and_hms(0, 0, 0).checked_add_signed(dur)
+#19 1205.4      |                 ^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated method `chrono::Date::<Tz>::and_hms`: Use and_hms_opt() instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1470:33
+#19 1205.4      |
+#19 1205.4 1470 |             Utc.ymd(2020, 2, 2).and_hms(0, 0, 0).checked_add_signed(dur)
+#19 1205.4      |                                 ^^^^^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated associated function `chrono::Utc::today`: use `Utc::now()` instead, potentially with `.date_naive()`
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1472:18
+#19 1205.4      |
+#19 1205.4 1472 |             Utc::today().and_hms(0, 0, 0).checked_add_signed(dur)
+#19 1205.4      |                  ^^^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated method `chrono::Date::<Tz>::and_hms`: Use and_hms_opt() instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1472:26
+#19 1205.4      |
+#19 1205.4 1472 |             Utc::today().and_hms(0, 0, 0).checked_add_signed(dur)
+#19 1205.4      |                          ^^^^^^^
+#19 1205.4 
+#19 1205.4 warning: a method with this name may be added to the standard library in the future
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1543:36
+#19 1205.4      |
+#19 1205.4 1543 |                 (self.year() >= 1).ok_or(Error::incorrect_datetime_value(self))?;
+#19 1205.4      |                                    ^^^^^
+#19 1205.4      |
+#19 1205.4      = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+#19 1205.4      = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+#19 1205.4      = help: call with fully qualified syntax `ok_or(...)` to keep using the current method
+#19 1205.4 help: add `#![feature(bool_to_result)]` to the crate attributes to enable `__core::bool::<impl bool>::ok_or`
+#19 1205.4     -->  components/tidb_query_datatype/src/lib.rs:12:1
+#19 1205.4      |
+#19 1205.4   12 + #![feature(bool_to_result)]
+#19 1205.4      |
+#19 1205.4 
+#19 1205.4 warning: use of deprecated associated function `chrono::NaiveDate::from_ymd`: use `from_ymd_opt()` instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1544:28
+#19 1205.4      |
+#19 1205.4 1544 |                 NaiveDate::from_ymd(self.year() as i32 - 1, 12, 1)
+#19 1205.4      |                            ^^^^^^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated associated function `chrono::NaiveDate::from_ymd`: use `from_ymd_opt()` instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1546:28
+#19 1205.4      |
+#19 1205.4 1546 |                 NaiveDate::from_ymd(self.year() as i32, self.month(), 1)
+#19 1205.4      |                            ^^^^^^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated associated function `chrono::NaiveTime::from_hms_micro`: use `from_hms_micro_opt()` instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1550:28
+#19 1205.4      |
+#19 1205.4 1550 |                 NaiveTime::from_hms_micro(self.hour(), self.minute(), self.second(), self.micro()),
+#19 1205.4      |                            ^^^^^^^^^^^^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated associated function `chrono::NaiveDate::from_ymd`: use `from_ymd_opt()` instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1715:24
+#19 1205.4      |
+#19 1205.4 1715 |             NaiveDate::from_ymd(self.year() as i32 - 1, 12, 1)
+#19 1205.4      |                        ^^^^^^^^
+#19 1205.4 
+#19 1205.4 warning: use of deprecated associated function `chrono::NaiveDate::from_ymd`: use `from_ymd_opt()` instead
+#19 1205.4     --> components/tidb_query_datatype/src/codec/mysql/time/mod.rs:1717:24
+#19 1205.4      |
+#19 1205.4 1717 |             NaiveDate::from_ymd(self.year() as i32, self.month(), 1)
+#19 1205.4      |                        ^^^^^^^^
+#19 1205.4 
+#19 1206.7    Compiling batch-system v0.1.0 (/src/components/batch-system)
+#19 1223.6    Compiling causal_ts v0.0.1 (/src/components/causal_ts)
+#19 1231.7    Compiling sst_importer v0.1.0 (/src/components/sst_importer)
+#19 1232.2    Compiling concurrency_manager v0.0.1 (/src/components/concurrency_manager)
+#19 1232.4 warning: unused `#[macro_use]` import
+#19 1232.4  --> components/sst_importer/src/lib.rs:7:1
+#19 1232.4   |
+#19 1232.4 7 | #[macro_use]
+#19 1232.4   | ^^^^^^^^^^^^
+#19 1232.4   |
+#19 1232.4   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+#19 1232.4 
+#19 1235.8    Compiling tidb_query_expr v0.0.1 (/src/components/tidb_query_expr)
+#19 1239.6    Compiling compact-log-backup v0.1.0 (/src/components/compact-log-backup)
+#19 1240.8    Compiling raftstore v0.0.1 (/src/components/raftstore)
+#19 1249.0 warning: unused imports: `CollatorBinary` and `CollatorUtf8Mb4BinNoPadding`
+#19 1249.0   --> components/tidb_query_expr/src/lib.rs:50:24
+#19 1249.0    |
+#19 1249.0 50 |             collator::{CollatorBinary, CollatorUtf8Mb4BinNoPadding},
+#19 1249.0    |                        ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#19 1249.0    |
+#19 1249.0    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+#19 1249.0 
+#19 1260.0 warning: `sst_importer` (lib) generated 1 warning
+#19 1262.1 warning: unused import: `data_type`
+#19 1262.1   --> components/tidb_query_expr/src/lib.rs:52:9
+#19 1262.1    |
+#19 1262.1 52 |         data_type::*,
+#19 1262.1    |         ^^^^^^^^^
+#19 1262.1 
+#19 1269.0 warning: hiding a lifetime that's elided elsewhere is confusing
+#19 1269.0   --> components/tidb_query_expr/src/types/expr_eval.rs:87:32
+#19 1269.0    |
+#19 1269.0 87 |     pub fn logical_rows_struct(&self) -> LogicalRows {
+#19 1269.0    |                                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+#19 1269.0    |                                |
+#19 1269.0    |                                the lifetime is elided here
+#19 1269.0    |
+#19 1269.0    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+#19 1269.0    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+#19 1269.0 help: use `'_` for type paths
+#19 1269.0    |
+#19 1269.0 87 |     pub fn logical_rows_struct(&self) -> LogicalRows<'_> {
+#19 1269.0    |                                                     ++++
+#19 1269.0 
+#19 1277.7    Compiling tidb_query_aggr v0.0.1 (/src/components/tidb_query_aggr)
+#19 1278.9    Compiling tidb_query_executors v0.0.1 (/src/components/tidb_query_executors)
+#19 1282.1 warning: value assigned to `decoded_columns` is never read
+#19 1282.1    --> components/tidb_query_executors/src/table_scan_executor.rs:393:21
+#19 1282.1     |
+#19 1282.1 393 |                     decoded_columns += 1;
+#19 1282.1     |                     ^^^^^^^^^^^^^^^^^^^^
+#19 1282.1     |
+#19 1282.1     = help: maybe it is overwritten before being read?
+#19 1282.1     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+#19 1282.1 
+#19 1282.1 warning: value assigned to `decoded_columns` is never read
+#19 1282.1    --> components/tidb_query_executors/src/table_scan_executor.rs:411:25
+#19 1282.1     |
+#19 1282.1 411 |                         decoded_columns += 1;
+#19 1282.1     |                         ^^^^^^^^^^^^^^^^^^^^
+#19 1282.1     |
+#19 1282.1     = help: maybe it is overwritten before being read?
+#19 1282.1 
+#19 1282.2 warning: fields `executed_in_limit_for_test` and `executed_in_rank_limit_for_test` are never read
+#19 1282.2   --> components/tidb_query_executors/src/limit_executor.rs:40:5
+#19 1282.2    |
+#19 1282.2 21 | pub struct BatchLimitExecutor<Src: BatchExecutor> {
+#19 1282.2    |            ------------------ fields in this struct
+#19 1282.2 ...
+#19 1282.2 40 |     executed_in_limit_for_test: bool,
+#19 1282.2    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+#19 1282.2 41 |     executed_in_rank_limit_for_test: bool,
+#19 1282.2    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#19 1282.2    |
+#19 1282.2    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+#19 1282.2 
+#19 1285.7 warning: `tidb_query_datatype` (lib) generated 33 warnings
+#19 1289.7    Compiling in_memory_engine v0.0.1 (/src/components/in_memory_engine)
+#19 1289.7    Compiling tikv_kv v0.1.0 (/src/components/tikv_kv)
+#19 1289.7    Compiling raftstore-v2 v0.1.0 (/src/components/raftstore-v2)
+#19 1289.7    Compiling engine_rocks_helper v0.1.0 (/src/components/engine_rocks_helper)
+#19 1297.7    Compiling hybrid_engine v0.0.1 (/src/components/hybrid_engine)
+#19 1304.4    Compiling tikv v8.5.8 (/src)
+#19 1307.8 warning: `tidb_query_executors` (lib) generated 3 warnings
+#19 1374.0    Compiling resolved_ts v0.0.1 (/src/components/resolved_ts)
+#19 1374.0    Compiling backup v0.0.1 (/src/components/backup)
+#19 1374.0    Compiling snap_recovery v0.1.0 (/src/components/snap_recovery)
+#19 1379.1    Compiling cdc v0.0.1 (/src/components/cdc)
+#19 1379.1    Compiling backup-stream v0.1.0 (/src/components/backup-stream)
+#19 1382.6 warning: unused import: `SinkExt`
+#19 1382.6  --> components/cdc/src/service.rs:7:15
+#19 1382.6   |
+#19 1382.6 7 | use futures::{SinkExt, stream::TryStreamExt};
+#19 1382.6   |               ^^^^^^^
+#19 1382.6   |
+#19 1382.6   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+#19 1382.6 
+#19 1390.5 warning: struct `KeyRange` is never constructed
+#19 1390.5     --> components/backup-stream/src/router.rs:1992:8
+#19 1390.5      |
+#19 1390.5 1992 | struct KeyRange(Vec<u8>);
+#19 1390.5      |        ^^^^^^^^
+#19 1390.5      |
+#19 1390.5      = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+#19 1390.5 
+#19 1393.7    Compiling server v0.0.1 (/src/components/server)
+#19 1426.1 warning: `cdc` (lib) generated 1 warning
+#19 1434.3 warning: `backup-stream` (lib) generated 1 warning
+#19 1793.3 warning: `tidb_query_expr` (lib) generated 3 warnings (run `cargo fix --lib -p tidb_query_expr` to apply 2 suggestions)
+#19 3712.6     Finished `release` profile [optimized + debuginfo] target(s) in 61m 51s
+#19 3712.7 warning: the following packages contain code that will be rejected by a future version of Rust: nom v2.2.1, nom v5.1.0, quick-xml v0.22.0
+#19 3712.7 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+#19 DONE 3736.6s
+
+#20 [build 11/11] RUN set -e; for b in /out/tikv-server /out/tikv-ctl; do       echo "== $b";       nm "$b" | grep -E ' T antithesis_load_libvoidstar$';       readelf -S "$b" | grep -E '__sancov_guards';       readelf -S "$b" | grep -E '__sancov_pcs';       n=$(readelf -S "$b" | grep -c debug_info); echo "debug_info sections: $n"; [ "$n" -gt 0 ];       readelf -n "$b" | grep -A1 'Build ID' | head -2;     done; /out/tikv-server -V
+#20 0.271 == /out/tikv-server
+#20 1.072 0000000008bd1960 T antithesis_load_libvoidstar
+#20 1.082   [32] __sancov_guards   PROGBITS         0000000011081e40  1107ee40
+#20 1.085   [33] __sancov_pcs      PROGBITS         0000000011ba46c0  11ba16c0
+#20 1.088 debug_info sections: 1
+#20 1.091     Build ID: cde3e53a8c22cada3da86b261db4cf1938674e15
+#20 1.091 
+#20 1.091 == /out/tikv-ctl
+#20 1.337 00000000027004e0 T antithesis_load_libvoidstar
+#20 1.340   [32] __sancov_guards   PROGBITS         000000000561bf90  05618f90
+#20 1.343   [33] __sancov_pcs      PROGBITS         0000000005941f28  0593ef28
+#20 1.346 debug_info sections: 1
+#20 1.348     Build ID: eb3913e5811bb893a8e58fee7d8caede3c193af0
+#20 1.348 
+#20 1.433 TiKV 
+#20 1.433 Release Version:   8.5.8
+#20 1.433 Edition:           Community
+#20 1.433 Git Commit Hash:   a1fdd6a59bb9c8a282c15677e1894501a52425cf
+#20 1.433 Git Commit Branch: HEAD
+#20 1.433 UTC Build Time:    2026-12-11 20:46:10
+#20 1.433 Rust Version:      Unknown (env var does not exist when building)
+#20 1.433 Enable Features:   memory-engine jemalloc portable sse test-engine-kv-rocksdb test-engine-raft-raft-engine trace-async-tasks openssl-vendored
+#20 1.433 Profile:           release
+#20 DONE 1.5s
+
+#21 [stage-1 3/4] COPY --from=build /out/tikv-server /out/tikv-ctl /usr/local/bin/
+#21 DONE 27.2s
+
+#22 [stage-1 4/4] RUN mkdir -p /symbols && ln -s /usr/local/bin/tikv-server /symbols/tikv-server  && ln -s /usr/local/bin/tikv-ctl /symbols/tikv-ctl
+#22 DONE 0.3s
+
+#23 exporting to image
+#23 exporting layers
+#23 exporting layers 218.6s done
+#23 exporting manifest sha256:57de00ef3bb67051a18b5174ff7fbfd2482d8e962b5f1508ff8b89c2cb050713 0.0s done
+#23 exporting config sha256:5f8433f75be9003a5640c3b416abe9fafa632fd9aeb1da3946abf76c85ee3925 0.0s done
+#23 exporting attestation manifest sha256:75ec6b2ed64bfc34322eb9dbf5dbccbdf0889967b882f386c0e19598895a8ee1 0.1s done
+#23 exporting manifest list sha256:35024cdd4d7b3571980ba89b7430aff56ce512170dbd36cdaff198a1803b6e05 0.0s done
+#23 naming to docker.io/library/linkedin-tidb-tikv:a1fdd6a5 done
+#23 unpacking to docker.io/library/linkedin-tidb-tikv:a1fdd6a5
+#23 unpacking to docker.io/library/linkedin-tidb-tikv:a1fdd6a5 57.2s done
+#23 DONE 276.0s
+BUILD_EXIT=0 DURATION_S=4268

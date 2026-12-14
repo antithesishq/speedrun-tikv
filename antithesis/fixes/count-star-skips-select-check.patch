@@ -1,0 +1,120 @@
+--- a/pkg/planner/core/expression_rewriter.go
++++ b/pkg/planner/core/expression_rewriter.go
+@@ -1514,7 +1514,8 @@
+ 
+ 	switch v := inNode.(type) {
+ 	case *ast.AggregateFuncExpr:
+-		if v.F == ast.AggFuncCount {
++		// The parser keeps the function name as written (COUNT, Count, count).
++		if strings.EqualFold(v.F, ast.AggFuncCount) {
+ 			er.collectPrivsForCount()
+ 		}
+ 	case *ast.ColumnNameExpr, *ast.ParenthesesExpr, *ast.WhenClause, *ast.SubqueryExpr,
+@@ -2512,9 +2513,18 @@
+ 	if b == nil {
+ 		return
+ 	}
++	b.appendAnyColumnSelectPriv(er.names)
++}
++
++// appendAnyColumnSelectPriv requires, for every table that the names come from, the SELECT
++// privilege on the table or on at least one of its columns (column "*" in visitInfo).
++// It is used for statements that read rows of a table without naming any of its columns,
++// such as `SELECT COUNT(*) FROM t` or `SELECT 1 FROM t`: MySQL refuses them to a user who
++// holds no SELECT privilege on the table or its columns.
++func (b *PlanBuilder) appendAnyColumnSelectPriv(names types.NameSlice) {
+ 	// dbName -> tableName
+ 	tableNames := make(map[string]map[string]struct{})
+-	for _, fieldName := range er.names {
++	for _, fieldName := range names {
+ 		tblName := &ast.TableName{
+ 			Name:   fieldName.OrigTblName,
+ 			Schema: fieldName.DBName,
+@@ -2533,8 +2543,15 @@
+ 	user, host := auth.GetUserAndHostName(b.ctx.GetSessionVars().User)
+ 	for db, tables := range tableNames {
+ 		for table := range tables {
+-			b.visitInfo = appendVisitInfo(b.visitInfo, mysql.SelectPriv, db, table, "*",
+-				plannererrors.ErrTableaccessDenied.FastGenByArgs("SELECT", user, host, table))
++			var authErr error
++			if views := b.SavedViews; len(views) > 0 {
++				// Inside a view definition, report the view, as appendColNamesToVisitInfo does.
++				view := views[len(views)-1]
++				authErr = plannererrors.ErrViewInvalid.GenWithStackByArgs(view.Schema.O, view.Name.O)
++			} else {
++				authErr = plannererrors.ErrTableaccessDenied.FastGenByArgs("SELECT", user, host, table)
++			}
++			b.visitInfo = appendVisitInfo(b.visitInfo, mysql.SelectPriv, db, table, "*", authErr)
+ 		}
+ 	}
+ }
+--- a/pkg/planner/core/logical_plan_builder.go
++++ b/pkg/planner/core/logical_plan_builder.go
+@@ -4429,6 +4429,18 @@
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if sel.From != nil {
++		// Reading rows of a table needs the SELECT privilege on it (or on one of its columns),
++		// even when no column is referenced, e.g. `SELECT 1 FROM t`. Column references add
++		// their own column-level checks; this one is appended after them so that a query that
++		// names a column still reports the column-level error first.
++		fromNames := p.OutputNames()
++		defer func() {
++			if err == nil {
++				b.appendAnyColumnSelectPriv(fromNames)
++			}
++		}()
++	}
+ 
+ 	originalFields := sel.Fields.Fields
+ 	sel.Fields.Fields, err = b.unfoldWildStar(p, sel.Fields.Fields)
+--- a/pkg/privilege/privileges/privileges_test.go
++++ b/pkg/privilege/privileges/privileges_test.go
+@@ -2404,6 +2404,46 @@
+ 	userTk.MustExec(`SELECT SUM(test.t1.a) FROM test.t1 GROUP BY test.t1.b HAVING count(test.t1.c) > 0`)
+ }
+ 
++func TestSelectWithoutColumnNeedsSelectPrivilege(t *testing.T) {
++	store := createStoreAndPrepareDB(t)
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec(`CREATE USER 'nocol'@'localhost'`)
++	tk.MustExec(`DROP TABLE IF EXISTS test.nc`)
++	tk.MustExec(`CREATE TABLE test.nc (id int primary key, v int)`)
++	tk.MustExec(`INSERT INTO test.nc VALUES (1, 10), (2, 20)`)
++
++	userTk := testkit.NewTestKit(t, store)
++	require.NoError(t, userTk.Session().Auth(&auth.UserIdentity{Username: "nocol", Hostname: "localhost"}, nil, nil, nil))
++
++	noColumn := []string{
++		`SELECT COUNT(*) FROM test.nc`,
++		`SELECT Count(*) FROM test.nc`,
++		`SELECT count(*) FROM test.nc`,
++		`SELECT COUNT(1) FROM test.nc`,
++		`SELECT 1 FROM test.nc LIMIT 1`,
++		`SELECT COUNT(*) OVER () FROM test.nc`,
++		`SELECT EXISTS (SELECT 1 FROM test.nc)`,
++	}
++	// No privilege on the table or any of its columns: every form is refused.
++	for _, sql := range noColumn {
++		userTk.MustGetErrCode(sql, errno.ErrTableaccessDenied)
++	}
++	// SELECT on one column is enough to read rows without naming a column (MySQL semantics).
++	tk.MustExec(`GRANT SELECT(v) ON test.nc TO 'nocol'@'localhost'`)
++	for _, sql := range noColumn {
++		userTk.MustExec(sql)
++	}
++	userTk.MustGetErrCode(`SELECT id FROM test.nc`, errno.ErrColumnaccessDenied)
++	tk.MustExec(`REVOKE SELECT(v) ON test.nc FROM 'nocol'@'localhost'`)
++	// Table-level SELECT, then revoked.
++	tk.MustExec(`GRANT SELECT ON test.nc TO 'nocol'@'localhost'`)
++	userTk.MustQuery(`SELECT COUNT(*) FROM test.nc`).Check(testkit.Rows("2"))
++	tk.MustExec(`REVOKE SELECT ON test.nc FROM 'nocol'@'localhost'`)
++	for _, sql := range noColumn {
++		userTk.MustGetErrCode(sql, errno.ErrTableaccessDenied)
++	}
++}
++
+ func TestSelectColumnPrivilegeInSubqueryAndCTE(t *testing.T) {
+ 	store := createStoreAndPrepareDB(t)
+ 	tk := testkit.NewTestKit(t, store)

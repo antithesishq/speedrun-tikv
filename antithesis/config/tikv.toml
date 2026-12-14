@@ -1,0 +1,59 @@
+# TiKV configuration for testing (antithesis/scratchbook/tuning.md). Every key exists in both
+# v8.5.2 and v8.5.8; raftstore.disk-hang-timeout (v8.5.7+) is deliberately not set.
+# Data (RocksDB + raft-engine) lives in --data-dir /data, an NFS mount (fuse-nfs).
+memory-usage-limit = "700MiB"
+
+[server]
+grpc-concurrency = 2
+
+[readpool.unified]
+min-thread-count = 1
+max-thread-count = 2
+
+[storage]
+reserve-space = "100MiB"
+scheduler-worker-pool-size = 2
+
+[storage.block-cache]
+capacity = "128MiB"
+
+[raftstore]
+raft-log-gc-threshold = 50
+raft-log-gc-count-limit = 1000
+split-region-check-tick-interval = "2s"
+pd-heartbeat-tick-interval = "1s"
+capacity = "640MiB"
+store-pool-size = 1
+apply-pool-size = 1
+store-io-pool-size = 1
+
+[coprocessor]
+region-split-size = "1MiB"
+region-max-size = "1536KiB"
+region-split-keys = 60
+region-max-keys = 100
+
+[rocksdb]
+max-total-wal-size = "64MiB"
+max-background-jobs = 2
+
+[rocksdb.defaultcf]
+write-buffer-size = "16MiB"
+
+[rocksdb.writecf]
+write-buffer-size = "16MiB"
+
+[rocksdb.lockcf]
+write-buffer-size = "8MiB"
+
+[raft-engine]
+memory-limit = "64MiB"
+target-file-size = "8MiB"
+purge-threshold = "256MiB"
+
+[backup]
+num-threads = 1
+
+[log-backup]
+num-threads = 2
+max-flush-interval = "50s"

@@ -1,0 +1,5 @@
+# Keep the build context small: SUT source is cloned inside the build, never copied.
+src/
+scratchbook/
+nfs-probe/
+**/target/

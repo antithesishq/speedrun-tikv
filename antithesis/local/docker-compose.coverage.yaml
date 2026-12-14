@@ -1,0 +1,122 @@
+# Local loop only (never in config/): coverage builds and coverage output.
+# Use with:  COMPOSE_FILE=config/docker-compose.yaml:local/docker-compose.coverage.yaml
+# (scripts/local-run.sh does this). Paths are relative to config/, the first file's directory.
+# TiDB and PD run Go coverage builds (go build -cover) at the same pinned refs; the driver runs
+# under coverage.py. TiKV keeps the instrumented image (a Rust coverage build of TiKV takes over
+# an hour here); its local coverage is read from Antithesis runs instead.
+services:
+  tidb1:
+    build: !override
+      context: ..
+      dockerfile: local/Dockerfile.go-cover
+      args:
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_REF: 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+        PKG: github.com/pingcap/tidb/pkg
+        CMD: ./cmd/tidb-server
+        BIN: tidb-server
+        BASE_IMAGE: linkedin-tidb-tidb-node:8b857efa-2277130993bb
+    image: !override linkedin-tidb-tidb-node-cover:8b857efa
+    environment:
+      GOCOVERDIR: /gocover
+    volumes:
+      - cov-tidb:/gocover
+  tidb2:
+    build: !override
+      context: ..
+      dockerfile: local/Dockerfile.go-cover
+      args:
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_REF: 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+        PKG: github.com/pingcap/tidb/pkg
+        CMD: ./cmd/tidb-server
+        BIN: tidb-server
+        BASE_IMAGE: linkedin-tidb-tidb-node:8b857efa-2277130993bb
+    image: !override linkedin-tidb-tidb-node-cover:8b857efa
+    environment:
+      GOCOVERDIR: /gocover
+    volumes:
+      - cov-tidb:/gocover
+  tidb3:
+    build: !override
+      context: ..
+      dockerfile: local/Dockerfile.go-cover
+      args:
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_REF: 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+        PKG: github.com/pingcap/tidb/pkg
+        CMD: ./cmd/tidb-server
+        BIN: tidb-server
+        BASE_IMAGE: linkedin-tidb-tidb-node:8b857efa-2277130993bb
+    image: !override linkedin-tidb-tidb-node-cover:8b857efa
+    environment:
+      GOCOVERDIR: /gocover
+    volumes:
+      - cov-tidb:/gocover
+  pd1:
+    build: !override
+      context: ..
+      dockerfile: local/Dockerfile.go-cover
+      args:
+        SUT_REPO: https://github.com/tikv/pd
+        SUT_REF: 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+        PKG: github.com/tikv/pd
+        CMD: ./cmd/pd-server
+        BIN: pd-server
+        BASE_IMAGE: linkedin-tidb-pd:4ecadf2f
+    image: !override linkedin-tidb-pd-cover:4ecadf2f
+    environment:
+      GOCOVERDIR: /gocover
+    volumes:
+      - cov-pd:/gocover
+  pd2:
+    build: !override
+      context: ..
+      dockerfile: local/Dockerfile.go-cover
+      args:
+        SUT_REPO: https://github.com/tikv/pd
+        SUT_REF: 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+        PKG: github.com/tikv/pd
+        CMD: ./cmd/pd-server
+        BIN: pd-server
+        BASE_IMAGE: linkedin-tidb-pd:4ecadf2f
+    image: !override linkedin-tidb-pd-cover:4ecadf2f
+    environment:
+      GOCOVERDIR: /gocover
+    volumes:
+      - cov-pd:/gocover
+  pd3:
+    build: !override
+      context: ..
+      dockerfile: local/Dockerfile.go-cover
+      args:
+        SUT_REPO: https://github.com/tikv/pd
+        SUT_REF: 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+        PKG: github.com/tikv/pd
+        CMD: ./cmd/pd-server
+        BIN: pd-server
+        BASE_IMAGE: linkedin-tidb-pd:4ecadf2f
+    image: !override linkedin-tidb-pd-cover:4ecadf2f
+    environment:
+      GOCOVERDIR: /gocover
+    volumes:
+      - cov-pd:/gocover
+  driver:
+    build: !override
+      context: ../local
+      dockerfile: Dockerfile.driver-cover
+      args:
+        BASE_IMAGE: linkedin-tidb-driver:f66ab9d4e0b2
+    image: !override linkedin-tidb-driver-cover:local
+    environment:
+      ANTITHESIS_SDK_LOCAL_OUTPUT: /tmp/sdk.jsonl
+      SPEEDRUN_FOCUS: ${SPEEDRUN_FOCUS:-}
+      ANTITHESIS_OUTPUT_DIR: /tmp/out
+    volumes:
+      - coverage:/coverage
+      - ../local/focus:/focus-local:ro
+
+volumes:
+  coverage:
+  cov-tidb:
+  cov-pd:

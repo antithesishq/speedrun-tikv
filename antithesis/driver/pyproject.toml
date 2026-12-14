@@ -1,0 +1,6 @@
+[project]
+name = "tidb_driver"
+version = "0.1.0"
+description = "hegel driver for the LinkedIn TiDB stack under Antithesis"
+requires-python = ">=3.12"
+dependencies = ["hegeltest==0.5.7", "antithesis==0.4.1", "PyMySQL==1.2.4"]

@@ -1,0 +1,4 @@
+*
+!Dockerfile
+!ganesha.conf
+!entrypoint.sh

@@ -1,0 +1,541 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 10.52kB done
+#1 DONE 0.0s
+
+#2 [tikv4 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.36kB done
+#2 DONE 0.1s
+
+#3 [tikv6 internal] load metadata for docker.io/library/linkedin-tidb-tikv:a1fdd6a5
+#3 ...
+
+#4 [tidb2 internal] load build definition from Dockerfile
+#4 transferring dockerfile: 2.29kB done
+#4 DONE 0.1s
+
+#5 [pd1 internal] load build definition from Dockerfile
+#5 transferring dockerfile: 3.54kB done
+#5 DONE 0.2s
+
+#6 [nfs internal] load build definition from Dockerfile
+#6 transferring dockerfile: 744B done
+#6 DONE 0.2s
+
+#3 [tikv6 internal] load metadata for docker.io/library/linkedin-tidb-tikv:a1fdd6a5
+#3 DONE 0.1s
+
+#7 [driver internal] load build definition from Dockerfile
+#7 transferring dockerfile: 2.00kB done
+#7 DONE 0.2s
+
+#8 [tidb2 internal] load metadata for docker.io/library/linkedin-tidb-tidb:8b857efa
+#8 DONE 0.1s
+
+#9 [tidb3 internal] load metadata for docker.io/library/debian:bookworm
+#9 DONE 0.2s
+
+#10 [nfs internal] load metadata for docker.io/library/ubuntu:24.04
+#10 DONE 0.2s
+
+#11 [tikv5 internal] load .dockerignore
+#11 transferring context: 69B done
+#11 DONE 0.0s
+
+#12 [driver internal] load metadata for docker.io/library/python:3.15-slim-trixie
+#12 DONE 0.2s
+
+#13 [tidb2 internal] load .dockerignore
+#13 transferring context: 69B done
+#13 DONE 0.1s
+
+#14 [pd3] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#14 DONE 0.2s
+
+#15 [driver internal] load metadata for docker.io/library/debian:trixie
+#15 DONE 0.2s
+
+#16 [tikv3 internal] load build context
+#16 DONE 0.0s
+
+#17 [tidb2 internal] load build context
+#17 DONE 0.0s
+
+#18 [tidb2 fusenfs 1/4] FROM docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#18 resolve docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#18 ...
+
+#19 [nfs internal] load .dockerignore
+#19 transferring context: 83B done
+#19 DONE 0.1s
+
+#20 [nfs internal] load build context
+#20 DONE 0.0s
+
+#21 [driver internal] load .dockerignore
+#21 transferring context: 172B done
+#21 DONE 0.1s
+
+#22 [driver internal] load build context
+#22 DONE 0.0s
+
+#18 [tidb1 fusenfs 1/4] FROM docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#18 resolve docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 0.1s done
+#18 DONE 0.2s
+
+#23 [pd3] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#23 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#23 CACHED
+
+#24 [tikv4 stage-1 1/6] FROM docker.io/library/linkedin-tidb-tikv:a1fdd6a5@sha256:35024cdd4d7b3571980ba89b7430aff56ce512170dbd36cdaff198a1803b6e05
+#24 resolve docker.io/library/linkedin-tidb-tikv:a1fdd6a5@sha256:35024cdd4d7b3571980ba89b7430aff56ce512170dbd36cdaff198a1803b6e05 0.1s done
+#24 DONE 0.2s
+
+#25 [tidb1 stage-1 1/6] FROM docker.io/library/linkedin-tidb-tidb:8b857efa@sha256:458b3527305034fef3d35c31c1ca02daf7cfa50e665c21b9d72f4b373d9a370e
+#25 resolve docker.io/library/linkedin-tidb-tidb:8b857efa@sha256:458b3527305034fef3d35c31c1ca02daf7cfa50e665c21b9d72f4b373d9a370e 0.1s done
+#25 DONE 0.2s
+
+#26 [tidb3 fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#26 DONE 0.2s
+
+#16 [tikv3 internal] load build context
+#16 transferring context: 1.85kB done
+#16 DONE 0.1s
+
+#27 [nfs 1/5] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#27 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 0.2s done
+#27 DONE 0.2s
+
+#17 [tidb3 internal] load build context
+#17 transferring context: 35B done
+#17 DONE 0.1s
+
+#28 [driver fusenfs 1/4] FROM docker.io/library/debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+#28 resolve docker.io/library/debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 0.2s done
+#28 DONE 0.2s
+
+#29 [driver stage-1  1/11] FROM docker.io/library/python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+#29 resolve docker.io/library/python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d 0.2s done
+#29 DONE 0.2s
+
+#30 [tikv1 fusenfs 4/4] RUN cd /src && tar xzf fuse-nfs.tar.gz && cd fuse-nfs-6889a5b5a552521a0ba0b955950b635924ba3c29  && ./setup.sh && ./configure --prefix=/usr/local && make -j"$(nproc)"  && install -m 0755 fuse/fuse-nfs /usr/local/bin/fuse-nfs
+#30 CACHED
+
+#31 [tikv1 fusenfs 2/4] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       build-essential autoconf automake libtool pkg-config libnfs-dev libfuse-dev ca-certificates  && rm -rf /var/lib/apt/lists/*
+#31 CACHED
+
+#32 [tikv1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq  && rm -rf /var/lib/apt/lists/* && mkdir -p /data /mnt/backup
+#32 CACHED
+
+#33 [tikv1 stage-1 5/6] COPY entrypoint.sh /usr/local/bin/tikv-node-entrypoint.sh
+#33 CACHED
+
+#34 [tikv1 stage-1 2/6] RUN if [ -n "a1fdd6a59bb9c8a282c15677e1894501a52425cf" ] && [ "a1fdd6a59bb9c8a282c15677e1894501a52425cf" != "a1fdd6a59bb9c8a282c15677e1894501a52425cf" ]; then       echo "SUT_REF=a1fdd6a59bb9c8a282c15677e1894501a52425cf but base image has SPEEDRUN_SUT_REF=a1fdd6a59bb9c8a282c15677e1894501a52425cf" >&2; exit 1; fi
+#34 CACHED
+
+#35 [tikv1 stage-1 4/6] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#35 CACHED
+
+#36 [tikv1 fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#36 CACHED
+
+#37 [tikv1 stage-1 6/6] RUN chmod 0755 /usr/local/bin/tikv-node-entrypoint.sh && fuse-nfs --help >/dev/null 2>&1 || true
+#37 CACHED
+
+#20 [nfs internal] load build context
+#20 transferring context: 67B done
+#20 DONE 0.0s
+
+#31 [tidb1 fusenfs 2/4] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       build-essential autoconf automake libtool pkg-config libnfs-dev libfuse-dev ca-certificates  && rm -rf /var/lib/apt/lists/*
+#31 CACHED
+
+#38 [tidb1 stage-1 4/6] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#38 CACHED
+
+#30 [tidb1 fusenfs 4/4] RUN cd /src && tar xzf fuse-nfs.tar.gz && cd fuse-nfs-6889a5b5a552521a0ba0b955950b635924ba3c29  && ./setup.sh && ./configure --prefix=/usr/local && make -j"$(nproc)"  && install -m 0755 fuse/fuse-nfs /usr/local/bin/fuse-nfs
+#30 CACHED
+
+#39 [tidb1 stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#39 CACHED
+
+#36 [tidb1 fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#36 CACHED
+
+#40 [tidb1 stage-1 5/6] COPY entrypoint.sh /usr/local/bin/tidb-node-entrypoint.sh
+#40 CACHED
+
+#41 [tidb1 stage-1 2/6] RUN if [ -n "8b857efa20363d50a8fa2ea7dd9809a85a61b115" ] && [ "8b857efa20363d50a8fa2ea7dd9809a85a61b115" != "8b857efa20363d50a8fa2ea7dd9809a85a61b115" ]; then       echo "SUT_REF=8b857efa20363d50a8fa2ea7dd9809a85a61b115 but base image has SPEEDRUN_SUT_REF=8b857efa20363d50a8fa2ea7dd9809a85a61b115" >&2; exit 1; fi
+#41 CACHED
+
+#42 [tidb1 stage-1 6/6] RUN chmod 0755 /usr/local/bin/tidb-node-entrypoint.sh
+#42 CACHED
+
+#22 [driver internal] load build context
+#22 transferring context: 593B done
+#22 DONE 0.1s
+
+#43 [nfs 2/5] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       nfs-ganesha nfs-ganesha-vfs rpcbind procps iproute2  && rm -rf /var/lib/apt/lists/*  && mkdir -p /export /var/lib/nfs/ganesha /var/run/ganesha  && chmod 0777 /export
+#43 CACHED
+
+#44 [nfs 3/5] COPY ganesha.conf /etc/ganesha/ganesha.conf
+#44 CACHED
+
+#45 [nfs 4/5] COPY entrypoint.sh /entrypoint.sh
+#45 CACHED
+
+#46 [nfs 5/5] RUN chmod +x /entrypoint.sh
+#46 CACHED
+
+#47 [driver stage-1  5/11] COPY pyproject.toml /driver/pyproject.toml
+#47 CACHED
+
+#48 [driver stage-1  6/11] COPY tidb_driver /driver/tidb_driver
+#48 CACHED
+
+#49 [driver fusenfs 4/4] RUN cd /src && tar xzf fuse-nfs.tar.gz && cd fuse-nfs-6889a5b5a552521a0ba0b955950b635924ba3c29  && ./setup.sh && ./configure --prefix=/usr/local && make -j"$(nproc)"  && install -m 0755 fuse/fuse-nfs /usr/local/bin/fuse-nfs
+#49 CACHED
+
+#50 [driver stage-1  2/11] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       libnfs14 libfuse2t64 fuse3 curl jq netcat-openbsd default-mysql-client procps ca-certificates  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup /tools
+#50 CACHED
+
+#51 [driver fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#51 CACHED
+
+#52 [driver stage-1  7/11] RUN mkdir -p /opt/antithesis && ln -s /driver /opt/antithesis/catalog  && cd /driver && python -c 'import antithesis, hegel, pymysql, tidb_driver.main'
+#52 CACHED
+
+#53 [driver stage-1  4/11] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#53 CACHED
+
+#54 [driver stage-1 10/11] RUN chmod 755 /opt/antithesis/test/v1/main/* /entrypoint.sh
+#54 CACHED
+
+#55 [driver stage-1  9/11] COPY entrypoint.sh /entrypoint.sh
+#55 CACHED
+
+#56 [driver stage-1  3/11] RUN pip install --no-cache-dir hegeltest==0.5.7 antithesis==0.4.1 PyMySQL==1.2.4
+#56 CACHED
+
+#57 [driver fusenfs 2/4] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       build-essential autoconf automake libtool pkg-config libnfs-dev libfuse-dev ca-certificates  && rm -rf /var/lib/apt/lists/*
+#57 CACHED
+
+#58 [driver stage-1  8/11] COPY first_start_workload serial_driver_wait /opt/antithesis/test/v1/main/
+#58 CACHED
+
+#59 [driver stage-1 11/11] WORKDIR /driver
+#59 CACHED
+
+#60 [tidb3] exporting to image
+#60 exporting layers done
+#60 exporting manifest sha256:77f2c4bdfbaebdfffb63aaee50c7de331db4185dcbebbbb47d69493c3fb2064c
+#60 exporting manifest sha256:77f2c4bdfbaebdfffb63aaee50c7de331db4185dcbebbbb47d69493c3fb2064c 0.0s done
+#60 exporting config sha256:260355edeee26b8f5fc28765d7405a13169dfecd3d5caa9aa6231bfed16fd721 0.1s done
+#60 exporting attestation manifest sha256:a7bf2a6d7e4d25b65e8afac4944161f2ca140499be02e39dd857b83419d5fe67
+#60 exporting attestation manifest sha256:a7bf2a6d7e4d25b65e8afac4944161f2ca140499be02e39dd857b83419d5fe67 0.8s done
+#60 ...
+
+#61 [pd2 internal] load metadata for docker.io/library/debian:bookworm-slim
+#61 DONE 1.2s
+
+#62 [pd1 internal] load metadata for docker.io/library/golang:1.25.12-bookworm
+#62 DONE 1.2s
+
+#63 [pd2 internal] load .dockerignore
+#63 transferring context: 165B done
+#63 DONE 0.0s
+
+#60 [tidb3] exporting to image
+#60 exporting manifest list sha256:c73b65de92d3caf433741c04c19f34af765c6c8c55811edb54cdf9167fd5ced0
+#60 ...
+
+#64 [pd3 internal] load build context
+#64 DONE 0.0s
+
+#65 [tidb1] exporting to image
+#65 exporting layers done
+#65 exporting manifest sha256:bc8700bbadb0d767030ac949dc98e40a1c4579eb53a65a63a896053edc80ac0f 0.0s done
+#65 exporting config sha256:466fc2722ed07ce321ef6442a91998322d39e3752ac7b6bd6e80cdedd46c6498 0.0s done
+#65 exporting attestation manifest sha256:41e954aec0c7757e86cff8b508f53590f4654db7231a58a4fc8398825ebe3458 0.7s done
+#65 exporting manifest list sha256:ba6be9ab7932101a3591d19ed74974ed566ee6acd2de520f8433e5627fa012ce 0.3s done
+#65 naming to docker.io/library/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe 0.3s done
+#65 unpacking to docker.io/library/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe 0.2s done
+#65 DONE 1.7s
+
+#60 [tidb3] exporting to image
+#60 exporting manifest list sha256:c73b65de92d3caf433741c04c19f34af765c6c8c55811edb54cdf9167fd5ced0 0.5s done
+#60 naming to docker.io/library/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe 0.1s done
+#60 unpacking to docker.io/library/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe 0.0s done
+#60 DONE 1.8s
+
+#64 [pd1 internal] load build context
+#64 DONE 0.0s
+
+#66 [tikv4] exporting to image
+#66 exporting layers done
+#66 exporting manifest sha256:68352818dcd8ec97736f8b214e48bc0ad8becb28ba58785b9a9aba1f9ed64c66 0.0s done
+#66 exporting config sha256:9e50bf47fc9414f06c6d9e6451d1e14c602b2292b61ea4cf5ff9ff7510b278ef 0.1s done
+#66 exporting attestation manifest sha256:8ddb70cdf159ccc979e4aed1ae04b2b86c29c24ceee764923fe3391057f6ba1c 0.7s done
+#66 exporting manifest list sha256:588bacd885d468b272a2a9a93a79dba1f9d0f2b6dc9750445124c309dc2fb42f 0.5s done
+#66 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.2s done
+#66 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#66 DONE 1.8s
+
+#67 [pd1 stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#67 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#67 ...
+
+#68 [tikv6] exporting to image
+#68 exporting layers done
+#68 exporting manifest sha256:d9efa49a6acea944366b6a9875569dc49c1438f7425219c8b7864e0d31f4bfec 0.0s done
+#68 exporting config sha256:bc296fe531cfd1da7a24c9b4b9482675b34cf22f94103ea0b49a7c758b5eae9e 0.0s done
+#68 exporting attestation manifest sha256:b3ba79c31dc905cc438ed6f8395213efca63f07d669955c2c8b1ff9daeda1fac 0.8s done
+#68 exporting manifest list sha256:7f919be5b2b561041aca34ab35bd3dfb45899e35bb12a55b59f637251bc5381a 0.6s done
+#68 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#68 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#68 DONE 1.9s
+
+#64 [pd2 internal] load build context
+#64 DONE 0.0s
+
+#67 [pd2 stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#67 ...
+
+#69 [nfs] exporting to image
+#69 exporting layers done
+#69 exporting manifest sha256:317ba2c52fab0fb009af46e2c492160b3b08ebafdcebc47df4b89e319c1cda54 0.1s done
+#69 exporting config sha256:92caeca11676866432a116a05502956c462bffc7f4b2596f634192f67d228729 0.1s done
+#69 exporting attestation manifest sha256:a37694ff37b530d3b784cf896603d83598e0f24fa69fd6811f4fda84e96b0ae4 0.8s done
+#69 exporting manifest list sha256:4c29721c9d260b14997548975baf546f58ddbc19dbeb9b951cbd1d3eb0326a79 0.4s done
+#69 naming to docker.io/library/linkedin-tidb-nfs:53220dc16c3d 0.1s done
+#69 unpacking to docker.io/library/linkedin-tidb-nfs:53220dc16c3d 0.1s done
+#69 DONE 2.1s
+
+#70 [tikv1] exporting to image
+#70 exporting layers 0.0s done
+#70 exporting manifest sha256:22557f9333d010e7b5fc47bab5df29bcf9d7518686499d85ca85a0703805b654 0.1s done
+#70 exporting config sha256:b90d56c3fe705a7b747e2e3a84722faa79064c6e37ca030e2f8118ba3901de0d 0.2s done
+#70 exporting attestation manifest sha256:1d08971ac58cd88e46992a472f90ba488d23802427cbd6f972343901635f6278 0.8s done
+#70 exporting manifest list sha256:3ff26bf20a68f8f481286b9fc80fe5fe5d4d3eba22df4a10baefa209bc2c03a9 0.4s done
+#70 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#70 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#70 DONE 2.2s
+
+#71 [tidb2] exporting to image
+#71 exporting layers done
+#71 exporting manifest sha256:2d39578790035f26d23b1da8929110f912324b9d2174079d26b46c2314c17b27 0.0s done
+#71 exporting config sha256:e6965888cd92ee1d0858cfbc63877a01ec04e907158c9ae9b3df63d4a2377c47 0.1s done
+#71 exporting attestation manifest sha256:9fd817aafe6fa65077a67d4d3382536d5123cef5df9e2b614df1747394774788 1.0s done
+#71 exporting manifest list sha256:62de816a1c2ad0027aeed849a03241a2e01ed557684aada2655508c8d1501be3 0.5s done
+#71 naming to docker.io/library/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe 0.1s done
+#71 unpacking to docker.io/library/linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe 0.1s done
+#71 DONE 2.1s
+
+#72 [tikv3] exporting to image
+#72 exporting layers done
+#72 exporting manifest sha256:7e562a63200d3399a9092b5a8c6470a25eadd0cab2547039aa75a18ead59005a 0.1s done
+#72 exporting config sha256:502bd5a872f86c6b7fe4236999808e5719c4b9f65e2c4ad119c8004f550524fd 0.2s done
+#72 exporting attestation manifest sha256:3339f5cc28a59f38fbf4eb72a5ed7ba1b1950f55ef085542fedc7791d2c06005 0.8s done
+#72 exporting manifest list sha256:d20fc7e405119d3a009f68e678d84aee45033ed33b551ce28bf3cce80a46ad60 0.4s done
+#72 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#72 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#72 DONE 2.2s
+
+#73 [tikv2] exporting to image
+#73 exporting layers done
+#73 exporting manifest sha256:da4078c54c10f2b9617cd239043373de954a2d38f56ccdfa103f37d7e4f8ef25 0.1s done
+#73 exporting config sha256:bae874e7588e1740145be0677ec4319cbbeb7f2232f55954c465f7b7b38a66d2 0.2s done
+#73 exporting attestation manifest sha256:42609fbb42eeb59ea1c9a2d092f45f5c91a8408f1eff77e127a258f017d07941 0.9s done
+#73 exporting manifest list sha256:b873be368a8d6996442c50d72d286eaf0ad6137aa17149322f39225847bc3a67 0.3s done
+#73 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#73 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#73 DONE 2.2s
+
+#74 [tikv5] exporting to image
+#74 exporting layers done
+#74 exporting manifest sha256:cac1a03a91decf4c715d596bad0a2bc1d6f2e1d7f4aca103f9be2c50a4c2485b 0.1s done
+#74 exporting config sha256:8bfb8169f7dd02f145793124684bfdace63541fc13f3ab0d3097603065bb9a17 0.2s done
+#74 exporting attestation manifest sha256:089d59812c5dd2deacd6091eb854a18df38a44616033383df6c5e52a3d05df74 0.8s done
+#74 exporting manifest list sha256:3ee2e5252d14a170b968036bf05aafb051fd4d933f80f8ba983f30990d990b88 0.4s done
+#74 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#74 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca 0.1s done
+#74 DONE 2.3s
+
+#75 [driver] exporting to image
+#75 exporting layers done
+#75 exporting manifest sha256:2b434cb90514685edb7f00555e91b55ca5032a401644ffe0eb88d45c15aa318b 0.1s done
+#75 exporting config sha256:2dfbc0a6a7be0094931d81ecfaa8f79a80c42de042aca50d00b76da91b16d064 0.1s done
+#75 exporting attestation manifest sha256:2cfaddc9ec79894c7562e0aaa59e90d652d0a60173427eb6b237c3995596906b 0.9s done
+#75 exporting manifest list sha256:15ad54cdd536bb08f1864de7faa79b358c9fb50c7b24f2571b64646e6ce220a4 0.3s done
+#75 naming to docker.io/library/linkedin-tidb-driver:cec7d271bcc9 0.1s done
+#75 unpacking to docker.io/library/linkedin-tidb-driver:cec7d271bcc9 0.1s done
+#75 DONE 2.2s
+
+#76 [pd2 build 1/9] FROM docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82
+#76 resolve docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82
+#76 resolve docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82 0.8s done
+#76 resolve docker.io/library/golang:1.25.12-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82 0.8s done
+#76 DONE 0.9s
+
+#64 [pd1 internal] load build context
+#64 transferring context: 107B done
+#64 DONE 0.0s
+
+#67 [pd2 stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#67 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.9s done
+#67 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.9s done
+#67 DONE 1.0s
+
+#77 [pd1 build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#77 CACHED
+
+#78 [pd1 build 7/9] RUN set -e; mkdir -p /out;     echo "$(git describe --tags --always)" > /out/.release-version; git rev-parse HEAD > /out/.git-hash;     cat /out/.release-version /out/.git-hash; go version
+#78 CACHED
+
+#79 [pd1 build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/tikv/pd/pkg/versioninfo.PDReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/tikv/pd/pkg/versioninfo.PDBuildTS=$(date -u '+%Y-%m-%d %I:%M:%S')'       -X 'github.com/tikv/pd/pkg/versioninfo.PDGitHash=$(cat /out/.git-hash)'       -X 'github.com/tikv/pd/pkg/versioninfo.PDGitBranch=HEAD'       -X 'github.com/tikv/pd/pkg/versioninfo.PDEdition=Community'";     export GOFLAGS="-toolexec=antithesis-go-toolexec -tags=without_dashboard";     go build -ldflags "$LDFLAGS" -o /out/pd-server ./cmd/pd-server;     rm -f /out/.release-version /out/.git-hash
+#79 CACHED
+
+#80 [pd1 build 9/9] RUN set -e; n=$(go tool nm /out/pd-server | grep -c 'voidstarHandler).init_coverage');     echo "pd-server init_coverage symbols: $n"; [ "$n" -gt 0 ];     echo "symbol tables in /symbols: $(ls /symbols | wc -l)"; [ "$(ls /symbols | wc -l)" -gt 0 ];     /out/pd-server -V
+#80 CACHED
+
+#81 [pd1 build 3/9] RUN git clone --filter=blob:none "https://github.com/tikv/pd" /src && git -C /src checkout --detach "4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7"
+#81 CACHED
+
+#82 [pd1 stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#82 CACHED
+
+#83 [pd1 build 4/9] COPY patches/ /patches/
+#83 CACHED
+
+#84 [pd1 stage-1 3/4] COPY --from=build /out/pd-server /usr/local/bin/
+#84 CACHED
+
+#85 [pd1 build 5/9] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do echo "applying $p"; git -C /src apply --whitespace=nowarn "$p"; done;     fi
+#85 CACHED
+
+#86 [pd1 build 6/9] WORKDIR /src
+#86 CACHED
+
+#87 [pd1 stage-1 4/4] COPY --from=build /symbols/ /symbols/
+#87 CACHED
+
+#85 [pd3 build 5/9] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do echo "applying $p"; git -C /src apply --whitespace=nowarn "$p"; done;     fi
+#85 CACHED
+
+#84 [pd3 stage-1 3/4] COPY --from=build /out/pd-server /usr/local/bin/
+#84 CACHED
+
+#86 [pd3 build 6/9] WORKDIR /src
+#86 CACHED
+
+#80 [pd3 build 9/9] RUN set -e; n=$(go tool nm /out/pd-server | grep -c 'voidstarHandler).init_coverage');     echo "pd-server init_coverage symbols: $n"; [ "$n" -gt 0 ];     echo "symbol tables in /symbols: $(ls /symbols | wc -l)"; [ "$(ls /symbols | wc -l)" -gt 0 ];     /out/pd-server -V
+#80 CACHED
+
+#83 [pd3 build 4/9] COPY patches/ /patches/
+#83 CACHED
+
+#77 [pd3 build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#77 CACHED
+
+#82 [pd3 stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#82 CACHED
+
+#78 [pd3 build 7/9] RUN set -e; mkdir -p /out;     echo "$(git describe --tags --always)" > /out/.release-version; git rev-parse HEAD > /out/.git-hash;     cat /out/.release-version /out/.git-hash; go version
+#78 CACHED
+
+#81 [pd3 build 3/9] RUN git clone --filter=blob:none "https://github.com/tikv/pd" /src && git -C /src checkout --detach "4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7"
+#81 CACHED
+
+#79 [pd3 build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/tikv/pd/pkg/versioninfo.PDReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/tikv/pd/pkg/versioninfo.PDBuildTS=$(date -u '+%Y-%m-%d %I:%M:%S')'       -X 'github.com/tikv/pd/pkg/versioninfo.PDGitHash=$(cat /out/.git-hash)'       -X 'github.com/tikv/pd/pkg/versioninfo.PDGitBranch=HEAD'       -X 'github.com/tikv/pd/pkg/versioninfo.PDEdition=Community'";     export GOFLAGS="-toolexec=antithesis-go-toolexec -tags=without_dashboard";     go build -ldflags "$LDFLAGS" -o /out/pd-server ./cmd/pd-server;     rm -f /out/.release-version /out/.git-hash
+#79 CACHED
+
+#88 [pd1] exporting to image
+#88 exporting layers done
+#88 exporting manifest sha256:9392b6747cf01a4b706836f8096fec4b7afdadf2f0d9493e25c258e22a57e894 0.0s done
+#88 exporting config sha256:4570bb9702c7fe0f3dfd28d47ef0e3b5896a50630fef1dec248f992cce7b1ecd
+#88 exporting config sha256:4570bb9702c7fe0f3dfd28d47ef0e3b5896a50630fef1dec248f992cce7b1ecd 0.0s done
+#88 exporting attestation manifest sha256:4e850ef3087b6ac417c7be877ff6b7652b8f5c3f1abdc62ad489edf65cb51521
+#88 exporting attestation manifest sha256:4e850ef3087b6ac417c7be877ff6b7652b8f5c3f1abdc62ad489edf65cb51521 0.3s done
+#88 exporting manifest list sha256:8f5a8d3c593f51f6688dc4168a6a7589fad4d66998892aba8c66906a9c7aa5f2
+#88 exporting manifest list sha256:8f5a8d3c593f51f6688dc4168a6a7589fad4d66998892aba8c66906a9c7aa5f2 0.1s done
+#88 naming to docker.io/library/linkedin-tidb-pd:4ecadf2f 0.1s done
+#88 unpacking to docker.io/library/linkedin-tidb-pd:4ecadf2f
+#88 unpacking to docker.io/library/linkedin-tidb-pd:4ecadf2f 0.1s done
+#88 DONE 0.7s
+
+#89 [pd3] exporting to image
+#89 exporting layers done
+#89 exporting manifest sha256:c8eac4394b33176c69749e5daf2034d34a66da8101a55db3e3f6b471226844f7 0.0s done
+#89 exporting config sha256:8678c7bbd45c44251b5a54126878c8347d6c2ec1d8922227c0e893c8e18c19f8 0.0s done
+#89 exporting attestation manifest sha256:333ce3fa7059ee1d584b64419ce4984c701e57e00ce288c858e35f6bd2628e22 0.2s done
+#89 exporting manifest list sha256:7e66688b9f1c9a79c0442ff6cbfdd893de8ea25743d6c570631a033a12dc6544 0.1s done
+#89 naming to docker.io/library/linkedin-tidb-pd:4ecadf2f 0.1s done
+#89 unpacking to docker.io/library/linkedin-tidb-pd:4ecadf2f 0.1s done
+#89 DONE 0.7s
+
+#90 [pd2] exporting to image
+#90 exporting layers done
+#90 exporting manifest sha256:faf101eb9a05aeb4452e309546eab89649afd8e2e90c0220a9ccf02bc84a5f67 0.0s done
+#90 exporting config sha256:e1d5cda4ea4df7018ddddf7ca107c98abc49f923ea7f525b073eb72156c825bb 0.1s done
+#90 exporting attestation manifest sha256:fbaa86585421750e03ebc7f2f2607d40854eb6a6e2a9a46ce7a1513e8e38f02d 0.2s done
+#90 exporting manifest list sha256:ec2a5120ed2500bb914ad2c6cd2ceb04bc9fb658a61563520cc99a94e8961bba 0.1s done
+#90 naming to docker.io/library/linkedin-tidb-pd:4ecadf2f 0.0s done
+#90 unpacking to docker.io/library/linkedin-tidb-pd:4ecadf2f 0.1s done
+#90 DONE 0.8s
+
+#91 [tidb1] resolving provenance for metadata file
+#91 ...
+
+#92 [nfs] resolving provenance for metadata file
+#92 DONE 0.4s
+
+#93 [pd1] resolving provenance for metadata file
+#93 DONE 0.2s
+
+#94 [tikv2] resolving provenance for metadata file
+#94 DONE 0.4s
+
+#95 [tikv4] resolving provenance for metadata file
+#95 DONE 0.4s
+
+#96 [tikv3] resolving provenance for metadata file
+#96 DONE 0.4s
+
+#97 [tidb3] resolving provenance for metadata file
+#97 DONE 0.4s
+
+#98 [driver] resolving provenance for metadata file
+#98 DONE 0.4s
+
+#91 [tidb1] resolving provenance for metadata file
+#91 DONE 0.4s
+
+#99 [tidb2] resolving provenance for metadata file
+#99 DONE 0.4s
+
+#100 [tikv6] resolving provenance for metadata file
+#100 DONE 0.4s
+
+#101 [tikv5] resolving provenance for metadata file
+#101 DONE 0.4s
+
+#102 [pd3] resolving provenance for metadata file
+#102 DONE 0.1s
+
+#103 [tikv1] resolving provenance for metadata file
+#103 DONE 0.4s
+
+#104 [pd2] resolving provenance for metadata file
+#104 DONE 0.0s
+ linkedin-tidb-pd:4ecadf2f  Built
+ linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca  Built
+ linkedin-tidb-pd:4ecadf2f  Built
+ linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe  Built
+ linkedin-tidb-pd:4ecadf2f  Built
+ linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca  Built
+ linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca  Built
+ linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe  Built
+ linkedin-tidb-tidb-node:8b857efa-9ee2bc93e8fe  Built
+ linkedin-tidb-driver:cec7d271bcc9  Built
+ linkedin-tidb-nfs:53220dc16c3d  Built
+ linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca  Built
+ linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca  Built
+ linkedin-tidb-tikv-node:a1fdd6a5-2bf78243efca  Built

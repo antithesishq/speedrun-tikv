@@ -1,0 +1,891 @@
+{
+  "schema": 1,
+  "skill_version": "v0.8",
+  "invocation_dir": "/home/exedev",
+  "workspace": "/home/exedev/linkedin-tidb",
+  "variant": "baseline",
+  "customer": {
+    "name": "LinkedIn",
+    "slug": "linkedin-tidb",
+    "website": "https://www.linkedin.com"
+  },
+  "inputs": {
+    "product_url": null,
+    "repo": null,
+    "notes": [],
+    "adopted_artifacts": []
+  },
+  "engine": "docker",
+  "skill_dir": "/home/exedev/.claude/skills/speedrun",
+  "snouty_settings": null,
+  "registry": "us-central1-docker.pkg.dev/molten-verve-216720/honey-pwhale-repository",
+  "tenant": "honey-whale",
+  "workload_language": "python",
+  "triage_skill": "antithesis 0.3.0",
+  "plugin": {
+    "version": "0.3.0",
+    "dir": "/home/exedev/.claude/plugins/cache/antithesis/antithesis/0.3.0/skills/antithesis"
+  },
+  "customer_research": {
+    "skill": "antithesis-customer-research:antithesis-customer-research",
+    "dir": "/home/exedev/.claude/plugins/synced/0d0f20e9-dcbd-47a5-a01c-0e97528d2a1f_02333d06-e878-4376-82d4-0e0e83b43bcf/antithesis-customer-research/skills/antithesis-customer-research"
+  },
+  "capabilities": {
+    "stream": true,
+    "follow": true,
+    "exec": true,
+    "cancel": true,
+    "tenant_release": "68.0"
+  },
+  "launchers": {
+    "name": "simulation",
+    "fallback": "basic_test",
+    "performance_tier_available": null,
+    "roles": {
+      "sut": [
+        "linkedin-tidb-nfs",
+        "linkedin-tidb-pd1",
+        "linkedin-tidb-pd2",
+        "linkedin-tidb-pd3",
+        "linkedin-tidb-tikv1",
+        "linkedin-tidb-tikv2",
+        "linkedin-tidb-tikv3",
+        "linkedin-tidb-tikv4",
+        "linkedin-tidb-tikv5",
+        "linkedin-tidb-tikv6",
+        "linkedin-tidb-tidb1",
+        "linkedin-tidb-tidb2",
+        "linkedin-tidb-tidb3",
+        "linkedin-tidb-haproxy"
+      ],
+      "client": [],
+      "driver": [
+        "linkedin-tidb-driver"
+      ],
+      "monitor": []
+    },
+    "disk_mounts": [],
+    "_disk_mounts": "[{container, source, destination}]: SUT containers whose data dir is mounted from antithesis-disk (faults-and-launchers.md, Disk faults)"
+  },
+  "machine": {
+    "cpus": 16,
+    "mem_gb": 62,
+    "disk_free_gb": 132
+  },
+  "fault_needs": [
+    {
+      "fault_type": "kernel NFS client (NFS_FS/NFS_V4) in guest kernel",
+      "needed_by": "known bug",
+      "available": false,
+      "user_told_at": "2026-12-11T20:42:37Z"
+    }
+  ],
+  "recurring_warnings": [],
+  "budget": {
+    "minutes": {
+      "setup": 5,
+      "loop_min": 60
+    },
+    "loop_compute_hours": 1000,
+    "poll_interval_min": 10,
+    "max_concurrent": {
+      "setup": 2,
+      "loop": 4
+    },
+    "started_at": "2026-12-11T20:03:52Z",
+    "result_timeout_margin": {
+      "min_minutes": 30,
+      "fraction": 0.2
+    },
+    "deadline": "2026-12-12T08:00:00-05:00",
+    "deadline_tz": "America/New_York",
+    "deadline_source": "confirmed",
+    "cutoff": "2026-12-12T07:00:00-05:00",
+    "compute_hours": {
+      "budget": 2500,
+      "max": 5000,
+      "used": 2500,
+      "extended": false,
+      "extended_at": null,
+      "must_have_broken_at": null,
+      "steer_at": 1000,
+      "_steer_at": "0.4 x budget, set at P0 and whenever the budget changes; steering may start once spend reaches it (run-loop.md)"
+    }
+  },
+  "phases": {
+    "P0": {
+      "status": "done",
+      "attempts": 1,
+      "max_attempts": 1,
+      "artifact": "antithesis/scratchbook/inputs.md",
+      "evidence": [
+        "snouty 0.11.0",
+        "doctor ok=true; tenant release 68.0",
+        "registry auths entry present for us-central1-docker.pkg.dev",
+        "docker 29.1.3 responds",
+        "16 cpu / 62 GB / 132 GB free",
+        "plugin antithesis 0.3.0; customer-research skill installed"
+      ],
+      "started_at": "2026-12-11T20:03:52Z",
+      "finished_at": "2026-12-11T20:26:00Z",
+      "note": ""
+    },
+    "P1": {
+      "status": "done",
+      "attempts": 1,
+      "max_attempts": 1,
+      "max_minutes": 10,
+      "artifact": "antithesis/scratchbook/system-brief.md",
+      "evidence": [
+        "SB/system-brief.md written by customer-research sub-agent"
+      ],
+      "started_at": "2026-12-11T20:27:00Z",
+      "finished_at": "2026-12-11T20:29:56Z",
+      "note": ""
+    },
+    "P2": {
+      "status": "done",
+      "attempts": 1,
+      "max_attempts": 2,
+      "max_minutes": 20,
+      "artifact": "antithesis/scratchbook/guarantees.md",
+      "evidence": [
+        "SB/guarantees.md: 4 rows, 4 sourced (docs.pingcap.com), 1 liveness"
+      ],
+      "started_at": null,
+      "finished_at": "2026-12-11T20:28:51Z",
+      "note": ""
+    },
+    "P3": {
+      "status": "done",
+      "attempts": 1,
+      "max_attempts": 1,
+      "max_minutes": 30,
+      "artifact": "antithesis/scratchbook/sut-choice.md",
+      "evidence": [
+        "SB/sut-choice.md",
+        "tags resolved via git ls-remote"
+      ],
+      "started_at": null,
+      "finished_at": "2026-12-11T20:29:35Z",
+      "note": ""
+    },
+    "P4": {
+      "status": "done",
+      "attempts": 1,
+      "max_attempts": 1,
+      "max_minutes": 30,
+      "artifact": "antithesis/scratchbook/property-catalog.md",
+      "evidence": [
+        "sut-analysis.md, deployment-topology.md, property-catalog.md, properties/*.md (4), tuning.md; check_links ok"
+      ],
+      "started_at": "2026-12-11T20:30:59Z",
+      "finished_at": "2026-12-11T21:01:01Z",
+      "note": ""
+    },
+    "P5": {
+      "status": "done",
+      "attempts": 1,
+      "max_attempts": 2,
+      "max_minutes": 150,
+      "validate_cycles": 2,
+      "max_validate_cycles": 10,
+      "artifact": "antithesis/config/docker-compose.yaml",
+      "evidence": [
+        "snouty validate exit 0 (SB/logs/validate-current.txt)",
+        "local loop 3 rounds ok; focus profile applied",
+        "6 SUT images instrumented",
+        "runs/setup-3.md: setup complete, workload starts at vtime 33 s, 67 behaviours reached, 0 driver faults"
+      ],
+      "started_at": "2026-12-11T20:30:59Z",
+      "finished_at": null,
+      "note": ""
+    },
+    "P6": {
+      "status": "done",
+      "attempts": 0,
+      "max_attempts": 12,
+      "max_minutes": 270,
+      "validate_cycles": 0,
+      "artifact": "antithesis/driver",
+      "evidence": [
+        "Guarantee 4 recovers-after-faults: recovery.py invariant, pause_faults, 300 s Always + 2 lead-ups; local break test fails as expected; driver d9e14001ca52",
+        "Guarantee 1 revoked-access-denied: privcheck.py (driver 84869cf27c13); Guarantee 2 acked-commits-survive: kvhist.py+durability.py (driver b6fb9f2edc62)",
+        "Guarantee 3 snapshot-isolation-holds: bank_audit/bank_transfer Always checks (driver f66ab9d4e0b2); assertion diff vs b6fb9f2edc62 shows no removals"
+      ],
+      "started_at": null,
+      "finished_at": null,
+      "note": "per_property: {slug: {attempts, max_attempts: 2, validate_cycles}}; max_validate_cycles is per attempt",
+      "max_validate_cycles": 5,
+      "per_property": {}
+    },
+    "P6b": {
+      "status": "done",
+      "attempts": 0,
+      "max_attempts": 4,
+      "max_minutes": 45,
+      "artifact": "antithesis/scratchbook/positive-control.md",
+      "evidence": [
+        "SB/positive-control.md",
+        "async_timeout absent in v8.5.2 coprocessor/endpoint.rs"
+      ],
+      "started_at": "2026-12-11T20:30:59Z",
+      "finished_at": "2026-12-11T20:35:10Z",
+      "note": "attempts = builds: 2 candidates x 2"
+    },
+    "P7": {
+      "status": "done",
+      "attempts": 0,
+      "max_attempts": 2,
+      "max_minutes": 20,
+      "artifact": "antithesis/config-prefix/docker-compose.yaml",
+      "evidence": [
+        "logs/same-workload.txt all PASS",
+        "logs/validate-prefix.txt exit 0",
+        "scripts/render-prefix.sh + config/compose.prefix.override.tmpl.yaml"
+      ],
+      "started_at": null,
+      "finished_at": null,
+      "note": "1 + 1 patch-port attempt"
+    },
+    "P8": {
+      "status": "done",
+      "attempts": 0,
+      "artifact": "antithesis/scratchbook/runs",
+      "evidence": [],
+      "started_at": null,
+      "finished_at": null,
+      "note": "run loop until green; bounded by anti-spin rules, the clock and the compute-hour limit",
+      "fix_invocations": 0
+    },
+    "P9": {
+      "status": "done",
+      "attempts": 0,
+      "artifact": "antithesis/scratchbook/runs",
+      "evidence": [],
+      "started_at": null,
+      "finished_at": null,
+      "note": "run loop, hunting, until the cutoff; bounded by the clock and the compute-hour limit"
+    },
+    "P10": {
+      "status": "done",
+      "attempts": 0,
+      "max_attempts": 3,
+      "max_minutes": 180,
+      "artifact": "antithesis/scratchbook/rca",
+      "evidence": [],
+      "started_at": null,
+      "finished_at": null,
+      "note": "1 per violation, <=3"
+    },
+    "P11": {
+      "status": "done",
+      "attempts": 0,
+      "artifact": "speedrun-report.md, speedrun-briefing.md",
+      "evidence": "speedrun-report.md, speedrun-briefing.md, speedrun-tests.md; document review two passes; check_links clean",
+      "started_at": null,
+      "finished_at": null,
+      "note": ""
+    }
+  },
+  "guarantees": [
+    {
+      "id": "guarantee-1",
+      "slug": "revoked-access-denied",
+      "rank": 1,
+      "workload": "done",
+      "control": false,
+      "must_have": true,
+      "catalog_status": ""
+    },
+    {
+      "id": "guarantee-2",
+      "slug": "acked-commits-survive",
+      "rank": 2,
+      "workload": "done",
+      "control": false,
+      "must_have": true,
+      "catalog_status": ""
+    },
+    {
+      "id": "guarantee-3",
+      "slug": "snapshot-isolation-holds",
+      "rank": 3,
+      "workload": "done",
+      "control": false,
+      "must_have": true,
+      "catalog_status": ""
+    },
+    {
+      "id": "guarantee-4",
+      "slug": "recovers-after-faults",
+      "rank": 4,
+      "workload": "done",
+      "control": true,
+      "must_have": true,
+      "catalog_status": "",
+      "check": "implemented"
+    }
+  ],
+  "sut": {
+    "name": "tidb",
+    "repo": "https://github.com/tikv/tikv https://github.com/pingcap/tidb https://github.com/tikv/pd",
+    "rank_rule": "customer own software (OSS)",
+    "current_ref": "tikv a1fdd6a5 / tidb 8b857efa / pd 4ecadf2f",
+    "current_tag": "v8.5.8",
+    "prefix_ref": "tikv a150e456 / tidb f43a1332 / pd 4cd009c4 (v8.5.2)",
+    "fix_ref": "tikv 1830c3f7 (tikv#19430, cherry-pick of #19289; first in v8.5.6); client-go fix #2044 not in v8.5.8",
+    "control_issue": "customer-reported NFS hang; best upstream match tikv#18491 + client-go#2028",
+    "workload_image": "f66ab9d4e0b2",
+    "system_label": "tidb"
+  },
+  "runs": [
+    {
+      "purpose": "setup",
+      "variant": "nfsprobe",
+      "loop": "current",
+      "focus": "broad",
+      "n": 0,
+      "run_id": "ed717ec03cae8517a674ce89d59d2604-68-0",
+      "ref": "nfsprobe",
+      "workload_image": "",
+      "minutes": 5,
+      "compute_hours": 4,
+      "fixes": [],
+      "signatures": [],
+      "launcher": "simulation",
+      "fault_params": [],
+      "performance_tier": "standard",
+      "launched_at": "2026-12-11T20:36:26Z",
+      "status": "completed",
+      "purpose_note": "NFS feasibility probe: kernel nfs4 vs fuse-nfs v3 inside the guest",
+      "note": "kernel NFS unavailable (No such device); fuse-nfs mount refused (MNT3ERR_ACCES / NFS4ERR_NOENT), probe v2 being prepared",
+      "live_checks": [],
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=ed717ec03cae8517a674ce89d59d2604-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": "92873c17c912a1455f09ff6b555692e1-68-0"
+    },
+    {
+      "purpose": "setup",
+      "variant": "nfsprobe2",
+      "loop": "current",
+      "focus": "broad",
+      "n": 1,
+      "run_id": "cbf0696d15507df47a1827b4dcb9ca65-68-0",
+      "ref": "nfsprobe2",
+      "minutes": 5,
+      "fixes": [],
+      "signatures": [],
+      "launcher": "simulation",
+      "fault_params": [],
+      "performance_tier": "standard",
+      "launched_at": "2026-12-11T20:50:18Z",
+      "status": "cancelled",
+      "purpose_note": "NFS probe v2: tmpfs export (overlayfs lacks file handles), FUSE mount retries",
+      "cancelled_at": "2026-12-11T20:55:12Z",
+      "cancel_reason": "answered: Ganesha export refused (vfs_lookup_path Operation not permitted; seccomp blocks open_by_handle_at)",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=cbf0696d15507df47a1827b4dcb9ca65-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 4
+    },
+    {
+      "purpose": "setup",
+      "variant": "nfsprobe3",
+      "loop": "current",
+      "focus": "broad",
+      "n": 2,
+      "run_id": "f7a315ca777d71637b36f7c1d7c843cf-68-0",
+      "ref": "nfsprobe3",
+      "minutes": 5,
+      "fixes": [],
+      "signatures": [],
+      "launcher": "simulation",
+      "fault_params": [],
+      "performance_tier": "standard",
+      "launched_at": "2026-12-11T20:55:12Z",
+      "status": "cancelled",
+      "purpose_note": "NFS probe v3: server seccomp/apparmor unconfined + SYS_ADMIN",
+      "cancelled_at": "2026-12-11T21:00:11Z",
+      "cancel_reason": "answered: fuse-nfs v3 mounts; write/fsync/rename/fallocate ok; I/O hangs under network faults and resumes",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=f7a315ca777d71637b36f7c1d7c843cf-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 4
+    },
+    {
+      "purpose": "setup",
+      "variant": "current",
+      "loop": "current",
+      "focus": "broad",
+      "n": 3,
+      "run_id": "2d4b3f92da670b3f307ee28ed12f59f4-68-0",
+      "ref": "a1fdd6a5",
+      "workload_image": "cec7d271bcc9",
+      "minutes": 5,
+      "fixes": [],
+      "signatures": [],
+      "launcher": "simulation",
+      "fault_params": [
+        "custom.exclude_from_faults=linkedin-tidb-driver",
+        "custom.memory=20"
+      ],
+      "performance_tier": "standard",
+      "launched_at": "2026-12-11T22:42:53Z",
+      "status": "cancelled",
+      "purpose_note": "first smoke run of the full cluster: setup complete + workload starts",
+      "outcome": "answered: setup ok, workload starts, SUT logs visible, 0 driver faults",
+      "report": "antithesis/scratchbook/runs/setup-3.md",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=2d4b3f92da670b3f307ee28ed12f59f4-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 4
+    },
+    {
+      "status": "cancelled",
+      "launched_at": "2026-12-11T23:13:20Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "broad",
+      "fixes": [],
+      "workload_image": "d9e14001ca52",
+      "workload_image_layers": "7ebcfc8205bc5996",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "n": 4,
+      "name": "iterate-1",
+      "run_id": "7259e77ef5b148aa805a335078c5cf5a-68-0",
+      "purpose": "iterate: first full-fault run on v8.5.8 with the Guarantee 4 check",
+      "variant": "current",
+      "loop": "current",
+      "launch": "antithesis/scratchbook/logs/launch-iterate-1.sh",
+      "cancelled_at": "2026-12-12T00:04:07Z",
+      "outcome": "superseded by run with Guarantee 1 check; no Always failures seen in ~45 min",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=7259e77ef5b148aa805a335078c5cf5a-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 163
+    },
+    {
+      "status": "cancelled",
+      "launched_at": "2026-12-11T23:13:20Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "broad",
+      "fixes": [],
+      "workload_image": "d9e14001ca52",
+      "workload_image_layers": "7ebcfc8205bc5996",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "n": 5,
+      "name": "known-bug-1",
+      "run_id": "320a2b4255b5a888cff10e6d39778dbd-68-0",
+      "purpose": "known-bug: reproduce LinkedIn NFS stall on v8.5.2 (Guarantee 4)",
+      "variant": "prefix",
+      "loop": "known-bug",
+      "launch": "antithesis/scratchbook/logs/launch-known-bug-1.sh",
+      "cancelled_at": "2026-12-12T00:04:07Z",
+      "outcome": "superseded by run with Guarantee 1 check; no Always failures seen in ~45 min",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=320a2b4255b5a888cff10e6d39778dbd-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 163
+    },
+    {
+      "status": "cancelled",
+      "launched_at": "2026-12-11T23:58:57Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "broad",
+      "fixes": [],
+      "workload_image": "84869cf27c13",
+      "workload_image_layers": "7189bc9c61199757",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "n": 6,
+      "name": "iterate-2",
+      "run_id": "165b47f00f7333a97561b9e322673510-68-0",
+      "purpose": "iterate: adds the Guarantee 1 revoke check (driver 84869cf27c13) on v8.5.8",
+      "variant": "current",
+      "loop": "current",
+      "launch": "antithesis/scratchbook/logs/launch-iterate-2.sh",
+      "cancelled_at": "2026-12-12T00:47:56Z",
+      "outcome": "superseded by all-checks run; found count-star-skips-select-check, dropped-user-keeps-access-on-other-server (iterate-2), concurrent-revokes-lose-one (known-bug-2)",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=165b47f00f7333a97561b9e322673510-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 157
+    },
+    {
+      "status": "cancelled",
+      "launched_at": "2026-12-11T23:58:57Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "broad",
+      "fixes": [],
+      "workload_image": "84869cf27c13",
+      "workload_image_layers": "7189bc9c61199757",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "n": 7,
+      "name": "known-bug-2",
+      "run_id": "48e9ba2fb7504b820a525feb9cf4ae14-68-0",
+      "purpose": "known-bug: NFS stall on v8.5.2, same workload as iterate-2",
+      "variant": "prefix",
+      "loop": "known-bug",
+      "launch": "antithesis/scratchbook/logs/launch-known-bug-2.sh",
+      "cancelled_at": "2026-12-12T00:47:56Z",
+      "outcome": "superseded by all-checks run; found count-star-skips-select-check, dropped-user-keeps-access-on-other-server (iterate-2), concurrent-revokes-lose-one (known-bug-2)",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=48e9ba2fb7504b820a525feb9cf4ae14-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 157
+    },
+    {
+      "status": "cancelled",
+      "launched_at": "2026-12-12T00:42:49Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "broad",
+      "fixes": [],
+      "workload_image": "f66ab9d4e0b2",
+      "workload_image_layers": "41e4af83fb0db355",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "n": 8,
+      "name": "iterate-3",
+      "run_id": "589e9af31f2a55dc0cae852685c18c10-68-0",
+      "purpose": "iterate: all four guarantee checks on v8.5.8 (driver f66ab9d4e0b2)",
+      "variant": "current",
+      "loop": "current",
+      "launch": "antithesis/scratchbook/logs/launch-iterate-3.sh",
+      "cancelled_at": "2026-12-12T03:21:56Z",
+      "outcome": "~2h20m with all checks on v8.5.8: only the known count-star-skips-select-check; no Guarantee 2/3/4 failures, no slow recovery. Cancelled to give the remaining budget to the known-bug loop (USER-DECISION priority).",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=589e9af31f2a55dc0cae852685c18c10-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "compute_hours": 509
+    },
+    {
+      "status": "cancelled",
+      "launched_at": "2026-12-12T00:42:49Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "broad",
+      "fixes": [],
+      "workload_image": "f66ab9d4e0b2",
+      "workload_image_layers": "41e4af83fb0db355",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "n": 9,
+      "name": "known-bug-3",
+      "run_id": "ccff66bf55afa85bcdde621647a5236f-68-0",
+      "purpose": "known-bug: NFS stall on v8.5.2, all four checks, same workload as iterate-3",
+      "variant": "prefix",
+      "loop": "known-bug",
+      "launch": "antithesis/scratchbook/logs/launch-known-bug-3.sh",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=ccff66bf55afa85bcdde621647a5236f-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "cancelled_at": "2026-12-12T04:59:55Z",
+      "outcome": "~4 h on v8.5.2 (broad): NFS hang not reproduced (no recovery check over 10 s; read-pool rejections seen); found a second instance of concurrent-revokes-lose-one (GRANT vs REVOKE); vtime 132.29 = later branch of the same lost-REVOKE history (logs/kb3-timeline-132.txt); vtime 148.70 dropped-user login ~10.2 s after DROP during PD clogs = lead, not counted (runs/triage-kb3-untriaged.md)",
+      "compute_hours": 823
+    },
+    {
+      "n": 10,
+      "name": "known-bug-4",
+      "run_id": "8677ac9169d16f4e41cb3200b0c78ca7-68-0",
+      "status": "cancelled",
+      "launched_at": "2026-12-12T02:19:54Z",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "focus": "round1-nfs-reads",
+      "fixes": [],
+      "workload_image": "f66ab9d4e0b2",
+      "workload_image_layers": "41e4af83fb0db355",
+      "faults": "full: pause/throttle SUT+nfs, kill SUT (not nfs/haproxy), network, clock_skip",
+      "purpose": "known-bug (user-directed steering): read-heavy + replica reads + 12 workers + recovery check every 60 s",
+      "variant": "prefix",
+      "loop": "known-bug",
+      "launch": "antithesis/scratchbook/logs/launch-known-bug-4.sh",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=8677ac9169d16f4e41cb3200b0c78ca7-68-0",
+      "report_url_kind": "run page (tenant login)",
+      "session_id": null,
+      "cancelled_at": "2026-12-12T04:59:55Z",
+      "outcome": "~2.5 h on v8.5.2 (focus round1-nfs-reads): NFS hang not reproduced (no recovery check over 10 s)",
+      "compute_hours": 512
+    }
+  ],
+  "control": {
+    "reproduced": false,
+    "run_id": "8677ac9169d16f4e41cb3200b0c78ca7-68-0",
+    "first_failure_vtime": null,
+    "kind": "customer-reported",
+    "moot": true,
+    "_reproduced_values": "null | true | \"unclean\" | false | \"not run\"",
+    "moot_reason": "must-have violations stand on current (count-star-skips-select-check, dropped-user-keeps-access-on-other-server)",
+    "note": "NFS hang not reproduced with fuse-nfs stand-in; kernel-NFS mode prepared for when the tenant enables the guest NFS client",
+    "run_ids": [
+      "320a2b4255b5a888cff10e6d39778dbd-68-0",
+      "48e9ba2fb7504b820a525feb9cf4ae14-68-0",
+      "ccff66bf55afa85bcdde621647a5236f-68-0",
+      "8677ac9169d16f4e41cb3200b0c78ca7-68-0"
+    ]
+  },
+  "loop": {
+    "build": 0,
+    "known_bug_started_at": "2026-12-11T23:13:20Z"
+  },
+  "steering": {
+    "started_at": null,
+    "reason": "",
+    "round": 0,
+    "max_rounds": 3,
+    "profile": "",
+    "stopped_at": null,
+    "stop_reason": "",
+    "rounds": [
+      {
+        "round": 1,
+        "profile": "antithesis/config/focus/round1-nfs-reads.json",
+        "at": "2026-12-12T02:19:54Z",
+        "reason": "USER-DECISION: find the NFS hang if at all possible; broad v8.5.2 runs show read-pool rejections but no stuck recovery",
+        "check": "logs/focus-1.txt, logs/validate-focus.txt"
+      }
+    ]
+  },
+  "fixes": [],
+  "green_full_at": null,
+  "violations": [
+    {
+      "name": "count-star-skips-select-check",
+      "guarantee": "guarantee-1",
+      "property": "revoked-access-denied",
+      "must_have": true,
+      "status": "confirmed",
+      "found": "2026-12-11T23:58:57Z",
+      "summary": "TiDB v8.5.8: a user without SELECT on a table (never granted, or revoked) can run SELECT COUNT(*) / Count(*) / COUNT(1) / SELECT 1 / EXISTS(SELECT 1 ...) against it and learn its row count; lowercase count(*) and any column read are denied. v8.5.2 denies all. Introduced in v8.5.6 by d3f35a3d5b (column-level visit info, #61741 via #66536).",
+      "evidence": [
+        "antithesis/scratchbook/properties/revoked-access-denied.md",
+        "local repro on unistore tidb-server v8.5.8 vs v8.5.2 (orchestrator, 2026-12-11 23:57Z)"
+      ],
+      "antithesis_run": "165b47f00f7333a97561b9e322673510-68-0",
+      "antithesis_vtime": 38,
+      "rca": "antithesis/scratchbook/rca/count-star-skips-select-check.md",
+      "patch": "antithesis/fixes/count-star-skips-select-check.patch",
+      "blind_hash": {
+        "rca": "70c908b61792bc432afa9565d1e2d620d5f59e95800b97eede7d810c8fd4b24f",
+        "patch": "dd725b294082bdfce20c2051ef304ab02020bcdd1334f09b33bf1ec3439647c2"
+      },
+      "upstream": "known: pingcap/tidb#71495, fixed on release-8.5 by #71490 (f6bed7b2d1, 2026-10-02), not in any tag; master unaffected",
+      "comparison": "same",
+      "fix_verify": "not run (upstream fix exists; low value vs compute)",
+      "adversarial": "stands",
+      "adversarial_file": "antithesis/scratchbook/adversarial/count-star-skips-select-check.md",
+      "violation_file": "antithesis/scratchbook/violations/count-star-skips-select-check.md",
+      "occurrences_note": "92 failures in 165b47f0, 243 in 589e9af3; also reproduced on official pingcap/tidb:v8.5.8 image",
+      "id": "count-star-skips-select-check",
+      "title": "A user without SELECT can count a table's rows"
+    },
+    {
+      "name": "concurrent-revokes-lose-one",
+      "guarantee": "guarantee-1",
+      "property": "revoked-access-denied",
+      "must_have": true,
+      "status": "confirmed",
+      "found": "2026-12-12T00:21:18Z",
+      "version": "v8.5.2 (LinkedIn) only; fixed incidentally in v8.5.6 by ecc761a56d (#61678 via #66534)",
+      "summary": "Two table-level REVOKEs for the same user+table at the same time: both ack, but TiDB internal optimistic-txn retry rewrites mysql.tables_priv with the stale value, restoring the revoked privilege. Local repro single tidb-server unistore v8.5.2: 82/200 trials lose a revoke; v8.5.8 0/200. GRANT-vs-REVOKE race (claimed still possible in v8.5.8) not reproduced: 0/200 on both.",
+      "antithesis_run": "48e9ba2fb7504b820a525feb9cf4ae14-68-0",
+      "antithesis_vtime": 82.15,
+      "evidence": [
+        "runs/diag-dropped-user-login.md",
+        "repro/concurrent-revokes.py",
+        "repro/grant-vs-revoke.py"
+      ],
+      "rca": "antithesis/scratchbook/rca/concurrent-revokes-lose-one.md",
+      "patch": "antithesis/fixes/concurrent-revokes-lose-one.patch",
+      "blind_hash": {
+        "rca": "04c643d890f3d17f51e2ebaf89a6498f83021150a0d8e6367a50f1f41c961b0f",
+        "patch": "18868cf8c552fe8e0bf5396cb51ec912237f7ad313dc9204e0d80e3d68dc95c8"
+      },
+      "comparison": "partial (same mechanism; upstream incidental fix ecc761a56d uses in-SQL expression; ours serializes)",
+      "fix_verify": "local: patched v8.5.2 0/200 lost vs 82/200 unpatched; Antithesis not run (budget)",
+      "occurrences": [
+        {
+          "run": "ccff66bf55afa85bcdde621647a5236f-68-0",
+          "input_hash": "-501937723327988407",
+          "vtime": 123.0,
+          "note": "REVOKE SELECT (tidb3, t65.416) raced GRANT DROP (haproxy, t65.843); tidb3 [retrying] wrote Table_priv=Select,Update,Drop at 65.64; COUNT(*) allowed on tidb1 57 s later. GRANT-vs-REVOKE variant seen on v8.5.2.",
+          "timeline_log": "logs/kb3-timeline-123.txt"
+        },
+        {
+          "run": "ccff66bf55afa85bcdde621647a5236f-68-0",
+          "input_hash": "4525126597529011099",
+          "vtime": 132.29,
+          "note": "later branch of the vtime 123 history"
+        }
+      ],
+      "adversarial": "stands",
+      "adversarial_file": "antithesis/scratchbook/adversarial/concurrent-revokes-lose-one.md",
+      "violation_file": "antithesis/scratchbook/violations/concurrent-revokes-lose-one.md",
+      "id": "concurrent-revokes-lose-one",
+      "title": "Two privilege changes on one table both succeed while one REVOKE is undone"
+    },
+    {
+      "name": "dropped-user-keeps-access-on-other-server",
+      "guarantee": "guarantee-1",
+      "property": "revoked-access-denied",
+      "must_have": true,
+      "status": "confirmed",
+      "found": "2026-12-12T00:21:18Z",
+      "version": "v8.5.8 (seen); v8.5.2 same code or weaker",
+      "summary": "DROP USER acked on tidb1; tidb2 missed the etcd privilege notification during network faults and let the dropped user log in and read data about 28 to 31 s later. Failure to notify/reload is only logged; fallback full reload every 10 min. Docs say privilege changes take effect immediately.",
+      "antithesis_run": "165b47f00f7333a97561b9e322673510-68-0",
+      "antithesis_vtime": 69.4,
+      "evidence": [
+        "runs/diag-dropped-user-login.md"
+      ],
+      "adversarial": "stands",
+      "adversarial_file": "antithesis/scratchbook/adversarial/dropped-user-keeps-access-on-other-server.md",
+      "violation_file": "antithesis/scratchbook/violations/dropped-user-keeps-access-on-other-server.md",
+      "occurrences": [
+        {
+          "run": "589e9af31f2a55dc0cae852685c18c10-68-0",
+          "input_hash": "2432710045194018991",
+          "note": "login accepted on tidb3 30.6 s after DROP; no network faults, tidb3 restart + CPU throttles; suspected startup race (privilege load, then etcd watch from current revision)"
+        }
+      ],
+      "rca": "antithesis/scratchbook/rca/dropped-user-keeps-access-on-other-server.md",
+      "patch": "antithesis/fixes/dropped-user-keeps-access-on-other-server.patch",
+      "blind_hash": {
+        "rca": "dd66c34364134894ef5ee0d533399214831e2763533fa55ea0567b29049d5962",
+        "patch": "93cc3d2c40b6ffd437c4976a94fe9817a1e0236cf4ff048abd3f59c9cfe82e68"
+      },
+      "comparison": "no upstream fix; master reading shows re-watch/no RequireLeader unchanged",
+      "fix_verify": "not run (budget)",
+      "id": "dropped-user-keeps-access-on-other-server",
+      "title": "A dropped user can still log in on another TiDB server"
+    }
+  ],
+  "stop": {
+    "code": null,
+    "reason": "budget reached (2,500 compute hours) with one must-have guarantee (Guarantee 1) broken, by three findings; loop ends per budget rules"
+  },
+  "_shapes": {
+    "guarantee": {
+      "id": "guarantee-1",
+      "slug": "",
+      "rank": 1,
+      "workload": "pending",
+      "control": false,
+      "must_have": false,
+      "catalog_status": ""
+    },
+    "run": {
+      "purpose": "setup",
+      "_purpose_values": "setup | iterate | hunt | debug",
+      "variant": "current",
+      "_variant_values": "current | current-loop<b> | prefix | mutant",
+      "loop": "current",
+      "_loop_values": "current | known-bug",
+      "focus": "broad",
+      "_focus_values": "broad | round<k> (steering profile)",
+      "n": 1,
+      "run_id": "",
+      "ref": "",
+      "workload_image": "",
+      "workload_image_layers": "",
+      "minutes": 5,
+      "compute_hours": null,
+      "fixes": [],
+      "_fixes_values": "names of fixes[] entries this run carries",
+      "signatures": [],
+      "_signature_shape": "{\"sig\": \"\", \"first_seen_min\": null, \"investigating\": \"<sub-agent or empty>\", \"fixed_by\": \"<fix name or empty>\", \"reviewed\": false}",
+      "launcher": "",
+      "fault_params": [],
+      "performance_tier": "",
+      "launched_at": "",
+      "started_at": "",
+      "last_polled_at": "",
+      "status": "",
+      "triage": "",
+      "triage_skill": "",
+      "fp_review": "",
+      "control_failed": null,
+      "note": "",
+      "live_checks": [],
+      "purpose_note": "",
+      "report_url": "",
+      "reported_at": "",
+      "session_id": "",
+      "live_stream": "",
+      "cancelled_at": "",
+      "cancel_reason": ""
+    },
+    "fix": {
+      "name": "<finding name>",
+      "kind": "workload | topology | sut",
+      "from_run": "",
+      "signature": "",
+      "first_seen_min": null,
+      "status": "proposed | applied | verified | failed | removed",
+      "verified_by": ""
+    },
+    "violation": {
+      "id": "<finding name: 2-5 lowercase words joined by hyphens, fixed once written (naming.md)>",
+      "title": "<plain sentence fragment saying what goes wrong; may be refined later>",
+      "guarantee": "guarantee-<n>",
+      "must_have": false,
+      "variant": "current",
+      "run_id": "",
+      "rca": "",
+      "patch": "",
+      "blind_hash": "",
+      "upstream_verdict": "",
+      "fix_verify": "",
+      "found_live": false,
+      "probes": "",
+      "adversarial": ""
+    },
+    "_note": "Entry shapes for the arrays above. Copy a shape when adding an entry; never edit _shapes.",
+    "fault_need": {
+      "fault_type": "",
+      "needed_by": "",
+      "available": null,
+      "user_told_at": ""
+    },
+    "recurring_warning": {
+      "property": "",
+      "runs": [],
+      "counts": [],
+      "told_user_at": "",
+      "investigation": ""
+    }
+  },
+  "live_checks": {
+    "fail_field": null
+  },
+  "prepared": {
+    "kernel_nfs": {
+      "at": "2026-12-12T04:49:53Z",
+      "configs": [
+        "antithesis/config-kernelnfs",
+        "antithesis/config-prefix-kernelnfs"
+      ],
+      "render": "antithesis/scripts/render-kernelnfs.sh",
+      "node_tags": {
+        "tikv_current": "a1fdd6a5-77cc77d197b9",
+        "tikv_prefix": "a150e456-77cc77d197b9",
+        "tidb_current": "8b857efa-40df446afb69",
+        "tidb_prefix": "f43a1332-40df446afb69"
+      },
+      "validate": "config (fuse) and config-prefix-kernelnfs pass locally (kernel nfs4 vers=4.1 hard); loud failure if guest lacks NFS",
+      "note": "live runs used older node tags (\u2026-2bf78243efca / \u2026-9ee2bc93e8fe); new tags only add nfs-common+netbase"
+    }
+  },
+  "leads": [
+    {
+      "name": "dropped-user-login-11s-under-pd-clog",
+      "run": "ccff66bf55afa85bcdde621647a5236f-68-0",
+      "input_hash": "-7454241920089560047",
+      "vtime": 148.7,
+      "verdict": "not counted: 11.2 s vs 10 s window while tidb1-PD link clogged",
+      "file": "runs/triage-kb3-untriaged.md"
+    }
+  ]
+}

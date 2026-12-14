@@ -1,0 +1,3 @@
+PASS 1 config-focus differs from config-prefix only in SPEEDRUN_FOCUS
+PASS 2 profile is valid JSON
+PASS 3 driver f66ab9d4e0b2 applies all keys; unknown keys: none

@@ -1,0 +1,113 @@
+ Network linkedin-tidb_default  Creating
+ Network linkedin-tidb_default  Created
+ Volume linkedin-tidb_cov-pd  Creating
+ Volume linkedin-tidb_cov-pd  Created
+ Volume linkedin-tidb_tools  Creating
+ Volume linkedin-tidb_tools  Created
+ Volume linkedin-tidb_coverage  Creating
+ Volume linkedin-tidb_coverage  Created
+ Volume linkedin-tidb_cov-tidb  Creating
+ Volume linkedin-tidb_cov-tidb  Created
+ Container linkedin-tidb-pd2  Creating
+ Container linkedin-tidb-driver  Creating
+ Container linkedin-tidb-pd1  Creating
+ Container linkedin-tidb-nfs  Creating
+ Container linkedin-tidb-pd3  Creating
+ Container linkedin-tidb-nfs  Created
+ Container linkedin-tidb-pd3  Created
+ Container linkedin-tidb-pd1  Created
+ Container linkedin-tidb-pd2  Created
+ Container linkedin-tidb-tidb1  Creating
+ Container linkedin-tidb-tikv2  Creating
+ Container linkedin-tidb-tidb2  Creating
+ Container linkedin-tidb-tikv5  Creating
+ Container linkedin-tidb-tikv6  Creating
+ Container linkedin-tidb-tikv1  Creating
+ Container linkedin-tidb-tikv3  Creating
+ Container linkedin-tidb-tidb3  Creating
+ Container linkedin-tidb-tikv4  Creating
+ Container linkedin-tidb-driver  Created
+ Container linkedin-tidb-tikv2  Created
+ Container linkedin-tidb-tikv3  Created
+ Container linkedin-tidb-tidb3  Created
+ Container linkedin-tidb-tikv6  Created
+ Container linkedin-tidb-tidb2  Created
+ Container linkedin-tidb-tikv4  Created
+ Container linkedin-tidb-tikv5  Created
+ Container linkedin-tidb-tidb1  Created
+ Container linkedin-tidb-haproxy  Creating
+ Container linkedin-tidb-tikv1  Created
+ Container linkedin-tidb-haproxy  Created
+ Container linkedin-tidb-pd1  Starting
+ Container linkedin-tidb-pd3  Starting
+ Container linkedin-tidb-pd2  Starting
+ Container linkedin-tidb-nfs  Starting
+ Container linkedin-tidb-driver  Starting
+ Container linkedin-tidb-nfs  Started
+ Container linkedin-tidb-driver  Started
+ Container linkedin-tidb-pd3  Started
+ Container linkedin-tidb-pd1  Started
+ Container linkedin-tidb-pd2  Started
+ Container linkedin-tidb-tidb2  Starting
+ Container linkedin-tidb-tikv6  Starting
+ Container linkedin-tidb-tikv5  Starting
+ Container linkedin-tidb-tikv4  Starting
+ Container linkedin-tidb-tikv3  Starting
+ Container linkedin-tidb-tidb3  Starting
+ Container linkedin-tidb-tidb1  Starting
+ Container linkedin-tidb-tikv2  Starting
+ Container linkedin-tidb-tikv1  Starting
+ Container linkedin-tidb-tikv3  Started
+ Container linkedin-tidb-tidb2  Started
+ Container linkedin-tidb-tikv1  Started
+ Container linkedin-tidb-tikv6  Started
+ Container linkedin-tidb-tikv5  Started
+ Container linkedin-tidb-tidb1  Started
+ Container linkedin-tidb-tikv4  Started
+ Container linkedin-tidb-tikv2  Started
+ Container linkedin-tidb-tidb3  Started
+ Container linkedin-tidb-haproxy  Starting
+ Container linkedin-tidb-haproxy  Started
+waiting for setup complete
+setup complete; running for 5 min
+ linkedin-tidb-driver copy linkedin-tidb-driver:/tmp/sdk.jsonl to /home/exedev/linkedin-tidb/antithesis/scratchbook/logs/local-runs/20261211T215859Z/sdk.jsonl Copying
+ linkedin-tidb-driver copy linkedin-tidb-driver:/tmp/sdk.jsonl to /home/exedev/linkedin-tidb/antithesis/scratchbook/logs/local-runs/20261211T215859Z/sdk.jsonl Copied
+ linkedin-tidb-driver copy linkedin-tidb-driver:/tmp/out/driver-ops.jsonl to /home/exedev/linkedin-tidb/antithesis/scratchbook/logs/local-runs/20261211T215859Z/driver-ops.jsonl Copying
+ linkedin-tidb-driver copy linkedin-tidb-driver:/tmp/out/driver-ops.jsonl to /home/exedev/linkedin-tidb/antithesis/scratchbook/logs/local-runs/20261211T215859Z/driver-ops.jsonl Copied
+ Container linkedin-tidb-tikv5  Stopping
+ Container linkedin-tidb-haproxy  Stopping
+ Container linkedin-tidb-tikv1  Stopping
+ Container linkedin-tidb-tikv6  Stopping
+ Container linkedin-tidb-tikv4  Stopping
+ Container linkedin-tidb-tikv3  Stopping
+ Container linkedin-tidb-driver  Stopping
+ Container linkedin-tidb-tikv2  Stopping
+ Container linkedin-tidb-tikv4  Stopped
+ Container linkedin-tidb-tikv5  Stopped
+ Container linkedin-tidb-tikv2  Stopped
+ Container linkedin-tidb-tikv3  Stopped
+ Container linkedin-tidb-tikv1  Stopped
+ Container linkedin-tidb-tikv6  Stopped
+ Container linkedin-tidb-haproxy  Stopped
+ Container linkedin-tidb-tidb1  Stopping
+ Container linkedin-tidb-tidb2  Stopping
+ Container linkedin-tidb-tidb3  Stopping
+ Container linkedin-tidb-driver  Stopped
+ Container linkedin-tidb-tidb1  Stopped
+ Container linkedin-tidb-tidb3  Stopped
+ Container linkedin-tidb-tidb2  Stopped
+ Container linkedin-tidb-pd2  Stopping
+ Container linkedin-tidb-pd1  Stopping
+ Container linkedin-tidb-pd3  Stopping
+ Container linkedin-tidb-nfs  Stopping
+ Container linkedin-tidb-nfs  Stopped
+ Container linkedin-tidb-pd2  Stopped
+ Container linkedin-tidb-pd3  Stopped
+ Container linkedin-tidb-pd1  Stopped
+Unable to find image 'golang:1.25.12-bookworm' locally
+1.25.12-bookworm: Pulling from library/golang
+Digest: sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82
+Status: Downloaded newer image for golang:1.25.12-bookworm
+done: /home/exedev/linkedin-tidb/antithesis/scratchbook/logs/local-runs/20261211T215859Z
+unmet assertions: 18
+exit 0

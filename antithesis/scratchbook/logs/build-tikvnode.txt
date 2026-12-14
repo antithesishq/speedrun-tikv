@@ -1,0 +1,132 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.32kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.14kB done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/linkedin-tidb-tikv:a1fdd6a5
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 69B done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [fusenfs 1/4] FROM docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#7 resolve docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 0.0s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/6] FROM docker.io/library/linkedin-tidb-tikv:a1fdd6a5@sha256:35024cdd4d7b3571980ba89b7430aff56ce512170dbd36cdaff198a1803b6e05
+#8 resolve docker.io/library/linkedin-tidb-tikv:a1fdd6a5@sha256:35024cdd4d7b3571980ba89b7430aff56ce512170dbd36cdaff198a1803b6e05 0.0s done
+#8 DONE 0.1s
+
+#9 [fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#9 DONE 0.3s
+
+#10 [stage-1 2/6] RUN if [ -n "a1fdd6a59bb9c8a282c15677e1894501a52425cf" ] && [ "a1fdd6a59bb9c8a282c15677e1894501a52425cf" != "a1fdd6a59bb9c8a282c15677e1894501a52425cf" ]; then       echo "SUT_REF=a1fdd6a59bb9c8a282c15677e1894501a52425cf but base image has SPEEDRUN_SUT_REF=a1fdd6a59bb9c8a282c15677e1894501a52425cf" >&2; exit 1; fi
+#10 ...
+
+#11 [fusenfs 2/4] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       build-essential autoconf automake libtool pkg-config libnfs-dev libfuse-dev ca-certificates  && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#12 CACHED
+
+#13 [fusenfs 4/4] RUN cd /src && tar xzf fuse-nfs.tar.gz && cd fuse-nfs-6889a5b5a552521a0ba0b955950b635924ba3c29  && ./setup.sh && ./configure --prefix=/usr/local && make -j"$(nproc)"  && install -m 0755 fuse/fuse-nfs /usr/local/bin/fuse-nfs
+#13 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 1.85kB done
+#6 DONE 0.1s
+
+#10 [stage-1 2/6] RUN if [ -n "a1fdd6a59bb9c8a282c15677e1894501a52425cf" ] && [ "a1fdd6a59bb9c8a282c15677e1894501a52425cf" != "a1fdd6a59bb9c8a282c15677e1894501a52425cf" ]; then       echo "SUT_REF=a1fdd6a59bb9c8a282c15677e1894501a52425cf but base image has SPEEDRUN_SUT_REF=a1fdd6a59bb9c8a282c15677e1894501a52425cf" >&2; exit 1; fi
+#10 DONE 0.9s
+
+#14 [stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 netcat-openbsd jq  && rm -rf /var/lib/apt/lists/* && mkdir -p /data /mnt/backup
+#14 0.423 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#14 0.433 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#14 0.433 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#14 0.515 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#14 0.633 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#14 0.674 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#14 2.131 Fetched 9429 kB in 2s (5492 kB/s)
+#14 2.131 Reading package lists...
+#14 3.002 Reading package lists...
+#14 3.900 Building dependency tree...
+#14 4.182 Reading state information...
+#14 4.525 The following additional packages will be installed:
+#14 4.527   libjq1 libonig5
+#14 4.611 The following NEW packages will be installed:
+#14 4.614   jq libfuse2 libjq1 libnfs13 libonig5 netcat-openbsd
+#14 4.661 0 upgraded, 6 newly installed, 0 to remove and 16 not upgraded.
+#14 4.661 Need to get 647 kB of archives.
+#14 4.661 After this operation, 2028 kB of additional disk space will be used.
+#14 4.661 Get:1 http://deb.debian.org/debian bookworm/main amd64 libonig5 amd64 6.9.8-1 [188 kB]
+#14 4.665 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
+#14 4.666 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
+#14 4.668 Get:4 http://deb.debian.org/debian bookworm/main amd64 libfuse2 amd64 2.9.9-6+b1 [119 kB]
+#14 4.670 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libnfs13 amd64 4.0.0-1+deb12u1 [98.5 kB]
+#14 4.671 Get:6 http://deb.debian.org/debian bookworm/main amd64 netcat-openbsd amd64 1.219-1 [41.5 kB]
+#14 4.928 debconf: delaying package configuration, since apt-utils is not installed
+#14 4.984 Fetched 647 kB in 0s (18.3 MB/s)
+#14 5.027 Selecting previously unselected package libonig5:amd64.
+#14 5.027 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8195 files and directories currently installed.)
+#14 5.031 Preparing to unpack .../0-libonig5_6.9.8-1_amd64.deb ...
+#14 5.045 Unpacking libonig5:amd64 (6.9.8-1) ...
+#14 5.123 Selecting previously unselected package libjq1:amd64.
+#14 5.123 Preparing to unpack .../1-libjq1_1.6-2.1+deb12u3_amd64.deb ...
+#14 5.130 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) ...
+#14 5.191 Selecting previously unselected package jq.
+#14 5.191 Preparing to unpack .../2-jq_1.6-2.1+deb12u3_amd64.deb ...
+#14 5.198 Unpacking jq (1.6-2.1+deb12u3) ...
+#14 5.262 Selecting previously unselected package libfuse2:amd64.
+#14 5.262 Preparing to unpack .../3-libfuse2_2.9.9-6+b1_amd64.deb ...
+#14 5.268 Unpacking libfuse2:amd64 (2.9.9-6+b1) ...
+#14 5.340 Selecting previously unselected package libnfs13:amd64.
+#14 5.340 Preparing to unpack .../4-libnfs13_4.0.0-1+deb12u1_amd64.deb ...
+#14 5.347 Unpacking libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#14 5.409 Selecting previously unselected package netcat-openbsd.
+#14 5.409 Preparing to unpack .../5-netcat-openbsd_1.219-1_amd64.deb ...
+#14 5.416 Unpacking netcat-openbsd (1.219-1) ...
+#14 5.472 Setting up netcat-openbsd (1.219-1) ...
+#14 5.496 update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+#14 5.497 update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#14 5.497 update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#14 5.509 Setting up libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#14 5.529 Setting up libfuse2:amd64 (2.9.9-6+b1) ...
+#14 5.553 Setting up libonig5:amd64 (6.9.8-1) ...
+#14 5.573 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
+#14 5.593 Setting up jq (1.6-2.1+deb12u3) ...
+#14 5.613 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#14 DONE 6.1s
+
+#15 [stage-1 4/6] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#15 DONE 0.1s
+
+#16 [stage-1 5/6] COPY entrypoint.sh /usr/local/bin/tikv-node-entrypoint.sh
+#16 DONE 0.1s
+
+#17 [stage-1 6/6] RUN chmod 0755 /usr/local/bin/tikv-node-entrypoint.sh && fuse-nfs --help >/dev/null 2>&1 || true
+#17 DONE 0.3s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.5s done
+#18 exporting manifest sha256:22557f9333d010e7b5fc47bab5df29bcf9d7518686499d85ca85a0703805b654 0.0s done
+#18 exporting config sha256:b90d56c3fe705a7b747e2e3a84722faa79064c6e37ca030e2f8118ba3901de0d 0.0s done
+#18 exporting attestation manifest sha256:c7550850a1fb34be1853fe5183fd97d4c624c88def4f46ba2b6328ee17e0bbe8 0.0s done
+#18 exporting manifest list sha256:e36555268066bb99bb1811ec1706c5cf40fafb7b02aa76f8a797beee24935169 0.0s done
+#18 naming to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-915707b765af done
+#18 unpacking to docker.io/library/linkedin-tidb-tikv-node:a1fdd6a5-915707b765af 0.1s done
+#18 DONE 0.8s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ linkedin-tidb-tikv-node:a1fdd6a5-915707b765af  Built

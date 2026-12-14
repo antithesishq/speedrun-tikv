@@ -1,0 +1,10 @@
+# Local-loop only: the driver under coverage.py, with the assertion catalog registered so
+# assertions that never ran still show up in sdk.jsonl.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+RUN pip install --no-cache-dir coverage && python -m antithesis.catalog /driver/tidb_driver -o /catalog.json \
+ || python -m antithesis.catalog /driver -o /catalog.json
+ENV ANTITHESIS_ASSERTION_CATALOG=/catalog.json
+RUN printf '[run]\nsigterm = True\nparallel = True\n' > /coveragerc
+RUN sed -i 's#^exec python -u -m tidb_driver.main#exec python -u -m coverage run --rcfile=/coveragerc --data-file=/coverage/driver/.coverage --source=/driver/tidb_driver -m tidb_driver.main#' /entrypoint.sh \
+ && sed -i 's#^cd /driver$#mkdir -p /coverage/driver; cd /driver#' /entrypoint.sh && grep -n coverage /entrypoint.sh

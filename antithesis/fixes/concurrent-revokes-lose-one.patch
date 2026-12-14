@@ -1,0 +1,49 @@
+diff --git a/pkg/executor/grant.go b/pkg/executor/grant.go
+--- a/pkg/executor/grant.go	2026-12-12 01:11:10.563398944 +0000
++++ b/pkg/executor/grant.go	2026-12-12 01:11:10.591399028 +0000
+@@ -149,7 +149,12 @@
+ 		e.ReleaseSysSession(internalCtx, internalSession)
+ 	}()
+ 
+-	_, err = internalSession.GetSQLExecutor().ExecuteInternal(internalCtx, "begin")
++	// Use a pessimistic transaction: Tables_priv/Columns_priv rows are updated by
++	// read-modify-write (see getTablePriv). An optimistic internal transaction is
++	// auto-retried on write conflict by replaying only its UPDATE statements, with
++	// privilege sets computed from the first attempt's stale read, which silently
++	// overwrites a concurrent GRANT/REVOKE on the same row.
++	_, err = internalSession.GetSQLExecutor().ExecuteInternal(internalCtx, "begin pessimistic")
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -719,7 +724,7 @@
+ // Return Table_priv and Column_priv.
+ func getTablePriv(sctx sessionctx.Context, name string, host string, db string, tbl string) (tPriv, cPriv string, err error) {
+ 	ctx := kv.WithInternalSourceType(context.Background(), kv.InternalTxnPrivilege)
+-	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, `SELECT Table_priv, Column_priv FROM %n.%n WHERE User=%? AND Host=%? AND DB=%? AND Table_name=%?`, mysql.SystemDB, mysql.TablePrivTable, name, host, db, tbl)
++	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, `SELECT Table_priv, Column_priv FROM %n.%n WHERE User=%? AND Host=%? AND DB=%? AND Table_name=%? FOR UPDATE`, mysql.SystemDB, mysql.TablePrivTable, name, host, db, tbl)
+ 	if err != nil {
+ 		return "", "", err
+ 	}
+@@ -746,7 +751,7 @@
+ // Return Column_priv.
+ func getColumnPriv(sctx sessionctx.Context, name string, host string, db string, tbl string, col string) (string, error) {
+ 	ctx := kv.WithInternalSourceType(context.Background(), kv.InternalTxnPrivilege)
+-	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, `SELECT Column_priv FROM %n.%n WHERE User=%? AND Host=%? AND DB=%? AND Table_name=%? AND Column_name=%?;`, mysql.SystemDB, mysql.ColumnPrivTable, name, host, db, tbl, col)
++	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, `SELECT Column_priv FROM %n.%n WHERE User=%? AND Host=%? AND DB=%? AND Table_name=%? AND Column_name=%? FOR UPDATE`, mysql.SystemDB, mysql.ColumnPrivTable, name, host, db, tbl, col)
+ 	if err != nil {
+ 		return "", err
+ 	}
+diff --git a/pkg/executor/revoke.go b/pkg/executor/revoke.go
+--- a/pkg/executor/revoke.go	2026-12-12 01:11:10.563398944 +0000
++++ b/pkg/executor/revoke.go	2026-12-12 01:11:10.591399028 +0000
+@@ -89,7 +89,9 @@
+ 		e.ReleaseSysSession(internalCtx, internalSession)
+ 	}()
+ 
+-	_, err = internalSession.GetSQLExecutor().ExecuteInternal(internalCtx, "begin")
++	// Pessimistic: Tables_priv/Columns_priv are updated by read-modify-write
++	// (getTablePriv ... FOR UPDATE); see GrantExec.Next.
++	_, err = internalSession.GetSQLExecutor().ExecuteInternal(internalCtx, "begin pessimistic")
+ 	if err != nil {
+ 		return err
+ 	}

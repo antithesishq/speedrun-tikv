@@ -1,0 +1,41 @@
+name: linkedin-tidb-nfsprobe
+
+# One-shot probe: can a container mount NFS inside the Antithesis guest?
+# linkedin-tidb-nfs serves /export from user-space NFS-Ganesha (VFS FSAL);
+# linkedin-tidb-nfsclient tries kernel NFS, then fuse-nfs (libnfs over FUSE).
+
+services:
+  nfs:
+    build:
+      context: ../nfs-server
+    image: linkedin-tidb-nfsprobe-nfs:v2
+    container_name: linkedin-tidb-nfs
+    hostname: linkedin-tidb-nfs
+    cap_add:
+      - DAC_READ_SEARCH
+      - SYS_RESOURCE
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    # tmpfs, not a named volume: the VFS FSAL needs file-handle support
+    # (name_to_handle_at), which overlayfs-backed storage lacks. That is what
+    # broke the first Antithesis run (NFS4ERR_NOENT / MNT3ERR_ACCES).
+    tmpfs:
+      - /export:size=512m,mode=1777
+
+  nfsclient:
+    build:
+      context: ../nfs-client
+    image: linkedin-tidb-nfsprobe-nfsclient:v2
+    container_name: linkedin-tidb-nfsclient
+    hostname: linkedin-tidb-nfsclient
+    depends_on:
+      - nfs
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined

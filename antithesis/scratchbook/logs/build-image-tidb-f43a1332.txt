@@ -1,0 +1,1256 @@
+### Fri Dec 11 20:49:25 UTC 2026 df:
+/dev/vda        158G   50G  101G  34% /
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.90kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.5s done
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.7s done
+#3 DONE 1.6s
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 0.1s
+
+#5 [internal] load metadata for docker.io/library/golang:1.24.13-bookworm
+#5 DONE 0.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 165B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#7 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 1.5s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 4.9s done
+#7 DONE 7.0s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [build 1/9] FROM docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#9 resolve docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.1s done
+#9 DONE 0.1s
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 ...
+
+#9 [build 1/9] FROM docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#9 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 103B done
+#8 DONE 0.0s
+
+#11 [build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#11 0.587 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#11 0.607 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#11 0.607 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#11 0.869 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#11 1.057 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#11 1.149 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#11 2.547 Fetched 9429 kB in 2s (4761 kB/s)
+#11 2.547 Reading package lists...
+#11 3.628 Reading package lists...
+#11 4.678 Building dependency tree...
+#11 5.078 Reading state information...
+#11 5.682 git is already the newest version (1:2.39.5-0+deb12u3).
+#11 5.682 The following additional packages will be installed:
+#11 5.686   bzip2 dpkg dpkg-dev libdpkg-perl liblzma5 patch xz-utils
+#11 5.692 Suggested packages:
+#11 5.692   bzip2-doc debsig-verify debian-keyring bzr ed diffutils-doc
+#11 5.692 Recommended packages:
+#11 5.692   fakeroot libalgorithm-merge-perl libfile-fcntllock-perl
+#11 5.692   liblocale-gettext-perl
+#11 5.768 The following NEW packages will be installed:
+#11 5.772   build-essential bzip2 dpkg-dev libdpkg-perl patch xz-utils
+#11 5.774 The following packages will be upgraded:
+#11 5.779   ca-certificates dpkg liblzma5
+#11 5.836 3 upgraded, 6 newly installed, 0 to remove and 56 not upgraded.
+#11 5.836 Need to get 4545 kB of archives.
+#11 5.836 After this operation, 5457 kB of additional disk space will be used.
+#11 5.836 Get:1 http://deb.debian.org/debian bookworm/main amd64 dpkg amd64 1.21.23 [1568 kB]
+#11 5.860 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 liblzma5 amd64 5.4.1-1+deb12u2 [206 kB]
+#11 5.864 Get:3 http://deb.debian.org/debian bookworm/main amd64 bzip2 amd64 1.0.8-5+b1 [49.8 kB]
+#11 5.865 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#11 5.866 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 xz-utils amd64 5.4.1-1+deb12u2 [471 kB]
+#11 5.869 Get:6 http://deb.debian.org/debian bookworm/main amd64 libdpkg-perl all 1.21.23 [604 kB]
+#11 5.881 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 patch amd64 2.7.6-7+deb12u1 [123 kB]
+#11 5.882 Get:8 http://deb.debian.org/debian bookworm/main amd64 dpkg-dev all 1.21.23 [1354 kB]
+#11 5.893 Get:9 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#11 6.154 debconf: delaying package configuration, since apt-utils is not installed
+#11 6.232 Fetched 4545 kB in 0s (51.2 MB/s)
+#11 6.324 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#11 6.361 Preparing to unpack .../dpkg_1.21.23_amd64.deb ...
+#11 6.411 Unpacking dpkg (1.21.23) over (1.21.22) ...
+#11 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 0.705 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 0.729 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 0.729 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#10 0.922 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#10 1.076 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#10 1.213 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#10 2.648 Fetched 9429 kB in 2s (4827 kB/s)
+#10 2.648 Reading package lists...
+#10 3.717 Reading package lists...
+#10 4.943 Building dependency tree...
+#10 5.360 Reading state information...
+#10 5.963 The following additional packages will be installed:
+#10 5.964   dmsetup keyutils libbpf1 libbrotli1 libbsd0 libcap2-bin libcurl4
+#10 5.964   libdevmapper1.02.1 libelf1 libevent-core-2.1-7 libexpat1 libfuse3-3
+#10 5.965   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#10 5.965   libldap-2.5-0 libmnl0 libncursesw6 libnfsidmap1 libnghttp2-14 libnsl2
+#10 5.965   libproc2-0 libpsl5 libpython3-stdlib libpython3.11-minimal
+#10 5.966   libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2 libsasl2-modules-db
+#10 5.966   libsqlite3-0 libssh2-1 libssl3 libtirpc-common libtirpc3 libwrap0
+#10 5.967   libxtables12 media-types openssl python3 python3-minimal python3.11
+#10 5.968   python3.11-minimal readline-common rpcbind sensible-utils ucf
+#10 5.972 Suggested packages:
+#10 5.972   iproute2-doc krb5-doc krb5-user open-iscsi watchdog python3-doc python3-tk
+#10 5.972   python3-venv python3.11-venv python3.11-doc binutils binfmt-support
+#10 5.972   readline-doc
+#10 5.972 Recommended packages:
+#10 5.972   libatm1 libpam-cap krb5-locales libldap-common libgpm2 publicsuffix
+#10 5.972   libsasl2-modules psmisc
+#10 6.474 The following NEW packages will be installed:
+#10 6.476   ca-certificates curl dmsetup fuse3 iproute2 keyutils libbpf1 libbrotli1
+#10 6.476   libbsd0 libcap2-bin libcurl4 libdevmapper1.02.1 libelf1 libevent-core-2.1-7
+#10 6.476   libexpat1 libfuse3-3 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#10 6.477   libkrb5support0 libldap-2.5-0 libmnl0 libncursesw6 libnfsidmap1
+#10 6.477   libnghttp2-14 libnsl2 libproc2-0 libpsl5 libpython3-stdlib
+#10 6.477   libpython3.11-minimal libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2
+#10 6.478   libsasl2-modules-db libsqlite3-0 libssh2-1 libssl3 libtirpc-common libtirpc3
+#10 6.479   libwrap0 libxtables12 media-types nfs-common openssl procps python3
+#10 6.479   python3-minimal python3.11 python3.11-minimal readline-common rpcbind
+#10 6.480   sensible-utils ucf
+#10 6.545 0 upgraded, 55 newly installed, 0 to remove and 16 not upgraded.
+#10 6.545 Need to get 16.0 MB of archives.
+#10 6.545 After this operation, 51.6 MB of additional disk space will be used.
+#10 6.545 Get:1 http://deb.debian.org/debian bookworm/main amd64 dmsetup amd64 2:1.02.185-2 [82.0 kB]
+#10 6.554 Get:2 http://deb.debian.org/debian bookworm/main amd64 libdevmapper1.02.1 amd64 2:1.02.185-2 [133 kB]
+#10 6.561 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libevent-core-2.1-7 amd64 2.1.12-stable-8+deb12u1 [131 kB]
+#10 6.564 Get:4 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#10 6.566 Get:5 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#10 6.567 Get:6 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#10 6.571 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#10 6.589 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#10 6.591 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#10 6.592 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#10 6.593 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#10 6.594 Get:12 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#10 6.596 Get:13 http://deb.debian.org/debian bookworm/main amd64 libnfsidmap1 amd64 1:2.6.2-4+deb12u1 [54.9 kB]
+#10 6.597 Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+#10 6.597 Get:15 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
+#10 6.599 Get:16 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
+#10 6.600 Get:17 http://deb.debian.org/debian bookworm/main amd64 libwrap0 amd64 7.6.q-32 [54.9 kB]
+#10 6.601 Get:18 http://deb.debian.org/debian bookworm/main amd64 rpcbind amd64 1.2.6-6+b1 [48.3 kB]
+#10 6.602 Get:19 http://deb.debian.org/debian bookworm/main amd64 sensible-utils all 0.0.17+nmu1 [19.0 kB]
+#10 6.602 Get:20 http://deb.debian.org/debian bookworm/main amd64 ucf all 3.0043+nmu1+deb12u1 [55.3 kB]
+#10 6.604 Get:21 http://deb.debian.org/debian bookworm/main amd64 keyutils amd64 1.6.3-2 [54.5 kB]
+#10 6.605 Get:22 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u9 [821 kB]
+#10 6.611 Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#10 6.612 Get:24 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u9 [2055 kB]
+#10 6.628 Get:25 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
+#10 6.628 Get:26 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
+#10 6.628 Get:27 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
+#10 6.630 Get:28 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
+#10 6.631 Get:29 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
+#10 6.633 Get:30 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
+#10 6.641 Get:31 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u9 [1798 kB]
+#10 6.654 Get:32 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11 amd64 3.11.2-6+deb12u9 [575 kB]
+#10 6.658 Get:33 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
+#10 6.659 Get:34 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
+#10 6.660 Get:35 http://deb.debian.org/debian bookworm/main amd64 nfs-common amd64 1:2.6.2-4+deb12u1 [260 kB]
+#10 6.663 Get:36 http://deb.debian.org/debian bookworm/main amd64 libelf1 amd64 0.188-2.1 [174 kB]
+#10 6.665 Get:37 http://deb.debian.org/debian bookworm/main amd64 libbpf1 amd64 1:1.1.2-0+deb12u1 [145 kB]
+#10 6.669 Get:38 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#10 6.669 Get:39 http://deb.debian.org/debian bookworm/main amd64 libmnl0 amd64 1.0.4-3 [12.5 kB]
+#10 6.669 Get:40 http://deb.debian.org/debian bookworm/main amd64 libxtables12 amd64 1.8.9-2 [30.8 kB]
+#10 6.670 Get:41 http://deb.debian.org/debian bookworm/main amd64 libcap2-bin amd64 1:2.66-4+deb12u3+b1 [35.2 kB]
+#10 6.671 Get:42 http://deb.debian.org/debian bookworm/main amd64 iproute2 amd64 6.1.0-3 [1046 kB]
+#10 6.681 Get:43 http://deb.debian.org/debian bookworm/main amd64 libproc2-0 amd64 2:4.0.2-3 [62.8 kB]
+#10 6.682 Get:44 http://deb.debian.org/debian bookworm/main amd64 procps amd64 2:4.0.2-3 [709 kB]
+#10 6.690 Get:45 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#10 6.698 Get:46 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#10 6.700 Get:47 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#10 6.702 Get:48 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#10 6.702 Get:49 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#10 6.705 Get:50 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#10 6.705 Get:51 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#10 6.706 Get:52 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#10 6.709 Get:53 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#10 6.711 Get:54 http://deb.debian.org/debian bookworm/main amd64 libfuse3-3 amd64 3.14.0-4 [88.1 kB]
+#10 6.712 Get:55 http://deb.debian.org/debian bookworm/main amd64 fuse3 amd64 3.14.0-4 [35.9 kB]
+#10 6.985 debconf: delaying package configuration, since apt-utils is not installed
+#10 7.054 Fetched 16.0 MB in 0s (80.5 MB/s)
+#10 7.115 Selecting previously unselected package dmsetup.
+#10 7.115 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#10 7.124 Preparing to unpack .../00-dmsetup_2%3a1.02.185-2_amd64.deb ...
+#10 7.139 Unpacking dmsetup (2:1.02.185-2) ...
+#10 7.260 Selecting previously unselected package libdevmapper1.02.1:amd64.
+#10 7.262 Preparing to unpack .../01-libdevmapper1.02.1_2%3a1.02.185-2_amd64.deb ...
+#10 7.297 Unpacking libdevmapper1.02.1:amd64 (2:1.02.185-2) ...
+#10 7.464 Selecting previously unselected package libevent-core-2.1-7:amd64.
+#10 7.467 Preparing to unpack .../02-libevent-core-2.1-7_2.1.12-stable-8+deb12u1_amd64.deb ...
+#10 7.490 Unpacking libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+#10 7.639 Selecting previously unselected package libkrb5support0:amd64.
+#10 7.640 Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#10 7.660 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#10 7.806 Selecting previously unselected package libk5crypto3:amd64.
+#10 7.807 Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#10 7.822 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#10 7.970 Selecting previously unselected package libkeyutils1:amd64.
+#10 7.971 Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
+#10 7.987 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#10 8.127 Selecting previously unselected package libssl3:amd64.
+#10 8.128 Preparing to unpack .../06-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#10 8.143 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 8.429 Selecting previously unselected package libkrb5-3:amd64.
+#10 8.430 Preparing to unpack .../07-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#10 8.443 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#10 8.636 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#10 8.638 Preparing to unpack .../08-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#10 8.656 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#10 8.777 Selecting previously unselected package libsasl2-modules-db:amd64.
+#10 8.778 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 8.793 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 8.899 Selecting previously unselected package libsasl2-2:amd64.
+#10 8.903 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 8.919 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 9.063 Selecting previously unselected package libldap-2.5-0:amd64.
+#10 9.069 Preparing to unpack .../11-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#10 9.088 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 9.289 Selecting previously unselected package libnfsidmap1:amd64.
+#10 9.291 Preparing to unpack .../12-libnfsidmap1_1%3a2.6.2-4+deb12u1_amd64.deb ...
+#10 9.310 Unpacking libnfsidmap1:amd64 (1:2.6.2-4+deb12u1) ...
+#10 9.436 Selecting previously unselected package libtirpc-common.
+#10 9.437 Preparing to unpack .../13-libtirpc-common_1.3.3+ds-1_all.deb ...
+#10 9.451 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#10 9.602 Selecting previously unselected package libtirpc3:amd64.
+#10 9.604 Preparing to unpack .../14-libtirpc3_1.3.3+ds-1_amd64.deb ...
+#10 9.628 Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 9.778 Selecting previously unselected package libnsl2:amd64.
+#10 9.779 Preparing to unpack .../15-libnsl2_1.3.0-2_amd64.deb ...
+#10 9.800 Unpacking libnsl2:amd64 (1.3.0-2) ...
+#10 9.955 Selecting previously unselected package libwrap0:amd64.
+#10 9.959 Preparing to unpack .../16-libwrap0_7.6.q-32_amd64.deb ...
+#10 9.978 Unpacking libwrap0:amd64 (7.6.q-32) ...
+#10 10.14 Selecting previously unselected package rpcbind.
+#10 10.15 Preparing to unpack .../17-rpcbind_1.2.6-6+b1_amd64.deb ...
+#10 10.21 Unpacking rpcbind (1.2.6-6+b1) ...
+#10 10.39 Selecting previously unselected package sensible-utils.
+#10 10.39 Preparing to unpack .../18-sensible-utils_0.0.17+nmu1_all.deb ...
+#10 10.41 Unpacking sensible-utils (0.0.17+nmu1) ...
+#10 10.58 Selecting previously unselected package ucf.
+#10 10.58 Preparing to unpack .../19-ucf_3.0043+nmu1+deb12u1_all.deb ...
+#10 10.61 Moving old data out of the way
+#10 10.61 Unpacking ucf (3.0043+nmu1+deb12u1) ...
+#10 10.74 Selecting previously unselected package keyutils.
+#10 10.74 Preparing to unpack .../20-keyutils_1.6.3-2_amd64.deb ...
+#10 10.76 Unpacking keyutils (1.6.3-2) ...
+#10 10.90 Selecting previously unselected package libpython3.11-minimal:amd64.
+#10 10.90 Preparing to unpack .../21-libpython3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#10 10.92 Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#10 11.21 Selecting previously unselected package libexpat1:amd64.
+#10 11.21 Preparing to unpack .../22-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#10 11.22 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 11.36 Selecting previously unselected package python3.11-minimal.
+#10 11.36 Preparing to unpack .../23-python3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#10 11.38 Unpacking python3.11-minimal (3.11.2-6+deb12u9) ...
+#10 11.78 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 11.81 Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#10 11.84 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 11.87 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#10 13.17 Selecting previously unselected package python3-minimal.
+#10 13.17 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6670 files and directories currently installed.)
+#10 13.19 Preparing to unpack .../0-python3-minimal_3.11.2-1+b1_amd64.deb ...
+#10 13.19 Unpacking python3-minimal (3.11.2-1+b1) ...
+#10 13.26 Selecting previously unselected package media-types.
+#10 13.26 Preparing to unpack .../1-media-types_10.0.0_all.deb ...
+#10 13.27 Unpacking media-types (10.0.0) ...
+#10 13.35 Selecting previously unselected package libncursesw6:amd64.
+#10 13.35 Preparing to unpack .../2-libncursesw6_6.4-4_amd64.deb ...
+#10 13.36 Unpacking libncursesw6:amd64 (6.4-4) ...
+#10 13.45 Selecting previously unselected package readline-common.
+#10 13.45 Preparing to unpack .../3-readline-common_8.2-1.3_all.deb ...
+#10 13.46 Unpacking readline-common (8.2-1.3) ...
+#10 13.55 Selecting previously unselected package libreadline8:amd64.
+#10 13.56 Preparing to unpack .../4-libreadline8_8.2-1.3_amd64.deb ...
+#10 13.57 Unpacking libreadline8:amd64 (8.2-1.3) ...
+#10 13.68 Selecting previously unselected package libsqlite3-0:amd64.
+#10 13.68 Preparing to unpack .../5-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
+#10 13.69 Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#10 13.86 Selecting previously unselected package libpython3.11-stdlib:amd64.
+#10 13.86 Preparing to unpack .../6-libpython3.11-stdlib_3.11.2-6+deb12u9_amd64.deb ...
+#10 13.87 Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#10 14.18 Selecting previously unselected package python3.11.
+#10 14.18 Preparing to unpack .../7-python3.11_3.11.2-6+deb12u9_amd64.deb ...
+#10 14.19 Unpacking python3.11 (3.11.2-6+deb12u9) ...
+#10 14.29 Selecting previously unselected package libpython3-stdlib:amd64.
+#10 14.29 Preparing to unpack .../8-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
+#10 14.30 Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#10 14.38 Setting up python3-minimal (3.11.2-1+b1) ...
+#10 14.72 Selecting previously unselected package python3.
+#10 14.72 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7122 files and directories currently installed.)
+#10 14.74 Preparing to unpack .../00-python3_3.11.2-1+b1_amd64.deb ...
+#10 14.76 Unpacking python3 (3.11.2-1+b1) ...
+#10 14.87 Selecting previously unselected package nfs-common.
+#10 14.87 Preparing to unpack .../01-nfs-common_1%3a2.6.2-4+deb12u1_amd64.deb ...
+#10 14.88 Unpacking nfs-common (1:2.6.2-4+deb12u1) ...
+#10 15.03 Selecting previously unselected package libelf1:amd64.
+#10 15.03 Preparing to unpack .../02-libelf1_0.188-2.1_amd64.deb ...
+#10 15.05 Unpacking libelf1:amd64 (0.188-2.1) ...
+#10 15.15 Selecting previously unselected package libbpf1:amd64.
+#10 15.15 Preparing to unpack .../03-libbpf1_1%3a1.1.2-0+deb12u1_amd64.deb ...
+#10 15.16 Unpacking libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#10 15.26 Selecting previously unselected package libbsd0:amd64.
+#10 15.26 Preparing to unpack .../04-libbsd0_0.11.7-2_amd64.deb ...
+#10 15.27 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#10 15.39 Selecting previously unselected package libmnl0:amd64.
+#10 15.39 Preparing to unpack .../05-libmnl0_1.0.4-3_amd64.deb ...
+#10 15.40 Unpacking libmnl0:amd64 (1.0.4-3) ...
+#10 15.48 Selecting previously unselected package libxtables12:amd64.
+#10 15.48 Preparing to unpack .../06-libxtables12_1.8.9-2_amd64.deb ...
+#10 15.49 Unpacking libxtables12:amd64 (1.8.9-2) ...
+#10 15.61 Selecting previously unselected package libcap2-bin.
+#10 15.61 Preparing to unpack .../07-libcap2-bin_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#10 15.64 Unpacking libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#10 15.77 Selecting previously unselected package iproute2.
+#10 15.77 Preparing to unpack .../08-iproute2_6.1.0-3_amd64.deb ...
+#10 15.78 Unpacking iproute2 (6.1.0-3) ...
+#10 15.98 Selecting previously unselected package libproc2-0:amd64.
+#10 15.98 Preparing to unpack .../09-libproc2-0_2%3a4.0.2-3_amd64.deb ...
+#10 15.99 Unpacking libproc2-0:amd64 (2:4.0.2-3) ...
+#10 16.13 Selecting previously unselected package procps.
+#10 16.14 Preparing to unpack .../10-procps_2%3a4.0.2-3_amd64.deb ...
+#10 16.16 Unpacking procps (2:4.0.2-3) ...
+#10 16.39 Selecting previously unselected package openssl.
+#10 16.39 Preparing to unpack .../11-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#10 16.40 Unpacking openssl (3.0.22-1~deb12u2) ...
+#10 16.66 Selecting previously unselected package ca-certificates.
+#10 16.67 Preparing to unpack .../12-ca-certificates_20250419~deb12u2_all.deb ...
+#10 16.68 Unpacking ca-certificates (20250419~deb12u2) ...
+#10 16.83 Selecting previously unselected package libbrotli1:amd64.
+#10 16.84 Preparing to unpack .../13-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#10 16.85 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 16.97 Selecting previously unselected package libnghttp2-14:amd64.
+#10 16.97 Preparing to unpack .../14-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#10 16.98 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 17.10 Selecting previously unselected package libpsl5:amd64.
+#10 17.10 Preparing to unpack .../15-libpsl5_0.21.2-1_amd64.deb ...
+#10 17.11 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#10 17.24 Selecting previously unselected package librtmp1:amd64.
+#10 17.24 Preparing to unpack .../16-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#10 17.26 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 17.41 Selecting previously unselected package libssh2-1:amd64.
+#10 17.41 Preparing to unpack .../17-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#10 17.42 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 17.52 Selecting previously unselected package libcurl4:amd64.
+#10 17.52 Preparing to unpack .../18-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#10 17.53 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#10 17.66 Selecting previously unselected package curl.
+#10 17.66 Preparing to unpack .../19-curl_7.88.1-10+deb12u15_amd64.deb ...
+#10 17.68 Unpacking curl (7.88.1-10+deb12u15) ...
+#10 17.81 Selecting previously unselected package libfuse3-3:amd64.
+#10 17.81 Preparing to unpack .../20-libfuse3-3_3.14.0-4_amd64.deb ...
+#10 17.82 Unpacking libfuse3-3:amd64 (3.14.0-4) ...
+#10 18.04 Selecting previously unselected package fuse3.
+#10 18.04 Preparing to unpack .../21-fuse3_3.14.0-4_amd64.deb ...
+#10 18.06 Unpacking fuse3 (3.14.0-4) ...
+#10 ...
+
+#11 [build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#11 8.040 Setting up dpkg (1.21.23) ...
+#11 8.423 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#11 8.433 Preparing to unpack .../liblzma5_5.4.1-1+deb12u2_amd64.deb ...
+#11 8.487 Unpacking liblzma5:amd64 (5.4.1-1+deb12u2) over (5.4.1-1) ...
+#11 8.681 Setting up liblzma5:amd64 (5.4.1-1+deb12u2) ...
+#11 8.804 Selecting previously unselected package bzip2.
+#11 8.804 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15618 files and directories currently installed.)
+#11 8.820 Preparing to unpack .../0-bzip2_1.0.8-5+b1_amd64.deb ...
+#11 8.828 Unpacking bzip2 (1.0.8-5+b1) ...
+#11 8.992 Preparing to unpack .../1-ca-certificates_20250419~deb12u2_all.deb ...
+#11 9.028 Unpacking ca-certificates (20250419~deb12u2) over (20230311+deb12u1) ...
+#11 10.64 Selecting previously unselected package xz-utils.
+#11 10.64 Preparing to unpack .../2-xz-utils_5.4.1-1+deb12u2_amd64.deb ...
+#11 10.65 Unpacking xz-utils (5.4.1-1+deb12u2) ...
+#11 10.83 Selecting previously unselected package libdpkg-perl.
+#11 10.84 Preparing to unpack .../3-libdpkg-perl_1.21.23_all.deb ...
+#11 10.86 Unpacking libdpkg-perl (1.21.23) ...
+#11 11.08 Selecting previously unselected package patch.
+#11 11.08 Preparing to unpack .../4-patch_2.7.6-7+deb12u1_amd64.deb ...
+#11 11.10 Unpacking patch (2.7.6-7+deb12u1) ...
+#11 11.22 Selecting previously unselected package dpkg-dev.
+#11 11.23 Preparing to unpack .../5-dpkg-dev_1.21.23_all.deb ...
+#11 11.24 Unpacking dpkg-dev (1.21.23) ...
+#11 11.47 Selecting previously unselected package build-essential.
+#11 11.48 Preparing to unpack .../6-build-essential_12.9_amd64.deb ...
+#11 11.49 Unpacking build-essential (12.9) ...
+#11 11.58 Setting up bzip2 (1.0.8-5+b1) ...
+#11 11.63 Setting up ca-certificates (20250419~deb12u2) ...
+#11 11.78 debconf: unable to initialize frontend: Dialog
+#11 11.78 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 11.78 debconf: falling back to frontend: Readline
+#11 11.80 debconf: unable to initialize frontend: Readline
+#11 11.80 debconf: (This frontend requires a controlling tty.)
+#11 11.80 debconf: falling back to frontend: Teletype
+#11 15.50 Updating certificates in /etc/ssl/certs...
+#11 17.70 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#11 17.72 21 added, 15 removed; done.
+#11 17.84 Setting up xz-utils (5.4.1-1+deb12u2) ...
+#11 17.93 update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+#11 17.96 Setting up patch (2.7.6-7+deb12u1) ...
+#11 18.02 Setting up libdpkg-perl (1.21.23) ...
+#11 18.07 Setting up dpkg-dev (1.21.23) ...
+#11 18.17 Setting up build-essential (12.9) ...
+#11 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 18.19 Setting up media-types (10.0.0) ...
+#10 18.29 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#10 18.35 Setting up libpsl5:amd64 (0.21.2-1) ...
+#10 18.39 Setting up libtirpc-common (1.3.3+ds-1) ...
+#10 18.46 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 18.49 Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#10 18.52 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 18.55 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#10 18.57 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 18.60 Setting up libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#10 18.62 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 18.65 Setting up libproc2-0:amd64 (2:4.0.2-3) ...
+#10 18.67 Setting up libmnl0:amd64 (1.0.4-3) ...
+#10 18.70 Setting up libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+#10 18.73 Setting up libncursesw6:amd64 (6.4-4) ...
+#10 18.76 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#10 18.80 Setting up libfuse3-3:amd64 (3.14.0-4) ...
+#10 18.84 Setting up libxtables12:amd64 (1.8.9-2) ...
+#10 18.87 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 18.90 Setting up keyutils (1.6.3-2) ...
+#10 18.94 Setting up sensible-utils (0.0.17+nmu1) ...
+#10 18.97 Setting up procps (2:4.0.2-3) ...
+#10 19.06 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 19.09 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#10 19.12 Setting up openssl (3.0.22-1~deb12u2) ...
+#10 19.16 Setting up libbsd0:amd64 (0.11.7-2) ...
+#10 19.22 Setting up libelf1:amd64 (0.188-2.1) ...
+#10 19.24 Setting up readline-common (8.2-1.3) ...
+#10 19.29 Setting up libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#10 19.32 Setting up libreadline8:amd64 (8.2-1.3) ...
+#10 19.36 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 19.40 Setting up fuse3 (3.14.0-4) ...
+#10 19.44 Setting up ca-certificates (20250419~deb12u2) ...
+#10 19.60 debconf: unable to initialize frontend: Dialog
+#10 19.60 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 19.60 debconf: falling back to frontend: Readline
+#10 19.61 debconf: unable to initialize frontend: Readline
+#10 19.61 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 19.61 debconf: falling back to frontend: Teletype
+#10 ...
+
+#11 [build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#11 18.23 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+#11 18.32 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#11 18.35 Updating certificates in /etc/ssl/certs...
+#11 19.50 0 added, 0 removed; done.
+#11 19.50 Running hooks in /etc/ca-certificates/update.d...
+#11 19.51 done.
+#11 DONE 19.7s
+
+#12 [build 3/9] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "f43a13324440f92209e2a9f04c0bbe9cf763978d"
+#12 0.599 Cloning into '/src'...
+#12 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 20.71 Updating certificates in /etc/ssl/certs...
+#10 22.23 148 added, 0 removed; done.
+#10 22.40 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#10 22.43 Setting up ucf (3.0043+nmu1+deb12u1) ...
+#10 22.58 debconf: unable to initialize frontend: Dialog
+#10 22.58 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 22.58 debconf: falling back to frontend: Readline
+#10 22.58 debconf: unable to initialize frontend: Readline
+#10 22.58 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 22.58 debconf: falling back to frontend: Teletype
+#10 22.65 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#10 22.67 Setting up curl (7.88.1-10+deb12u15) ...
+#10 22.70 Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 22.73 Setting up libnfsidmap1:amd64 (1:2.6.2-4+deb12u1) ...
+#10 22.76 Setting up iproute2 (6.1.0-3) ...
+#10 22.97 debconf: unable to initialize frontend: Dialog
+#10 22.97 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 22.97 debconf: falling back to frontend: Readline
+#10 22.97 debconf: unable to initialize frontend: Readline
+#10 22.97 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 22.97 debconf: falling back to frontend: Teletype
+#10 23.03 Setting up libnsl2:amd64 (1.3.0-2) ...
+#10 23.05 Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#10 23.08 Setting up libwrap0:amd64 (7.6.q-32) ...
+#10 23.12 Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#10 23.15 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#10 24.51 Setting up rpcbind (1.2.6-6+b1) ...
+#10 24.84 invoke-rc.d: could not determine current runlevel
+#10 24.85 invoke-rc.d: policy-rc.d denied execution of start.
+#10 25.46 Setting up python3 (3.11.2-1+b1) ...
+#10 25.51 running python rtupdate hooks for python3.11...
+#10 25.51 running python post-rtupdate hooks for python3.11...
+#10 25.73 Setting up libdevmapper1.02.1:amd64 (2:1.02.185-2) ...
+#10 25.78 Setting up dmsetup (2:1.02.185-2) ...
+#10 25.83 Setting up nfs-common (1:2.6.2-4+deb12u1) ...
+#10 26.22 debconf: unable to initialize frontend: Dialog
+#10 26.22 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 26.22 debconf: falling back to frontend: Readline
+#10 26.22 debconf: unable to initialize frontend: Readline
+#10 26.22 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 26.22 debconf: falling back to frontend: Teletype
+#10 26.32 
+#10 26.32 Creating config file /etc/idmapd.conf with new version
+#10 26.58 debconf: unable to initialize frontend: Dialog
+#10 26.58 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 26.58 debconf: falling back to frontend: Readline
+#10 26.58 debconf: unable to initialize frontend: Readline
+#10 26.58 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 26.58 debconf: falling back to frontend: Teletype
+#10 26.87 debconf: unable to initialize frontend: Dialog
+#10 26.87 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 26.87 debconf: falling back to frontend: Readline
+#10 26.87 debconf: unable to initialize frontend: Readline
+#10 26.87 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 26.87 debconf: falling back to frontend: Teletype
+#10 26.98 
+#10 26.98 Creating config file /etc/nfs.conf with new version
+#10 27.09 Adding system user `statd' (UID 101) ...
+#10 27.09 Adding new user `statd' (UID 101) with group `nogroup' ...
+#10 27.15 Not creating home directory `/var/lib/nfs'.
+#10 27.20 invoke-rc.d: could not determine current runlevel
+#10 27.20 invoke-rc.d: policy-rc.d denied execution of start.
+#10 27.44 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#10 27.50 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#10 27.51 Updating certificates in /etc/ssl/certs...
+#10 28.69 0 added, 0 removed; done.
+#10 28.69 Running hooks in /etc/ca-certificates/update.d...
+#10 28.69 done.
+#10 DONE 29.3s
+
+#12 [build 3/9] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "f43a13324440f92209e2a9f04c0bbe9cf763978d"
+#12 13.13 Updating files:   0% (2/8059)Updating files:   1% (81/8059)Updating files:   2% (162/8059)Updating files:   3% (242/8059)Updating files:   4% (323/8059)Updating files:   5% (403/8059)Updating files:   6% (484/8059)Updating files:   7% (565/8059)Updating files:   8% (645/8059)Updating files:   9% (726/8059)Updating files:  10% (806/8059)Updating files:  11% (887/8059)Updating files:  12% (968/8059)Updating files:  13% (1048/8059)Updating files:  14% (1129/8059)Updating files:  15% (1209/8059)Updating files:  16% (1290/8059)Updating files:  17% (1371/8059)Updating files:  18% (1451/8059)Updating files:  19% (1532/8059)Updating files:  20% (1612/8059)Updating files:  21% (1693/8059)Updating files:  22% (1773/8059)Updating files:  23% (1854/8059)Updating files:  24% (1935/8059)Updating files:  25% (2015/8059)Updating files:  26% (2096/8059)Updating files:  27% (2176/8059)Updating files:  28% (2257/8059)Updating files:  29% (2338/8059)Updating files:  30% (2418/8059)Updating files:  31% (2499/8059)Updating files:  32% (2579/8059)Updating files:  33% (2660/8059)Updating files:  34% (2741/8059)Updating files:  35% (2821/8059)Updating files:  36% (2902/8059)Updating files:  37% (2982/8059)Updating files:  38% (3063/8059)Updating files:  39% (3144/8059)Updating files:  40% (3224/8059)Updating files:  41% (3305/8059)Updating files:  42% (3385/8059)Updating files:  43% (3466/8059)Updating files:  44% (3546/8059)Updating files:  45% (3627/8059)Updating files:  46% (3708/8059)Updating files:  47% (3788/8059)Updating files:  48% (3869/8059)Updating files:  48% (3934/8059)Updating files:  49% (3949/8059)Updating files:  50% (4030/8059)Updating files:  51% (4111/8059)Updating files:  52% (4191/8059)Updating files:  53% (4272/8059)Updating files:  54% (4352/8059)Updating files:  55% (4433/8059)Updating files:  56% (4514/8059)Updating files:  57% (4594/8059)Updating files:  58% (4675/8059)Updating files:  59% (4755/8059)Updating files:  60% (4836/8059)Updating files:  61% (4916/8059)Updating files:  62% (4997/8059)Updating files:  63% (5078/8059)Updating files:  64% (5158/8059)Updating files:  65% (5239/8059)Updating files:  66% (5319/8059)Updating files:  67% (5400/8059)Updating files:  68% (5481/8059)Updating files:  69% (5561/8059)Updating files:  70% (5642/8059)Updating files:  71% (5722/8059)Updating files:  72% (5803/8059)Updating files:  73% (5884/8059)Updating files:  74% (5964/8059)Updating files:  75% (6045/8059)Updating files:  76% (6125/8059)Updating files:  77% (6206/8059)Updating files:  78% (6287/8059)Updating files:  79% (6367/8059)Updating files:  80% (6448/8059)Updating files:  81% (6528/8059)Updating files:  82% (6609/8059)Updating files:  83% (6689/8059)Updating files:  84% (6770/8059)Updating files:  85% (6851/8059)Updating files:  86% (6931/8059)Updating files:  87% (7012/8059)Updating files:  88% (7092/8059)Updating files:  89% (7173/8059)Updating files:  90% (7254/8059)Updating files:  91% (7334/8059)Updating files:  92% (7415/8059)Updating files:  93% (7495/8059)Updating files:  94% (7576/8059)Updating files:  95% (7657/8059)Updating files:  96% (7737/8059)Updating files:  97% (7818/8059)Updating files:  98% (7898/8059)Updating files:  99% (7979/8059)Updating files: 100% (8059/8059)Updating files: 100% (8059/8059), done.
+#12 19.03 HEAD is now at f43a133244 ddl: get scatter variable from executor session context (#61331) (#61388)
+#12 DONE 21.3s
+
+#13 [build 4/9] COPY patches/ /patches/
+#13 DONE 0.7s
+
+#14 [build 5/9] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do echo "applying $p"; git -C /src apply --whitespace=nowarn "$p"; done;     fi
+#14 DONE 0.7s
+
+#15 [build 6/9] WORKDIR /src
+#15 DONE 0.2s
+
+#16 [build 7/9] RUN set -e; mkdir -p /out;     echo "$(git describe --tags --always)" > /out/.release-version; git rev-parse HEAD > /out/.git-hash;     cat /out/.release-version /out/.git-hash; go version
+#16 0.478 v8.5.2
+#16 0.478 f43a13324440f92209e2a9f04c0bbe9cf763978d
+#16 0.491 go version go1.24.13 linux/amd64
+#16 DONE 0.7s
+
+#17 [build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'";     export GOFLAGS="-toolexec=antithesis-go-toolexec -tags=codes";     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash
+#17 21.79 go: upgraded go 1.23.6 => 1.24.0
+#17 21.79 go: added toolchain go1.24.13
+#17 21.79 go: added github.com/antithesishq/antithesis-sdk-go v0.9.0
+#17 21.79 go: upgraded golang.org/x/crypto v0.28.0 => v0.48.0
+#17 21.79 go: upgraded golang.org/x/mod v0.21.0 => v0.33.0
+#17 21.79 go: upgraded golang.org/x/net v0.30.0 => v0.50.0
+#17 21.79 go: upgraded golang.org/x/sync v0.8.0 => v0.19.0
+#17 21.79 go: upgraded golang.org/x/sys v0.26.0 => v0.41.0
+#17 21.79 go: upgraded golang.org/x/term v0.25.0 => v0.40.0
+#17 21.79 go: upgraded golang.org/x/text v0.19.0 => v0.34.0
+#17 21.79 go: upgraded golang.org/x/tools v0.26.0 => v0.42.0
+#17 22.72  go.mod | 21 ++++++++++++---------
+#17 22.72  go.sum | 10 ++++++++++
+#17 22.72  2 files changed, 22 insertions(+), 9 deletions(-)
+#17 22.75 go: downloading github.com/pingcap/log v1.1.1-0.20250514022801-14f3b4ca066e
+#17 22.76 go: downloading github.com/pingcap/errors v0.11.5-0.20241219054535-6b8c588c3122
+#17 22.79 go: downloading github.com/tikv/client-go/v2 v2.0.8-0.20250417032542-dfc632806f5f
+#17 22.81 go: downloading github.com/pingcap/kvproto v0.0.0-20240924080114-4a3e17f5e62d
+#17 22.81 go: downloading github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c
+#17 22.86 go: downloading go.etcd.io/etcd/client/v3 v3.5.12
+#17 23.04 go: downloading google.golang.org/grpc v1.63.2
+#17 23.24 go: downloading github.com/tikv/pd/client v0.0.0-20250213080903-727c2086a763
+#17 23.33 go: downloading github.com/pingcap/tipb v0.0.0-20241022082558-0607513e7fa4
+#17 23.34 go: downloading golang.org/x/exp v0.0.0-20240909161429-701f63a606c0
+#17 23.35 go: downloading github.com/google/pprof v0.0.0-20241001023024-f4c0cfd0cf1d
+#17 23.40 go: downloading github.com/prometheus/common v0.57.0
+#17 23.48 go: downloading google.golang.org/protobuf v1.34.2
+#17 23.61 go: downloading go.etcd.io/etcd/api/v3 v3.5.12
+#17 23.63 go: downloading go.etcd.io/etcd/client/pkg/v3 v3.5.12
+#17 23.71 go: downloading golang.org/x/time v0.7.0
+#17 23.77 go: downloading cloud.google.com/go/storage v1.38.0
+#17 23.77 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azcore v1.12.0
+#17 23.78 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.6.0
+#17 23.85 go: downloading github.com/aws/aws-sdk-go v1.55.5
+#17 23.94 go: downloading cloud.google.com/go v0.112.1
+#17 24.00 go: downloading github.com/go-resty/resty/v2 v2.11.0
+#17 24.01 go: downloading golang.org/x/oauth2 v0.23.0
+#17 24.01 go: downloading google.golang.org/api v0.169.0
+#17 26.40 go: downloading github.com/fatih/color v1.17.0
+#17 26.44 go: downloading github.com/xitongsys/parquet-go v1.6.3-0.20240520233950-75e935fc3e17
+#17 26.57 go: downloading github.com/Azure/go-ntlmssp v0.0.0-20221128193559-754e69321358
+#17 26.57 go: downloading github.com/tklauser/go-sysconf v0.3.12
+#17 26.57 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20240318140521-94a12d6c2237
+#17 26.61 go: downloading github.com/coreos/go-systemd/v22 v22.5.0
+#17 26.64 go: downloading google.golang.org/genproto v0.0.0-20240227224415-6ceb2ff114de
+#17 26.70 go: downloading github.com/golang/glog v1.2.4
+#17 26.75 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20240515191416-fc5f0ca64291
+#17 27.95 go: downloading github.com/Azure/azure-sdk-for-go/sdk/internal v1.9.0
+#17 27.99 go: downloading github.com/AzureAD/microsoft-authentication-library-for-go v1.2.2
+#17 28.05 go: downloading cloud.google.com/go/compute/metadata v0.3.0
+#17 28.05 go: downloading cloud.google.com/go/iam v1.1.6
+#17 28.09 go: downloading github.com/googleapis/gax-go/v2 v2.12.2
+#17 30.47 go: downloading k8s.io/api v0.29.11
+#17 30.47 go: downloading github.com/mattn/go-colorable v0.1.13
+#17 30.50 go: downloading github.com/apache/thrift v0.16.0
+#17 30.54 go: downloading github.com/tklauser/numcpus v0.6.1
+#17 30.57 go: downloading go.opencensus.io v0.24.0
+#17 30.68 go: downloading go.opentelemetry.io/otel v1.24.0
+#17 31.03 go: downloading go.opentelemetry.io/otel/trace v1.24.0
+#17 31.03 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.49.0
+#17 31.03 go: downloading github.com/apache/arrow/go/v12 v12.0.1
+#17 31.03 go: downloading github.com/goccy/go-reflect v1.2.0
+#17 31.03 go: downloading github.com/golang-jwt/jwt/v5 v5.2.1
+#17 31.03 go: downloading github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da
+#17 31.03 go: downloading go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.49.0
+#17 31.03 go: downloading github.com/go-logr/logr v1.4.1
+#17 31.03 go: downloading go.opentelemetry.io/otel/metric v1.24.0
+#17 31.03 go: downloading github.com/google/s2a-go v0.1.7
+#17 31.04 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.2
+#17 31.05 go: downloading github.com/pierrec/lz4/v4 v4.1.15
+#17 31.05 go: downloading cloud.google.com/go/kms v1.15.7
+#17 31.08 go: downloading github.com/rogpeppe/go-internal v1.12.0
+#17 31.54 go: downloading k8s.io/apimachinery v0.29.11
+#17 31.84 go: downloading k8s.io/klog/v2 v2.120.1
+#17 31.84 go: downloading github.com/google/gofuzz v1.2.0
+#17 31.84 go: downloading k8s.io/utils v0.0.0-20230726121419-3b25d923346b
+#17 31.84 go: downloading sigs.k8s.io/structured-merge-diff/v4 v4.4.1
+#17 31.84 go: downloading sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd
+#17 32.05 go: downloading github.com/goccy/go-json v0.10.2
+#17 32.05 go: downloading github.com/google/flatbuffers v2.0.8+incompatible
+#17 32.05 go: downloading golang.org/x/xerrors v0.0.0-20231012003039-104605ab7028
+#17 32.05 go: downloading github.com/andybalholm/brotli v1.0.5
+#17 32.05 go: downloading github.com/klauspost/cpuid/v2 v2.0.9
+#17 33.94 /go/pkg/mod/google.golang.org/grpc@v1.63.2/trace_withtrace.go:26:2: missing go.sum entry for module providing package golang.org/x/net/trace (imported by google.golang.org/grpc); to add:
+#17 33.94 	go get google.golang.org/grpc@v1.63.2
+#17 33.94 /go/pkg/mod/google.golang.org/grpc@v1.63.2/internal/channelz/syscall_linux.go:24:2: missing go.sum entry for module providing package golang.org/x/sys/unix (imported by github.com/pingcap/tidb/pkg/util/sys/linux); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/util/sys/linux
+#17 33.94 /go/pkg/mod/google.golang.org/grpc@v1.63.2/internal/transport/controlbuf.go:31:2: missing go.sum entry for module providing package golang.org/x/net/http2 (imported by github.com/pingcap/tidb/br/pkg/storage); to add:
+#17 33.94 	go get github.com/pingcap/tidb/br/pkg/storage
+#17 33.94 /go/pkg/mod/google.golang.org/grpc@v1.63.2/internal/transport/controlbuf.go:32:2: missing go.sum entry for module providing package golang.org/x/net/http2/hpack (imported by github.com/soheilhy/cmux); to add:
+#17 33.94 	go get github.com/soheilhy/cmux@v0.1.5
+#17 33.94 pkg/parser/charset/encoding_ascii.go:20:2: missing go.sum entry for module providing package golang.org/x/text/encoding (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_table.go:20:2: missing go.sum entry for module providing package golang.org/x/text/encoding/charmap (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_table.go:21:2: missing go.sum entry for module providing package golang.org/x/text/encoding/japanese (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_table.go:22:2: missing go.sum entry for module providing package golang.org/x/text/encoding/korean (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_gbk.go:23:2: missing go.sum entry for module providing package golang.org/x/text/encoding/simplifiedchinese (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_table.go:24:2: missing go.sum entry for module providing package golang.org/x/text/encoding/traditionalchinese (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_table.go:25:2: missing go.sum entry for module providing package golang.org/x/text/encoding/unicode (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 pkg/parser/charset/encoding_base.go:26:2: missing go.sum entry for module providing package golang.org/x/text/transform (imported by github.com/pingcap/tidb/pkg/parser/charset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/parser/charset@v0.0.0-20211011031125-9b13dc409c5e
+#17 33.94 /go/pkg/mod/github.com/tikv/client-go/v2@v2.0.8-0.20250417032542-dfc632806f5f/internal/client/client_collapse.go:45:2: missing go.sum entry for module providing package golang.org/x/sync/singleflight (imported by github.com/pingcap/tidb/pkg/bindinfo); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/bindinfo
+#17 33.94 pkg/util/logutil/log.go:35:2: missing go.sum entry for module providing package golang.org/x/net/http/httpproxy (imported by github.com/pingcap/tidb/pkg/util/logutil); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/util/logutil
+#17 33.94 pkg/util/chunk/iterator.go:17:8: missing go.sum entry for module providing package golang.org/x/sys/cpu (imported by github.com/pingcap/tidb/pkg/util/chunk); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/util/chunk
+#17 33.94 /go/pkg/mod/github.com/pingcap/tipb@v0.0.0-20241022082558-0607513e7fa4/go-tipb/topsql_agent.pb.go:13:2: missing go.sum entry for module providing package golang.org/x/net/context (imported by github.com/pingcap/tipb/go-tipb); to add:
+#17 33.94 	go get github.com/pingcap/tipb/go-tipb@v0.0.0-20241022082558-0607513e7fa4
+#17 33.94 /go/pkg/mod/github.com/!azure/go-ntlmssp@v0.0.0-20221128193559-754e69321358/nlmp.go:13:2: missing go.sum entry for module providing package golang.org/x/crypto/md4 (imported by github.com/Azure/go-ntlmssp); to add:
+#17 33.94 	go get github.com/Azure/go-ntlmssp@v0.0.0-20221128193559-754e69321358
+#17 33.94 pkg/util/intset/fast_int_set.go:22:2: missing go.sum entry for module providing package golang.org/x/tools/container/intsets (imported by github.com/pingcap/tidb/pkg/util/intset); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/util/intset
+#17 33.94 pkg/util/wait_group_wrapper.go:25:2: missing go.sum entry for module providing package golang.org/x/sync/errgroup (imported by github.com/pingcap/tidb/pkg/ddl); to add:
+#17 33.94 	go get github.com/pingcap/tidb/pkg/ddl
+#17 33.94 /go/pkg/mod/github.com/google/s2a-go@v0.1.7/internal/record/internal/aeadcrypter/chachapoly.go:25:2: missing go.sum entry for module providing package golang.org/x/crypto/chacha20poly1305 (imported by github.com/google/s2a-go/internal/record/internal/aeadcrypter); to add:
+#17 33.94 	go get github.com/google/s2a-go/internal/record/internal/aeadcrypter@v0.1.7
+#17 33.94 /go/pkg/mod/github.com/google/s2a-go@v0.1.7/internal/record/internal/halfconn/halfconn.go:29:2: missing go.sum entry for module providing package golang.org/x/crypto/cryptobyte (imported by github.com/google/s2a-go/internal/record/internal/halfconn); to add:
+#17 33.94 	go get github.com/google/s2a-go/internal/record/internal/halfconn@v0.1.7
+#17 33.94 /go/pkg/mod/github.com/google/s2a-go@v0.1.7/internal/record/internal/halfconn/expander.go:25:2: missing go.sum entry for module providing package golang.org/x/crypto/hkdf (imported by github.com/google/s2a-go/internal/record/internal/halfconn); to add:
+#17 33.94 	go get github.com/google/s2a-go/internal/record/internal/halfconn@v0.1.7
+#17 33.94 /go/pkg/mod/google.golang.org/grpc@v1.63.2/credentials/alts/internal/handshaker/handshaker.go:30:2: missing go.sum entry for module providing package golang.org/x/sync/semaphore (imported by google.golang.org/grpc/credentials/alts/internal/handshaker); to add:
+#17 33.94 	go get google.golang.org/grpc/credentials/alts/internal/handshaker@v1.63.2
+#17 33.94 /go/pkg/mod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.6.0/client_certificate_credential.go:20:2: missing go.sum entry for module providing package golang.org/x/crypto/pkcs12 (imported by github.com/Azure/azure-sdk-for-go/sdk/azidentity); to add:
+#17 33.94 	go get github.com/Azure/azure-sdk-for-go/sdk/azidentity@v1.6.0
+#17 33.94 /go/pkg/mod/github.com/go-resty/resty/v2@v2.11.0/resty.go:13:2: missing go.sum entry for module providing package golang.org/x/net/publicsuffix (imported by github.com/go-resty/resty/v2); to add:
+#17 33.94 	go get github.com/go-resty/resty/v2@v2.11.0
+#17 33.94 /go/pkg/mod/github.com/getsentry/sentry-go@v0.27.0/internal/ratelimit/category.go:6:2: missing go.sum entry for module providing package golang.org/x/text/cases (imported by github.com/getsentry/sentry-go/internal/ratelimit); to add:
+#17 33.94 	go get github.com/getsentry/sentry-go/internal/ratelimit@v0.27.0
+#17 33.94 /go/pkg/mod/github.com/getsentry/sentry-go@v0.27.0/internal/ratelimit/category.go:7:2: missing go.sum entry for module providing package golang.org/x/text/language (imported by github.com/getsentry/sentry-go/internal/ratelimit); to add:
+#17 33.94 	go get github.com/getsentry/sentry-go/internal/ratelimit@v0.27.0
+#17 33.94 /go/pkg/mod/github.com/getsentry/sentry-go@v0.27.0/util.go:13:2: missing go.sum entry for module providing package golang.org/x/sys/execabs (imported by github.com/getsentry/sentry-go); to add:
+#17 33.94 	go get github.com/getsentry/sentry-go@v0.27.0
+#17 33.94 br/pkg/utils/progress.go:18:2: missing go.sum entry for module providing package golang.org/x/term (imported by github.com/pingcap/tidb/br/pkg/glue); to add:
+#17 33.94 	go get github.com/pingcap/tidb/br/pkg/glue
+#17 33.94 /go/pkg/mod/github.com/lestrrat-go/jwx/v2@v2.0.21/x25519/x25519.go:10:2: missing go.sum entry for module providing package golang.org/x/crypto/curve25519 (imported by github.com/lestrrat-go/jwx/v2/x25519); to add:
+#17 33.94 	go get github.com/lestrrat-go/jwx/v2/x25519@v2.0.21
+#17 33.94 /go/pkg/mod/github.com/lestrrat-go/jwx/v2@v2.0.21/internal/keyconv/keyconv.go:11:2: missing go.sum entry for module providing package golang.org/x/crypto/ed25519 (imported by github.com/lestrrat-go/jwx/v2/internal/keyconv); to add:
+#17 33.94 	go get github.com/lestrrat-go/jwx/v2/internal/keyconv@v2.0.21
+#17 33.94 /go/pkg/mod/github.com/lestrrat-go/jwx/v2@v2.0.21/jwe/internal/keyenc/keyenc.go:20:2: missing go.sum entry for module providing package golang.org/x/crypto/pbkdf2 (imported by github.com/lestrrat-go/jwx/v2/jwe); to add:
+#17 33.94 	go get github.com/lestrrat-go/jwx/v2/jwe@v2.0.21
+#17 ERROR: process "/bin/sh -c set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@${ANTITHESIS_SDK_GO_VERSION};     go get github.com/antithesishq/antithesis-sdk-go@${ANTITHESIS_SDK_GO_VERSION};     git diff --stat;     LDFLAGS=\"-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'\";     export GOFLAGS=\"-toolexec=antithesis-go-toolexec -tags=codes\";     go build -ldflags \"$LDFLAGS\" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags \"$LDFLAGS\" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash" did not complete successfully: exit code: 1
+------
+ > [build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'";     export GOFLAGS="-toolexec=antithesis-go-toolexec -tags=codes";     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash:
+33.94 /go/pkg/mod/github.com/getsentry/sentry-go@v0.27.0/util.go:13:2: missing go.sum entry for module providing package golang.org/x/sys/execabs (imported by github.com/getsentry/sentry-go); to add:
+33.94 	go get github.com/getsentry/sentry-go@v0.27.0
+33.94 br/pkg/utils/progress.go:18:2: missing go.sum entry for module providing package golang.org/x/term (imported by github.com/pingcap/tidb/br/pkg/glue); to add:
+33.94 	go get github.com/pingcap/tidb/br/pkg/glue
+33.94 /go/pkg/mod/github.com/lestrrat-go/jwx/v2@v2.0.21/x25519/x25519.go:10:2: missing go.sum entry for module providing package golang.org/x/crypto/curve25519 (imported by github.com/lestrrat-go/jwx/v2/x25519); to add:
+33.94 	go get github.com/lestrrat-go/jwx/v2/x25519@v2.0.21
+33.94 /go/pkg/mod/github.com/lestrrat-go/jwx/v2@v2.0.21/internal/keyconv/keyconv.go:11:2: missing go.sum entry for module providing package golang.org/x/crypto/ed25519 (imported by github.com/lestrrat-go/jwx/v2/internal/keyconv); to add:
+33.94 	go get github.com/lestrrat-go/jwx/v2/internal/keyconv@v2.0.21
+33.94 /go/pkg/mod/github.com/lestrrat-go/jwx/v2@v2.0.21/jwe/internal/keyenc/keyenc.go:20:2: missing go.sum entry for module providing package golang.org/x/crypto/pbkdf2 (imported by github.com/lestrrat-go/jwx/v2/jwe); to add:
+33.94 	go get github.com/lestrrat-go/jwx/v2/jwe@v2.0.21
+------
+Dockerfile:41
+--------------------
+  40 |     
+  41 | >>> RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod \
+  42 | >>>     set -e; \
+  43 | >>>     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@${ANTITHESIS_SDK_GO_VERSION}; \
+  44 | >>>     go get github.com/antithesishq/antithesis-sdk-go@${ANTITHESIS_SDK_GO_VERSION}; \
+  45 | >>>     git diff --stat; \
+  46 | >>>     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)' \
+  47 | >>>       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')' \
+  48 | >>>       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)' \
+  49 | >>>       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD' \
+  50 | >>>       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'"; \
+  51 | >>>     export GOFLAGS="-toolexec=antithesis-go-toolexec -tags=codes"; \
+  52 | >>>     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server; \
+  53 | >>>     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br; \
+  54 | >>>     rm -f /out/.release-version /out/.git-hash
+  55 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@${ANTITHESIS_SDK_GO_VERSION};     go get github.com/antithesishq/antithesis-sdk-go@${ANTITHESIS_SDK_GO_VERSION};     git diff --stat;     LDFLAGS=\"-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'\";     export GOFLAGS=\"-toolexec=antithesis-go-toolexec -tags=codes\";     go build -ldflags \"$LDFLAGS\" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags \"$LDFLAGS\" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash" did not complete successfully: exit code: 1
+BUILD_EXIT=1 DURATION_S=83
+/dev/vda        158G   54G   97G  36% /
+### Fri Dec 11 20:56:34 UTC 2026 df:
+/dev/vda        158G   63G   87G  42% /
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.08kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.5s done
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.7s done
+#3 DONE 1.6s
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 0.2s
+
+#5 [internal] load metadata for docker.io/library/golang:1.24.13-bookworm
+#5 DONE 0.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 165B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#7 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 1.5s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 4.9s done
+#7 DONE 7.0s
+
+#8 [build 1/9] FROM docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#8 resolve docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.1s done
+#8 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 107B done
+#9 DONE 0.0s
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 ...
+
+#11 [build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [build 3/9] RUN git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "f43a13324440f92209e2a9f04c0bbe9cf763978d"
+#12 CACHED
+
+#13 [build 4/9] COPY patches/ /patches/
+#13 CACHED
+
+#14 [build 5/9] RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then       for p in /patches/common/*.patch; do echo "applying $p"; git -C /src apply --whitespace=nowarn "$p"; done;     fi
+#14 CACHED
+
+#15 [build 6/9] WORKDIR /src
+#15 CACHED
+
+#16 [build 7/9] RUN set -e; mkdir -p /out;     echo "$(git describe --tags --always)" > /out/.release-version; git rev-parse HEAD > /out/.git-hash;     cat /out/.release-version /out/.git-hash; go version
+#16 CACHED
+
+#17 [build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'";     export GOFLAGS="-mod=mod -toolexec=antithesis-go-toolexec -tags=codes";     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash
+#17 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 1.069 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 1.093 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 1.093 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#10 1.232 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#10 1.381 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#10 1.517 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#10 3.059 Fetched 9429 kB in 2s (4714 kB/s)
+#10 3.059 Reading package lists...
+#10 4.271 Reading package lists...
+#10 5.343 Building dependency tree...
+#10 5.711 Reading state information...
+#10 6.254 The following additional packages will be installed:
+#10 6.255   dmsetup keyutils libbpf1 libbrotli1 libbsd0 libcap2-bin libcurl4
+#10 6.255   libdevmapper1.02.1 libelf1 libevent-core-2.1-7 libexpat1 libfuse3-3
+#10 6.256   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#10 6.256   libldap-2.5-0 libmnl0 libncursesw6 libnfsidmap1 libnghttp2-14 libnsl2
+#10 6.256   libproc2-0 libpsl5 libpython3-stdlib libpython3.11-minimal
+#10 6.257   libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2 libsasl2-modules-db
+#10 6.257   libsqlite3-0 libssh2-1 libssl3 libtirpc-common libtirpc3 libwrap0
+#10 6.258   libxtables12 media-types openssl python3 python3-minimal python3.11
+#10 6.259   python3.11-minimal readline-common rpcbind sensible-utils ucf
+#10 6.265 Suggested packages:
+#10 6.265   iproute2-doc krb5-doc krb5-user open-iscsi watchdog python3-doc python3-tk
+#10 6.265   python3-venv python3.11-venv python3.11-doc binutils binfmt-support
+#10 6.265   readline-doc
+#10 6.265 Recommended packages:
+#10 6.265   libatm1 libpam-cap krb5-locales libldap-common libgpm2 publicsuffix
+#10 6.265   libsasl2-modules psmisc
+#10 6.829 The following NEW packages will be installed:
+#10 6.829   ca-certificates curl dmsetup fuse3 iproute2 keyutils libbpf1 libbrotli1
+#10 6.829   libbsd0 libcap2-bin libcurl4 libdevmapper1.02.1 libelf1 libevent-core-2.1-7
+#10 6.829   libexpat1 libfuse3-3 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#10 6.829   libkrb5support0 libldap-2.5-0 libmnl0 libncursesw6 libnfsidmap1
+#10 6.829   libnghttp2-14 libnsl2 libproc2-0 libpsl5 libpython3-stdlib
+#10 6.830   libpython3.11-minimal libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2
+#10 6.830   libsasl2-modules-db libsqlite3-0 libssh2-1 libssl3 libtirpc-common libtirpc3
+#10 6.831   libwrap0 libxtables12 media-types nfs-common openssl procps python3
+#10 6.831   python3-minimal python3.11 python3.11-minimal readline-common rpcbind
+#10 6.832   sensible-utils ucf
+#10 6.897 0 upgraded, 55 newly installed, 0 to remove and 16 not upgraded.
+#10 6.897 Need to get 16.0 MB of archives.
+#10 6.897 After this operation, 51.6 MB of additional disk space will be used.
+#10 6.897 Get:1 http://deb.debian.org/debian bookworm/main amd64 dmsetup amd64 2:1.02.185-2 [82.0 kB]
+#10 6.901 Get:2 http://deb.debian.org/debian bookworm/main amd64 libdevmapper1.02.1 amd64 2:1.02.185-2 [133 kB]
+#10 6.903 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libevent-core-2.1-7 amd64 2.1.12-stable-8+deb12u1 [131 kB]
+#10 6.904 Get:4 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#10 6.905 Get:5 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#10 6.907 Get:6 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#10 6.907 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#10 6.927 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#10 6.929 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#10 6.933 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#10 6.933 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#10 6.933 Get:12 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#10 6.935 Get:13 http://deb.debian.org/debian bookworm/main amd64 libnfsidmap1 amd64 1:2.6.2-4+deb12u1 [54.9 kB]
+#10 6.936 Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+#10 6.937 Get:15 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
+#10 6.941 Get:16 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
+#10 6.941 Get:17 http://deb.debian.org/debian bookworm/main amd64 libwrap0 amd64 7.6.q-32 [54.9 kB]
+#10 6.941 Get:18 http://deb.debian.org/debian bookworm/main amd64 rpcbind amd64 1.2.6-6+b1 [48.3 kB]
+#10 6.941 Get:19 http://deb.debian.org/debian bookworm/main amd64 sensible-utils all 0.0.17+nmu1 [19.0 kB]
+#10 6.942 Get:20 http://deb.debian.org/debian bookworm/main amd64 ucf all 3.0043+nmu1+deb12u1 [55.3 kB]
+#10 6.943 Get:21 http://deb.debian.org/debian bookworm/main amd64 keyutils amd64 1.6.3-2 [54.5 kB]
+#10 6.944 Get:22 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u9 [821 kB]
+#10 6.950 Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#10 6.952 Get:24 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u9 [2055 kB]
+#10 6.965 Get:25 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
+#10 6.966 Get:26 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
+#10 6.967 Get:27 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
+#10 6.969 Get:28 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
+#10 6.970 Get:29 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
+#10 6.972 Get:30 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
+#10 6.980 Get:31 http://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u9 [1798 kB]
+#10 6.994 Get:32 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11 amd64 3.11.2-6+deb12u9 [575 kB]
+#10 6.998 Get:33 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
+#10 6.999 Get:34 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
+#10 7.000 Get:35 http://deb.debian.org/debian bookworm/main amd64 nfs-common amd64 1:2.6.2-4+deb12u1 [260 kB]
+#10 7.005 Get:36 http://deb.debian.org/debian bookworm/main amd64 libelf1 amd64 0.188-2.1 [174 kB]
+#10 7.005 Get:37 http://deb.debian.org/debian bookworm/main amd64 libbpf1 amd64 1:1.1.2-0+deb12u1 [145 kB]
+#10 7.006 Get:38 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#10 7.008 Get:39 http://deb.debian.org/debian bookworm/main amd64 libmnl0 amd64 1.0.4-3 [12.5 kB]
+#10 7.009 Get:40 http://deb.debian.org/debian bookworm/main amd64 libxtables12 amd64 1.8.9-2 [30.8 kB]
+#10 7.009 Get:41 http://deb.debian.org/debian bookworm/main amd64 libcap2-bin amd64 1:2.66-4+deb12u3+b1 [35.2 kB]
+#10 7.010 Get:42 http://deb.debian.org/debian bookworm/main amd64 iproute2 amd64 6.1.0-3 [1046 kB]
+#10 7.023 Get:43 http://deb.debian.org/debian bookworm/main amd64 libproc2-0 amd64 2:4.0.2-3 [62.8 kB]
+#10 7.023 Get:44 http://deb.debian.org/debian bookworm/main amd64 procps amd64 2:4.0.2-3 [709 kB]
+#10 7.028 Get:45 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#10 7.043 Get:46 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#10 7.043 Get:47 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#10 7.046 Get:48 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#10 7.047 Get:49 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#10 7.048 Get:50 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#10 7.051 Get:51 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#10 7.051 Get:52 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#10 7.055 Get:53 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#10 7.058 Get:54 http://deb.debian.org/debian bookworm/main amd64 libfuse3-3 amd64 3.14.0-4 [88.1 kB]
+#10 7.059 Get:55 http://deb.debian.org/debian bookworm/main amd64 fuse3 amd64 3.14.0-4 [35.9 kB]
+#10 7.348 debconf: delaying package configuration, since apt-utils is not installed
+#10 7.436 Fetched 16.0 MB in 0s (84.3 MB/s)
+#10 7.498 Selecting previously unselected package dmsetup.
+#10 7.498 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#10 7.515 Preparing to unpack .../00-dmsetup_2%3a1.02.185-2_amd64.deb ...
+#10 7.530 Unpacking dmsetup (2:1.02.185-2) ...
+#10 7.705 Selecting previously unselected package libdevmapper1.02.1:amd64.
+#10 7.705 Preparing to unpack .../01-libdevmapper1.02.1_2%3a1.02.185-2_amd64.deb ...
+#10 7.749 Unpacking libdevmapper1.02.1:amd64 (2:1.02.185-2) ...
+#10 7.889 Selecting previously unselected package libevent-core-2.1-7:amd64.
+#10 7.889 Preparing to unpack .../02-libevent-core-2.1-7_2.1.12-stable-8+deb12u1_amd64.deb ...
+#10 7.895 Unpacking libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+#10 8.001 Selecting previously unselected package libkrb5support0:amd64.
+#10 8.001 Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#10 8.009 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#10 8.135 Selecting previously unselected package libk5crypto3:amd64.
+#10 8.135 Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#10 8.156 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#10 8.288 Selecting previously unselected package libkeyutils1:amd64.
+#10 8.288 Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
+#10 8.299 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#10 8.401 Selecting previously unselected package libssl3:amd64.
+#10 8.401 Preparing to unpack .../06-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#10 8.413 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 8.747 Selecting previously unselected package libkrb5-3:amd64.
+#10 8.747 Preparing to unpack .../07-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#10 8.755 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#10 8.907 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#10 8.907 Preparing to unpack .../08-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#10 8.915 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#10 8.989 Selecting previously unselected package libsasl2-modules-db:amd64.
+#10 8.991 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 9.005 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 9.092 Selecting previously unselected package libsasl2-2:amd64.
+#10 9.092 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 9.105 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 9.201 Selecting previously unselected package libldap-2.5-0:amd64.
+#10 9.201 Preparing to unpack .../11-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#10 9.209 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 9.303 Selecting previously unselected package libnfsidmap1:amd64.
+#10 9.306 Preparing to unpack .../12-libnfsidmap1_1%3a2.6.2-4+deb12u1_amd64.deb ...
+#10 9.325 Unpacking libnfsidmap1:amd64 (1:2.6.2-4+deb12u1) ...
+#10 9.414 Selecting previously unselected package libtirpc-common.
+#10 9.414 Preparing to unpack .../13-libtirpc-common_1.3.3+ds-1_all.deb ...
+#10 9.422 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#10 9.516 Selecting previously unselected package libtirpc3:amd64.
+#10 9.516 Preparing to unpack .../14-libtirpc3_1.3.3+ds-1_amd64.deb ...
+#10 9.533 Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 9.632 Selecting previously unselected package libnsl2:amd64.
+#10 9.633 Preparing to unpack .../15-libnsl2_1.3.0-2_amd64.deb ...
+#10 9.649 Unpacking libnsl2:amd64 (1.3.0-2) ...
+#10 9.747 Selecting previously unselected package libwrap0:amd64.
+#10 9.747 Preparing to unpack .../16-libwrap0_7.6.q-32_amd64.deb ...
+#10 9.757 Unpacking libwrap0:amd64 (7.6.q-32) ...
+#10 9.879 Selecting previously unselected package rpcbind.
+#10 9.879 Preparing to unpack .../17-rpcbind_1.2.6-6+b1_amd64.deb ...
+#10 9.911 Unpacking rpcbind (1.2.6-6+b1) ...
+#10 10.03 Selecting previously unselected package sensible-utils.
+#10 10.03 Preparing to unpack .../18-sensible-utils_0.0.17+nmu1_all.deb ...
+#10 10.06 Unpacking sensible-utils (0.0.17+nmu1) ...
+#10 10.18 Selecting previously unselected package ucf.
+#10 10.18 Preparing to unpack .../19-ucf_3.0043+nmu1+deb12u1_all.deb ...
+#10 10.19 Moving old data out of the way
+#10 10.19 Unpacking ucf (3.0043+nmu1+deb12u1) ...
+#10 10.29 Selecting previously unselected package keyutils.
+#10 10.29 Preparing to unpack .../20-keyutils_1.6.3-2_amd64.deb ...
+#10 10.30 Unpacking keyutils (1.6.3-2) ...
+#10 10.39 Selecting previously unselected package libpython3.11-minimal:amd64.
+#10 10.39 Preparing to unpack .../21-libpython3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#10 10.41 Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#10 10.65 Selecting previously unselected package libexpat1:amd64.
+#10 10.65 Preparing to unpack .../22-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#10 10.66 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 10.77 Selecting previously unselected package python3.11-minimal.
+#10 10.77 Preparing to unpack .../23-python3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#10 10.79 Unpacking python3.11-minimal (3.11.2-6+deb12u9) ...
+#10 11.18 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 11.21 Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#10 11.27 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 11.30 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#10 12.62 Selecting previously unselected package python3-minimal.
+#10 12.62 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6670 files and directories currently installed.)
+#10 12.62 Preparing to unpack .../0-python3-minimal_3.11.2-1+b1_amd64.deb ...
+#10 12.64 Unpacking python3-minimal (3.11.2-1+b1) ...
+#10 12.74 Selecting previously unselected package media-types.
+#10 12.74 Preparing to unpack .../1-media-types_10.0.0_all.deb ...
+#10 12.76 Unpacking media-types (10.0.0) ...
+#10 12.86 Selecting previously unselected package libncursesw6:amd64.
+#10 12.86 Preparing to unpack .../2-libncursesw6_6.4-4_amd64.deb ...
+#10 12.87 Unpacking libncursesw6:amd64 (6.4-4) ...
+#10 12.98 Selecting previously unselected package readline-common.
+#10 12.98 Preparing to unpack .../3-readline-common_8.2-1.3_all.deb ...
+#10 12.99 Unpacking readline-common (8.2-1.3) ...
+#10 13.10 Selecting previously unselected package libreadline8:amd64.
+#10 13.10 Preparing to unpack .../4-libreadline8_8.2-1.3_amd64.deb ...
+#10 13.11 Unpacking libreadline8:amd64 (8.2-1.3) ...
+#10 13.22 Selecting previously unselected package libsqlite3-0:amd64.
+#10 13.22 Preparing to unpack .../5-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
+#10 13.25 Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#10 13.44 Selecting previously unselected package libpython3.11-stdlib:amd64.
+#10 13.44 Preparing to unpack .../6-libpython3.11-stdlib_3.11.2-6+deb12u9_amd64.deb ...
+#10 13.45 Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#10 13.81 Selecting previously unselected package python3.11.
+#10 13.81 Preparing to unpack .../7-python3.11_3.11.2-6+deb12u9_amd64.deb ...
+#10 13.82 Unpacking python3.11 (3.11.2-6+deb12u9) ...
+#10 13.93 Selecting previously unselected package libpython3-stdlib:amd64.
+#10 13.93 Preparing to unpack .../8-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
+#10 13.94 Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#10 14.03 Setting up python3-minimal (3.11.2-1+b1) ...
+#10 14.41 Selecting previously unselected package python3.
+#10 14.41 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7122 files and directories currently installed.)
+#10 14.42 Preparing to unpack .../00-python3_3.11.2-1+b1_amd64.deb ...
+#10 14.43 Unpacking python3 (3.11.2-1+b1) ...
+#10 14.53 Selecting previously unselected package nfs-common.
+#10 14.53 Preparing to unpack .../01-nfs-common_1%3a2.6.2-4+deb12u1_amd64.deb ...
+#10 14.54 Unpacking nfs-common (1:2.6.2-4+deb12u1) ...
+#10 14.69 Selecting previously unselected package libelf1:amd64.
+#10 14.69 Preparing to unpack .../02-libelf1_0.188-2.1_amd64.deb ...
+#10 14.70 Unpacking libelf1:amd64 (0.188-2.1) ...
+#10 14.80 Selecting previously unselected package libbpf1:amd64.
+#10 14.80 Preparing to unpack .../03-libbpf1_1%3a1.1.2-0+deb12u1_amd64.deb ...
+#10 14.81 Unpacking libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#10 14.94 Selecting previously unselected package libbsd0:amd64.
+#10 14.94 Preparing to unpack .../04-libbsd0_0.11.7-2_amd64.deb ...
+#10 14.95 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#10 15.06 Selecting previously unselected package libmnl0:amd64.
+#10 15.06 Preparing to unpack .../05-libmnl0_1.0.4-3_amd64.deb ...
+#10 15.07 Unpacking libmnl0:amd64 (1.0.4-3) ...
+#10 15.17 Selecting previously unselected package libxtables12:amd64.
+#10 15.18 Preparing to unpack .../06-libxtables12_1.8.9-2_amd64.deb ...
+#10 15.19 Unpacking libxtables12:amd64 (1.8.9-2) ...
+#10 15.29 Selecting previously unselected package libcap2-bin.
+#10 15.29 Preparing to unpack .../07-libcap2-bin_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#10 15.31 Unpacking libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#10 15.46 Selecting previously unselected package iproute2.
+#10 15.46 Preparing to unpack .../08-iproute2_6.1.0-3_amd64.deb ...
+#10 15.47 Unpacking iproute2 (6.1.0-3) ...
+#10 15.68 Selecting previously unselected package libproc2-0:amd64.
+#10 15.68 Preparing to unpack .../09-libproc2-0_2%3a4.0.2-3_amd64.deb ...
+#10 15.69 Unpacking libproc2-0:amd64 (2:4.0.2-3) ...
+#10 15.80 Selecting previously unselected package procps.
+#10 15.80 Preparing to unpack .../10-procps_2%3a4.0.2-3_amd64.deb ...
+#10 15.83 Unpacking procps (2:4.0.2-3) ...
+#10 16.01 Selecting previously unselected package openssl.
+#10 16.01 Preparing to unpack .../11-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#10 16.02 Unpacking openssl (3.0.22-1~deb12u2) ...
+#10 16.28 Selecting previously unselected package ca-certificates.
+#10 16.28 Preparing to unpack .../12-ca-certificates_20250419~deb12u2_all.deb ...
+#10 16.30 Unpacking ca-certificates (20250419~deb12u2) ...
+#10 16.47 Selecting previously unselected package libbrotli1:amd64.
+#10 16.47 Preparing to unpack .../13-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#10 16.48 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 16.62 Selecting previously unselected package libnghttp2-14:amd64.
+#10 16.63 Preparing to unpack .../14-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#10 16.64 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 16.79 Selecting previously unselected package libpsl5:amd64.
+#10 16.79 Preparing to unpack .../15-libpsl5_0.21.2-1_amd64.deb ...
+#10 16.81 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#10 16.92 Selecting previously unselected package librtmp1:amd64.
+#10 16.92 Preparing to unpack .../16-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#10 16.93 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 17.02 Selecting previously unselected package libssh2-1:amd64.
+#10 17.03 Preparing to unpack .../17-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#10 17.03 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 17.15 Selecting previously unselected package libcurl4:amd64.
+#10 17.15 Preparing to unpack .../18-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#10 17.17 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#10 17.41 Selecting previously unselected package curl.
+#10 17.41 Preparing to unpack .../19-curl_7.88.1-10+deb12u15_amd64.deb ...
+#10 17.43 Unpacking curl (7.88.1-10+deb12u15) ...
+#10 17.55 Selecting previously unselected package libfuse3-3:amd64.
+#10 17.55 Preparing to unpack .../20-libfuse3-3_3.14.0-4_amd64.deb ...
+#10 17.56 Unpacking libfuse3-3:amd64 (3.14.0-4) ...
+#10 17.72 Selecting previously unselected package fuse3.
+#10 17.72 Preparing to unpack .../21-fuse3_3.14.0-4_amd64.deb ...
+#10 17.73 Unpacking fuse3 (3.14.0-4) ...
+#10 17.86 Setting up media-types (10.0.0) ...
+#10 17.90 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#10 17.94 Setting up libpsl5:amd64 (0.21.2-1) ...
+#10 18.01 Setting up libtirpc-common (1.3.3+ds-1) ...
+#10 18.05 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 18.10 Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
+#10 18.15 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 18.18 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#10 18.22 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 18.26 Setting up libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#10 18.29 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 18.31 Setting up libproc2-0:amd64 (2:4.0.2-3) ...
+#10 18.35 Setting up libmnl0:amd64 (1.0.4-3) ...
+#10 18.38 Setting up libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+#10 18.43 Setting up libncursesw6:amd64 (6.4-4) ...
+#10 18.47 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#10 18.52 Setting up libfuse3-3:amd64 (3.14.0-4) ...
+#10 18.55 Setting up libxtables12:amd64 (1.8.9-2) ...
+#10 18.64 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 18.64 Setting up keyutils (1.6.3-2) ...
+#10 18.68 Setting up sensible-utils (0.0.17+nmu1) ...
+#10 18.72 Setting up procps (2:4.0.2-3) ...
+#10 18.83 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 18.86 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#10 18.88 Setting up openssl (3.0.22-1~deb12u2) ...
+#10 18.94 Setting up libbsd0:amd64 (0.11.7-2) ...
+#10 18.99 Setting up libelf1:amd64 (0.188-2.1) ...
+#10 19.03 Setting up readline-common (8.2-1.3) ...
+#10 19.10 Setting up libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#10 19.13 Setting up libreadline8:amd64 (8.2-1.3) ...
+#10 19.17 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 19.20 Setting up fuse3 (3.14.0-4) ...
+#10 19.26 Setting up ca-certificates (20250419~deb12u2) ...
+#10 19.42 debconf: unable to initialize frontend: Dialog
+#10 19.42 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 19.42 debconf: falling back to frontend: Readline
+#10 19.42 debconf: unable to initialize frontend: Readline
+#10 19.42 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 19.42 debconf: falling back to frontend: Teletype
+#10 21.12 Updating certificates in /etc/ssl/certs...
+#10 23.22 148 added, 0 removed; done.
+#10 23.32 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#10 23.35 Setting up ucf (3.0043+nmu1+deb12u1) ...
+#10 23.50 debconf: unable to initialize frontend: Dialog
+#10 23.50 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 23.50 debconf: falling back to frontend: Readline
+#10 23.50 debconf: unable to initialize frontend: Readline
+#10 23.50 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 23.50 debconf: falling back to frontend: Teletype
+#10 23.58 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#10 23.61 Setting up curl (7.88.1-10+deb12u15) ...
+#10 23.66 Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 23.70 Setting up libnfsidmap1:amd64 (1:2.6.2-4+deb12u1) ...
+#10 23.73 Setting up iproute2 (6.1.0-3) ...
+#10 23.96 debconf: unable to initialize frontend: Dialog
+#10 23.96 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 23.96 debconf: falling back to frontend: Readline
+#10 23.97 debconf: unable to initialize frontend: Readline
+#10 23.97 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 23.97 debconf: falling back to frontend: Teletype
+#10 24.03 Setting up libnsl2:amd64 (1.3.0-2) ...
+#10 24.07 Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#10 24.10 Setting up libwrap0:amd64 (7.6.q-32) ...
+#10 24.14 Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
+#10 24.16 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#10 25.65 Setting up rpcbind (1.2.6-6+b1) ...
+#10 25.99 invoke-rc.d: could not determine current runlevel
+#10 25.99 invoke-rc.d: policy-rc.d denied execution of start.
+#10 26.69 Setting up python3 (3.11.2-1+b1) ...
+#10 27.16 running python rtupdate hooks for python3.11...
+#10 27.16 running python post-rtupdate hooks for python3.11...
+#10 27.36 Setting up libdevmapper1.02.1:amd64 (2:1.02.185-2) ...
+#10 27.39 Setting up dmsetup (2:1.02.185-2) ...
+#10 27.42 Setting up nfs-common (1:2.6.2-4+deb12u1) ...
+#10 27.67 debconf: unable to initialize frontend: Dialog
+#10 27.67 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 27.67 debconf: falling back to frontend: Readline
+#10 27.67 debconf: unable to initialize frontend: Readline
+#10 27.67 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 27.67 debconf: falling back to frontend: Teletype
+#10 27.79 
+#10 27.79 Creating config file /etc/idmapd.conf with new version
+#10 28.08 debconf: unable to initialize frontend: Dialog
+#10 28.08 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 28.08 debconf: falling back to frontend: Readline
+#10 28.08 debconf: unable to initialize frontend: Readline
+#10 28.08 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 28.08 debconf: falling back to frontend: Teletype
+#10 28.43 debconf: unable to initialize frontend: Dialog
+#10 28.43 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 28.43 debconf: falling back to frontend: Readline
+#10 28.43 debconf: unable to initialize frontend: Readline
+#10 28.43 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 28.43 debconf: falling back to frontend: Teletype
+#10 28.61 
+#10 28.61 Creating config file /etc/nfs.conf with new version
+#10 28.81 Adding system user `statd' (UID 101) ...
+#10 28.81 Adding new user `statd' (UID 101) with group `nogroup' ...
+#10 28.87 Not creating home directory `/var/lib/nfs'.
+#10 28.93 invoke-rc.d: could not determine current runlevel
+#10 28.95 invoke-rc.d: policy-rc.d denied execution of start.
+#10 29.20 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#10 29.25 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#10 29.28 Updating certificates in /etc/ssl/certs...
+#10 ...
+
+#17 [build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'";     export GOFLAGS="-mod=mod -toolexec=antithesis-go-toolexec -tags=codes";     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash
+#17 29.74 go: upgraded go 1.23.6 => 1.24.0
+#17 29.74 go: added toolchain go1.24.13
+#17 29.74 go: added github.com/antithesishq/antithesis-sdk-go v0.9.0
+#17 29.74 go: upgraded golang.org/x/crypto v0.28.0 => v0.48.0
+#17 29.74 go: upgraded golang.org/x/mod v0.21.0 => v0.33.0
+#17 29.74 go: upgraded golang.org/x/net v0.30.0 => v0.50.0
+#17 29.74 go: upgraded golang.org/x/sync v0.8.0 => v0.19.0
+#17 29.74 go: upgraded golang.org/x/sys v0.26.0 => v0.41.0
+#17 29.74 go: upgraded golang.org/x/term v0.25.0 => v0.40.0
+#17 29.74 go: upgraded golang.org/x/text v0.19.0 => v0.34.0
+#17 29.74 go: upgraded golang.org/x/tools v0.26.0 => v0.42.0
+#17 ...
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#10 30.88 0 added, 0 removed; done.
+#10 30.88 Running hooks in /etc/ca-certificates/update.d...
+#10 30.88 done.
+#10 DONE 33.1s
+
+#17 [build 8/9] RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod     set -e;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     git diff --stat;     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'";     export GOFLAGS="-mod=mod -toolexec=antithesis-go-toolexec -tags=codes";     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash
+#17 33.07  go.mod | 21 ++++++++++++---------
+#17 33.07  go.sum | 10 ++++++++++
+#17 33.07  2 files changed, 22 insertions(+), 9 deletions(-)
+#17 456.0 # github.com/pingcap/tidb/cmd/tidb-server
+#17 456.0 antithesis-go-toolexec: collected 404 symbol tables into /symbols
+#17 507.8 # github.com/pingcap/tidb/br/cmd/br
+#17 507.8 antithesis-go-toolexec: collected 410 symbol tables into /symbols
+#17 DONE 509.3s
+
+#18 [build 9/9] RUN set -e; for b in tidb-server br; do       n=$(go tool nm /out/$b | grep -c 'voidstarHandler).init_coverage'); echo "$b init_coverage symbols: $n"; [ "$n" -gt 0 ];     done; echo "symbol tables in /symbols: $(ls /symbols | wc -l)"; [ "$(ls /symbols | wc -l)" -gt 0 ];     /out/tidb-server -V
+#18 3.451 tidb-server init_coverage symbols: 4
+#18 6.301 br init_coverage symbols: 4
+#18 6.307 symbol tables in /symbols: 410
+#18 6.429 Release Version: v8.5.2
+#18 6.429 Edition: Community
+#18 6.429 Git Commit Hash: f43a13324440f92209e2a9f04c0bbe9cf763978d
+#18 6.429 Git Branch: HEAD
+#18 6.429 UTC Build Time: 2026-12-11 20:57:16
+#18 6.429 GoVersion: go1.24.13
+#18 6.429 Race Enabled: false
+#18 6.429 Check Table Before Drop: false
+#18 6.429 Store: unistore
+#18 DONE 6.6s
+
+#19 [stage-1 3/4] COPY --from=build /out/tidb-server /out/br /usr/local/bin/
+#19 DONE 1.8s
+
+#20 [stage-1 4/4] COPY --from=build /symbols/ /symbols/
+#20 DONE 0.3s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 48.7s done
+#21 exporting manifest sha256:2e2a217305ca5be397d267b88467c92bde7009dab9d7f7b08c67a3a1eb9a538e
+#21 exporting manifest sha256:2e2a217305ca5be397d267b88467c92bde7009dab9d7f7b08c67a3a1eb9a538e 0.0s done
+#21 exporting config sha256:4131e6fc93fc8c26e62cb3cc52451327bcde696533bc3153cb3b16793ffc81c3 0.0s done
+#21 exporting attestation manifest sha256:94ef1b3f264d944391bbb25a9b3768f23c1d87adf7ba0b16b3eb159d1c86f6f6 0.1s done
+#21 exporting manifest list sha256:c6cbc93b50a70d8ec4124b93ad273d6cea238e46a8c6045b2881d4d78cb8bc1d
+#21 exporting manifest list sha256:c6cbc93b50a70d8ec4124b93ad273d6cea238e46a8c6045b2881d4d78cb8bc1d 0.0s done
+#21 naming to docker.io/library/linkedin-tidb-tidb:f43a1332 done
+#21 unpacking to docker.io/library/linkedin-tidb-tidb:f43a1332
+#21 unpacking to docker.io/library/linkedin-tidb-tidb:f43a1332 11.9s done
+#21 DONE 60.9s
+BUILD_EXIT=0 DURATION_S=592
+/dev/vda        158G   76G   74G  51% /

@@ -1,0 +1,28 @@
+# Local-loop only: a Go coverage build (go build -cover) of tidb-server or pd-server at the
+# pinned ref, layered over the workload's node/SUT image so everything else is identical.
+# The main package is added to -coverpkg: without it the coverage runtime is not linked.
+# Coverage counters go to $GOCOVERDIR when the server exits cleanly (docker compose stop).
+ARG TOOLCHAIN_IMAGE=golang:1.25.12-bookworm
+ARG BASE_IMAGE
+FROM ${TOOLCHAIN_IMAGE} AS build
+ARG SUT_REPO
+ARG SUT_REF
+ARG PKG
+ARG CMD
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential \
+ && rm -rf /var/lib/apt/lists/*
+RUN git clone --filter=blob:none "${SUT_REPO}" /src && git -C /src checkout --detach "${SUT_REF}"
+COPY patches/ /patches/
+RUN set -e; if ls /patches/common/*.patch >/dev/null 2>&1; then \
+      for p in /patches/common/*.patch; do git -C /src apply --whitespace=nowarn "$p"; done; fi
+WORKDIR /src
+ENV GOTOOLCHAIN=local CGO_ENABLED=1
+RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod --mount=type=cache,id=go-build-cover,target=/root/.cache/go-build \
+    echo "coverpkg ${PKG}/... matches $(go list -tags=codes,without_dashboard "${PKG}/..." | wc -l) packages" \
+ && go build -tags=codes,without_dashboard -cover -coverpkg="${PKG}/...,${CMD}" -o /out/server "${CMD}" \
+ && if ! grep -q GOCOVERDIR /out/server; then echo "ERROR: /out/server has no coverage runtime" >&2; exit 1; fi
+
+FROM ${BASE_IMAGE}
+ARG BIN
+COPY --from=build /out/server /usr/local/bin/${BIN}
+RUN mkdir -p /gocover

@@ -1,0 +1,7 @@
+{
+  "description": "local check that a profile changes the mix: security rules only",
+  "weights": {"bank_transfer": 0, "kv_write": 0, "kv_read": 0, "ddl_dml": 0, "sec_access": 20, "sec_grant": 8, "sec_revoke": 8},
+  "probabilities": {"target.direct": 0.9},
+  "sizes": {"users": 4},
+  "bogus_key": 1
+}

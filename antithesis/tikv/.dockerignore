@@ -1,0 +1,5 @@
+# This image builds with context antithesis/ (see antithesis/.dockerignore, which applies).
+src/
+scratchbook/
+nfs-probe/
+**/target/
