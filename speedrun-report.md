@@ -20,8 +20,11 @@ the table unable to take a new column. Outside Antithesis, on a table without pa
 versions also accepted an `UPDATE` without writing it; Antithesis's own durability check does not
 cover that table. [Guarantee 2](#guarantee-2) (acknowledged commits survive) and
 [Guarantee 3](#guarantee-3) (snapshot isolation) held in every run. LinkedIn's NFS backup hang
-did not reproduce, with the kernel NFS client, `hard` and `soft` mounts, and cancelled backups
-([Known-bug check](#known-bug-check)).
+was reproduced: with backups on a `hard` NFS mount, a TiKV whose backup is cancelled while the NFS
+server is silent keeps its backup threads stuck and their memory held for as long as the server
+stays silent, and releases them once it answers. That is what a `hard` mount does, not a bug in
+TiKV: the problem is in how the backups are deployed and mounted, and the fix is a deployment
+change ([Known-bug check](#known-bug-check)).
 
 ## What we tested
 
@@ -229,7 +232,23 @@ memory despite the backup tasks being cancelled on the TiDB side". It breaks
 [Guarantee 4](#guarantee-4). There are no logs or ticket. The version tested for it is LinkedIn's
 own, v8.5.2 (TiDB [`f43a1332`][tidb-pre], TiKV [`a150e456`][tikv-pre], PD [`4cd009c4`][pd-pre]).
 
-**Not reproduced**, in three NFS setups and about 22 hours on v8.5.2:
+**Reproduced, and caused by the deployment, not by TiKV.** With TiKV's backup target on a
+`hard`-mounted NFS export, a backup cancelled while the NFS server is silent leaves TiKV's backup
+threads stuck and their memory held for as long as the server stays silent. That is LinkedIn's
+description, and we reproduced it on v8.5.2 outside Antithesis
+([the reproduction](#hard-mount-reproduction)). TiKV is doing what the mount tells it to: on a
+`hard` mount the kernel makes every NFS write wait, without a time limit and without a way to
+interrupt it, until the server answers. No program can cancel a thread inside such a write or take
+back its memory, and cancelling the backup in TiDB can't either. Once the server answered, TiKV
+released everything within 30 s.
+
+What the tests never found is a bug in TiKV itself: memory still held after the NFS server came
+back, or memory that grew with each retried backup. About 22 hours of Antithesis runs on v8.5.2,
+in three NFS setups, looked for one. So the problem is in the deployment: a production database
+writes its backups to a store that, when it stops answering, can stop TiKV threads for as long as
+it stays silent. [What to change](#nfs-deployment-advice) follows.
+
+The Antithesis runs, in three NFS setups:
 
 1. **User-space NFS client, TiKV data and backups on NFS (the first round).** Before LinkedIn
    placed the bug on the backup path, the tests aimed at the closest public match: TiKV read
@@ -276,18 +295,20 @@ own, v8.5.2 (TiDB [`f43a1332`][tidb-pre], TiKV [`a150e456`][tikv-pre], PD [`4cd0
    check held in both runs: TiKV released its backup memory, `br` controlled log backup, and a new
    backup completed.
 
-Outside Antithesis, with the same cluster on one machine and a `hard` mount, we paused the NFS
+<a id="hard-mount-reproduction"></a>
+**The reproduction.** Outside Antithesis, with the same cluster on one machine and a `hard` mount, we paused the NFS
 server during a full backup and kept it paused for 8.5 minutes, with backups cancelled
 ([log](antithesis/scratchbook/logs/local-backupnfs/prefix-hang-nfs-pause.txt),
 [driver log](antithesis/scratchbook/logs/local-backupnfs/prefix-hang-driver.log)). Every TiKV
 had backup threads stuck in NFS writes. The backup check failed after 300 s: tikv3's backup
 threads still held 4.4 MiB more than before the backups (here a region is at most 1.5 MiB). All
-of it had been released when we looked again, 30 s after the server answered. With a `soft`
+of it had been released when we looked again, 30 s after the server answered. The cancelled SQL
+`BACKUP` didn't return until then either, because TiDB writes to the same mount. With a `soft`
 mount, the memory had been released by 20 s into the pause, while the server was still paused
 ([log](antithesis/scratchbook/logs/local-backupnfs/soft-pause.txt)). So with a `hard` mount,
 TiKV does hang and hold memory after a cancelled backup, for as long as the NFS server doesn't
-answer. What the tests never saw is memory still held after the server answers again, or memory
-growing with each retried backup.
+answer. The amount here was small because the test cluster's regions and backup thread pool are
+small; with LinkedIn's region size and thread count, each stuck write holds more.
 
 A public bug also fits LinkedIn's description: in v8.5.2, log backup to an NFS `local://` target
 can wedge for good, and `br log pause` and `stop` then hang
@@ -298,7 +319,27 @@ runs had log backup running on NFS. After faults stopped, the check required
 time. That bug's reproduction used one log-backup thread; these runs used two
 ([tuning table](#environment)).
 
-Three facts about LinkedIn's setup would show how close this came to their incident:
+<a id="nfs-deployment-advice"></a>
+**What to change in the deployment.**
+- **Back up to object storage instead of NFS.** `br` and SQL `BACKUP` also write to
+  S3-compatible storage, Google Cloud Storage and Azure Blob Storage, over network calls rather
+  than kernel file writes, so a storage server that stops answering can't wedge TiKV threads
+  in the kernel.
+- **If backups stay on NFS, don't use a `hard` mount for them.** A `soft` mount with a timeout
+  makes a silent server fail the write with an error instead of waiting forever; locally, TiKV
+  then released its backup memory within 20 s. The cost, seen in [`4be6b542`][r-kb7]: after such
+  an error TiKV pauses log backup, so point-in-time recovery has a gap until an operator runs
+  `br log resume`. Alert on the log-backup task's state, and check that full backups completed.
+- **Upgrade to v8.5.5 or later.** v8.5.2 has a real TiKV bug that also fits the description
+  ([tikv#19238](https://github.com/tikv/tikv/issues/19238), above). Our runs didn't hit it, but
+  v8.5.2 is exposed to it.
+- **Keep TiKV's data directory off NFS**; PingCAP doesn't support it there. In the [data-path run](#known-bug-check),
+  a TiKV stuck in NFS I/O on a `hard` mount could not be killed or restarted.
+- **Plan for a silent NFS server.** On a `hard` mount, a TiKV in that state recovers only when
+  the NFS server answers again or its machine reboots; restarting TiKV doesn't help, since the
+  stuck process can't exit.
+
+Three facts about LinkedIn's setup would confirm this was their incident:
 - their NFS mount options;
 - whether the NFS server stayed unresponsive for long;
 - whether memory stayed held after it came back.
@@ -558,19 +599,19 @@ them. The second round's runs are all on v8.5.2 with the kernel NFS client
 | [`f7a315ca`][r-s2] | setup: NFS probe, third attempt | NFS probe only | 5 min | user-space NFS works; I/O blocks during network faults and resumes |
 | [`2d4b3f92`][r-s3] | setup: first run of the whole cluster | [v8.5.8](#builds) | ~10 min | setup completes, workload starts, no failures |
 | [`7259e77e`][r-it1] | test iteration: Guarantee 4 check | [v8.5.8](#builds) | 51 min | no failures |
-| [`320a2b42`][r-kb1] | old version, for the known bug: Guarantee 4 check | [v8.5.2](#builds) | 51 min | no failures; NFS hang not reproduced |
+| [`320a2b42`][r-kb1] | old version, for the known bug: Guarantee 4 check | [v8.5.2](#builds) | 51 min | no failures; recovered after every NFS stall |
 | [`165b47f0`][r-it2] | test iteration: adds the Guarantee 1 check | [v8.5.8](#builds) | 49 min | [`COUNT(*)` without SELECT](#count-star-skips-select-check), [dropped user logs in](#dropped-user-keeps-access-on-other-server) (Timeline A) |
-| [`48e9ba2f`][r-kb2] | old version, for the known bug: adds the Guarantee 1 check | [v8.5.2](#builds) | 49 min | [lost REVOKE](#concurrent-revokes-lose-one); NFS hang not reproduced |
+| [`48e9ba2f`][r-kb2] | old version, for the known bug: adds the Guarantee 1 check | [v8.5.2](#builds) | 49 min | [lost REVOKE](#concurrent-revokes-lose-one); recovered after every NFS stall |
 | [`589e9af3`][r-it3] | test iteration: all four checks | [v8.5.8](#builds) | 159 min | [`COUNT(*)` without SELECT](#count-star-skips-select-check), [dropped user logs in](#dropped-user-keeps-access-on-other-server) (Timeline B); Guarantees 2, 3, 4 held |
-| [`ccff66bf`][r-kb3] | old version, for the known bug: all four checks | [v8.5.2](#builds) | 257 min | [lost REVOKE](#concurrent-revokes-lose-one) (GRANT vs REVOKE, vtime 123.0, and a later branch of the same history at vtime 132.29); one dropped-user login sent about 10.2 s after the drop accepted during network faults, about 0.2 s past the 10 s window, not counted ([triage](antithesis/scratchbook/runs/triage-kb3-untriaged.md)); NFS hang not reproduced; Guarantees 2, 3, 4 held |
-| [`8677ac91`][r-kb4] | old version, for the known bug: read-heavy profile | [v8.5.2](#builds) | 160 min | NFS hang not reproduced; Guarantees 2, 3, 4 held |
+| [`ccff66bf`][r-kb3] | old version, for the known bug: all four checks | [v8.5.2](#builds) | 257 min | [lost REVOKE](#concurrent-revokes-lose-one) (GRANT vs REVOKE, vtime 123.0, and a later branch of the same history at vtime 132.29); one dropped-user login sent about 10.2 s after the drop accepted during network faults, about 0.2 s past the 10 s window, not counted ([triage](antithesis/scratchbook/runs/triage-kb3-untriaged.md)); recovered after every NFS stall; Guarantees 2, 3, 4 held |
+| [`8677ac91`][r-kb4] | old version, for the known bug: read-heavy profile | [v8.5.2](#builds) | 160 min | recovered after every NFS stall; Guarantees 2, 3, 4 held |
 | [`d0c6dcfd`][r-kn0] | setup: does the kernel NFS client mount TiKV data and backups? | [v8.5.2](#builds) | 10 min | kernel NFSv4.1 `hard` mounts work on every TiKV; no failures |
 | [`32dfb878`][r-kb5] | known bug: TiKV data on kernel NFS | [v8.5.2](#builds) | never started | a test-platform check failed before the run began; relaunched as `98cb6a8b` |
 | [`98cb6a8b`][r-kb5b] | known bug: TiKV data on kernel NFS | [v8.5.2](#builds) | 153 min | TiKV stuck in NFS writes; four stopped TiKVs never restarted, so recovery failed at vtime 635.92, caused by the test setup, not counted ([Known-bug check](#known-bug-check)); [lost REVOKE](#concurrent-revokes-lose-one) (vtime 44.93, and the same history at 62.49); cancelled to rebuild for the backup path |
 | [`b735afca`][r-bp1] | setup: backups only on kernel NFS | [v8.5.2](#builds) | never started | a test-platform check failed before the run began; relaunched as `ac9130e1` |
 | [`ac9130e1`][r-bp2] | setup: backups only on kernel NFS | [v8.5.2](#builds) | 10 min | cancelled backups and the backup check reached; no failures |
-| [`0a2bbb2f`][r-kb6] | known bug, backup path, `hard` mounts | [v8.5.2](#builds) | 312 min (full length) | backup hang not reproduced: every backup check held; [lost REVOKE](#concurrent-revokes-lose-one) (vtime 122.57, and the same history at 407.06); Guarantees 2, 3, 4 held |
-| [`4be6b542`][r-kb7] | known bug, backup path, `soft` and `softerr` mounts | [v8.5.2](#builds) | 312 min (full length) | backup hang not reproduced: every backup check held; [recovered table crashes every TiDB server](#recovered-table-crashes-every-tidb) (vtime 729.75; another branch at 347.33); the Guarantee 1 check failed in two histories, not yet diagnosed: a revoked privilege still allowed on another server 20 s after the `REVOKE` (vtime 143.02), and a login by a user's old name accepted on another server 51 s after `RENAME USER` (vtime 155.92); Guarantees 2 and 3 held |
+| [`0a2bbb2f`][r-kb6] | known bug, backup path, `hard` mounts | [v8.5.2](#builds) | 312 min (full length) | every backup check held, so no hang outlasted the NFS outage; [lost REVOKE](#concurrent-revokes-lose-one) (vtime 122.57, and the same history at 407.06); Guarantees 2, 3, 4 held |
+| [`4be6b542`][r-kb7] | known bug, backup path, `soft` and `softerr` mounts | [v8.5.2](#builds) | 312 min (full length) | every backup check held, so no hang outlasted the NFS outage; [recovered table crashes every TiDB server](#recovered-table-crashes-every-tidb) (vtime 729.75; another branch at 347.33); the Guarantee 1 check failed in two histories, not yet diagnosed: a revoked privilege still allowed on another server 20 s after the `REVOKE` (vtime 143.02), and a login by a user's old name accepted on another server 51 s after `RENAME USER` (vtime 155.92); Guarantees 2 and 3 held |
 
 ### Builds
 

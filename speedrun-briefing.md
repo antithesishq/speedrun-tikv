@@ -32,11 +32,18 @@ upstream fix is not in v8.5.8. On a table without partitions, the same steps sil
 is the most "Antithesis" of the set. One timeline needed a restart at the wrong moment, the other
 a partition from PD.
 
-The caveat not to forget: **LinkedIn's NFS backup hang, the thing they asked for, did not
-reproduce.** It was tried with the user-space client, then with the kernel client on `hard`
-mounts and on `soft` mounts, about 2,000 compute hours on the backup path alone. A local test
-shows TiKV does hang and hold memory after a cancelled backup while a `hard`-mounted NFS server
-stays silent (tikv3 held 4.4 MiB after 300 s). Nothing was held 30 s after the server answered.
+How to tell the NFS story: **LinkedIn's NFS backup hang, the thing they asked for, was
+reproduced, and it is a deployment problem, not a TiKV bug.** On a `hard` NFS mount, a backup
+cancelled while the server is silent leaves TiKV threads stuck in the kernel with their memory
+held, for as long as the server stays silent (locally, tikv3 still held 4.4 MiB after 300 s). It
+was all released within 30 s of the server answering. The fix is in LinkedIn's deployment: back up
+to object storage, or use a `soft` mount and watch for paused log backups, and upgrade past
+v8.5.4 for [tikv#19238](https://github.com/tikv/tikv/issues/19238)
+([what to change](speedrun-report.md#nfs-deployment-advice)). Two caveats when presenting it. The
+reproduction was outside Antithesis, a hand-paused NFS server on one machine. Inside Antithesis,
+about 2,000 compute hours on the backup path found no TiKV bug: no memory held after NFS came
+back. And LinkedIn hasn't confirmed their mount options, so "this was your incident" is a strong
+inference, not a fact.
 
 ## Sharing the report
 
@@ -395,13 +402,14 @@ run, `4be6b542`, completed on 2026-12-15.
 
 ## Open questions
 
-- **LinkedIn's NFS backup hang, still not reproduced.** Three facts would tell how close the
-  tests came: their mount options (`hard` or `soft`, `timeo`, `retrans`, NFS version), whether
-  the NFS server stayed unresponsive for long, and whether TiKV memory stayed high after it came
-  back. Locally, a `hard` mount holds the stuck threads and their memory for as long as the
-  server is silent, and releases them when it answers. If LinkedIn's server was down for a long
-  time, that may be the whole story, and the question becomes TiKV's lack of an I/O timeout on
-  backup writes.
+- **LinkedIn's NFS backup hang: reproduced as a deployment problem; confirm it with LinkedIn.**
+  Three facts would confirm it was their incident: their mount options (`hard` or `soft`,
+  `timeo`, `retrans`, NFS version), whether the NFS server stayed unresponsive for long, and
+  whether TiKV memory stayed high after it came back. If memory stayed high after NFS answered,
+  that is something the tests never saw, and would point to a TiKV bug after all (on v8.5.2,
+  [tikv#19238](https://github.com/tikv/tikv/issues/19238) is the first suspect). TiKV doing
+  backup writes with no time limit is a design choice that makes a `hard` mount dangerous; it
+  could be raised with PingCAP as a request, not as a bug.
 - Backup-path ideas not yet tried: much larger backups and regions (memory held per stuck
   write grows with region size), many retried backups while NFS stays silent, and NFS outages
   longer than a minute.

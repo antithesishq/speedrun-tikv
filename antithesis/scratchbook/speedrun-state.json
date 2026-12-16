@@ -716,7 +716,7 @@
     "moot": true,
     "_reproduced_values": "null | true | \"unclean\" | false | \"not run\"",
     "moot_reason": "must-have violations stand on current (count-star-skips-select-check, dropped-user-keeps-access-on-other-server)",
-    "note": "known-bug-5b reproduced a data-path NFS hang, not LinkedIn's backup-path bug (customer clarified 2026-12-14) | known-bug-6 (backup-path, 1000 compute hours, v8.5.2) did not reproduce. | known-bug-7 (soft/softerr backup mounts, 1000 ch, v8.5.2) did not reproduce either.",
+    "note": "known-bug-5b reproduced a data-path NFS hang, not LinkedIn's backup-path bug (customer clarified 2026-12-14) | known-bug-6 (backup-path, 1000 compute hours, v8.5.2) did not reproduce. | known-bug-7 (soft/softerr backup mounts, 1000 ch, v8.5.2) did not reproduce either. | 2026-12-16 reclassified with the user: LinkedIn's backup-path hang is reproduced outside Antithesis (local hard-mount NFS pause, tikv3 4.4 MiB held after 300 s, released within 30 s of NFS answering) and attributed to the deployment (hard-mounted NFS backup target), not a TiKV bug. No TiKV bug (memory held after NFS returns) found in Antithesis. 'reproduced' stays false for the Antithesis known-bug loop.",
     "run_ids": [
       "320a2b4255b5a888cff10e6d39778dbd-68-0",
       "48e9ba2fb7504b820a525feb9cf4ae14-68-0",
