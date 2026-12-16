@@ -1,0 +1,48 @@
+--------------
+INSERT INTO test.t VALUES (3,3,'c',3,3)
+--------------
+
+Query OK, 1 row affected (0.008 sec)
+
+--------------
+UPDATE test.t SET y=7 WHERE id=1
+--------------
+
+Query OK, 1 row affected (0.008 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+--------------
+SELECT * FROM test.t ORDER BY id
+--------------
+
++----+------+------+------+------+
+| id | a    | b    | c    | y    |
++----+------+------+------+------+
+|  1 |    1 | a    |    1 |    7 |
+|  2 |    2 | b    |    2 |    9 |
+|  3 |    3 | c    |    3 |    3 |
++----+------+------+------+------+
+3 rows in set (0.003 sec)
+
+--------------
+ADMIN CHECK TABLE test.t
+--------------
+
+Query OK, 0 rows affected (0.001 sec)
+
+--------------
+SELECT COLUMN_NAME, ORDINAL_POSITION FROM information_schema.columns WHERE table_schema='test' AND table_name='t'
+--------------
+
++-------------+------------------+
+| COLUMN_NAME | ORDINAL_POSITION |
++-------------+------------------+
+| id          |                1 |
+| a           |                2 |
+| b           |                3 |
+| c           |                4 |
+| y           |                5 |
++-------------+------------------+
+5 rows in set (0.001 sec)
+
+Bye

@@ -1,0 +1,522 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from tidb-ramdisk.Dockerfile
+#1 transferring dockerfile: 3.51kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/golang:1.24.13-bookworm
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#5 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/golang:1.24.13-bookworm
+#4 DONE 0.1s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 165B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       nfs-common fuse3 procps curl ca-certificates iproute2  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [build 1/4] FROM docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#10 resolve docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.0s done
+#10 DONE 0.0s
+
+#11 [build 2/4] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential  && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 518.52kB 0.0s done
+#7 DONE 0.0s
+
+#12 [build 3/4] COPY patches/ /patches/
+#12 DONE 0.1s
+
+#13 [build 4/4] RUN --mount=type=tmpfs,target=/src --mount=type=tmpfs,target=/ram     set -e; mkdir -p /ram/gomod /ram/gocache /ram/tmp /out;     git clone --filter=blob:none "https://github.com/pingcap/tidb" /src && git -C /src checkout --detach "f43a13324440f92209e2a9f04c0bbe9cf763978d";     if ls /patches/rcafix/*.patch >/dev/null 2>&1; then       for p in /patches/rcafix/*.patch; do echo "applying $p"; git -C /src apply --whitespace=nowarn "$p"; done;     fi;     cd /src; git status --short;     echo "$(git describe --tags --always)" > /out/.release-version; git rev-parse HEAD > /out/.git-hash;     cat /out/.release-version /out/.git-hash; go version;     go install github.com/antithesishq/antithesis-sdk-go/tools/antithesis-go-toolexec@v0.9.0;     go get github.com/antithesishq/antithesis-sdk-go@v0.9.0;     LDFLAGS="-X 'github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=$(cat /out/.release-version)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBBuildTS=$(date -u '+%Y-%m-%d %H:%M:%S')'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitHash=$(cat /out/.git-hash)'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBGitBranch=HEAD'       -X 'github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community'";     export GOFLAGS="-mod=mod -toolexec=antithesis-go-toolexec -tags=codes";     go build -ldflags "$LDFLAGS" -o /out/tidb-server ./cmd/tidb-server;     go build -ldflags "$LDFLAGS" -o /out/br ./br/cmd/br;     rm -f /out/.release-version /out/.git-hash;     for b in tidb-server br; do       n=$(go tool nm /out/$b | grep -c 'voidstarHandler).init_coverage'); echo "$b init_coverage symbols: $n"; [ "$n" -gt 0 ];     done; echo "symbol tables in /symbols: $(ls /symbols | wc -l)"; [ "$(ls /symbols | wc -l)" -gt 0 ];     /out/tidb-server -V
+#13 0.325 Cloning into '/src'...
+#13 13.49 Updating files:   0% (2/8082)Updating files:   1% (81/8082)Updating files:   2% (162/8082)Updating files:   3% (243/8082)Updating files:   4% (324/8082)Updating files:   5% (405/8082)Updating files:   6% (485/8082)Updating files:   7% (566/8082)Updating files:   8% (647/8082)Updating files:   9% (728/8082)Updating files:  10% (809/8082)Updating files:  11% (890/8082)Updating files:  12% (970/8082)Updating files:  13% (1051/8082)Updating files:  14% (1132/8082)Updating files:  15% (1213/8082)Updating files:  16% (1294/8082)Updating files:  17% (1374/8082)Updating files:  18% (1455/8082)Updating files:  19% (1536/8082)Updating files:  20% (1617/8082)Updating files:  21% (1698/8082)Updating files:  22% (1779/8082)Updating files:  23% (1859/8082)Updating files:  24% (1940/8082)Updating files:  25% (2021/8082)Updating files:  26% (2102/8082)Updating files:  27% (2183/8082)Updating files:  28% (2263/8082)Updating files:  29% (2344/8082)Updating files:  30% (2425/8082)Updating files:  31% (2506/8082)Updating files:  32% (2587/8082)Updating files:  33% (2668/8082)Updating files:  34% (2748/8082)Updating files:  35% (2829/8082)Updating files:  36% (2910/8082)Updating files:  37% (2991/8082)Updating files:  38% (3072/8082)Updating files:  39% (3152/8082)Updating files:  40% (3233/8082)Updating files:  41% (3314/8082)Updating files:  42% (3395/8082)Updating files:  43% (3476/8082)Updating files:  44% (3557/8082)Updating files:  45% (3637/8082)Updating files:  46% (3718/8082)Updating files:  47% (3799/8082)Updating files:  48% (3880/8082)Updating files:  49% (3961/8082)Updating files:  50% (4041/8082)Updating files:  51% (4122/8082)Updating files:  52% (4203/8082)Updating files:  53% (4284/8082)Updating files:  54% (4365/8082)Updating files:  55% (4446/8082)Updating files:  56% (4526/8082)Updating files:  56% (4590/8082)Updating files:  57% (4607/8082)Updating files:  58% (4688/8082)Updating files:  59% (4769/8082)Updating files:  60% (4850/8082)Updating files:  61% (4931/8082)Updating files:  62% (5011/8082)Updating files:  63% (5092/8082)Updating files:  64% (5173/8082)Updating files:  65% (5254/8082)Updating files:  66% (5335/8082)Updating files:  67% (5415/8082)Updating files:  68% (5496/8082)Updating files:  69% (5577/8082)Updating files:  70% (5658/8082)Updating files:  71% (5739/8082)Updating files:  72% (5820/8082)Updating files:  73% (5900/8082)Updating files:  74% (5981/8082)Updating files:  75% (6062/8082)Updating files:  76% (6143/8082)Updating files:  77% (6224/8082)Updating files:  78% (6304/8082)Updating files:  79% (6385/8082)Updating files:  80% (6466/8082)Updating files:  81% (6547/8082)Updating files:  82% (6628/8082)Updating files:  83% (6709/8082)Updating files:  84% (6789/8082)Updating files:  85% (6870/8082)Updating files:  86% (6951/8082)Updating files:  87% (7032/8082)Updating files:  88% (7113/8082)Updating files:  89% (7193/8082)Updating files:  90% (7274/8082)Updating files:  91% (7355/8082)Updating files:  92% (7436/8082)Updating files:  93% (7517/8082)Updating files:  94% (7598/8082)Updating files:  95% (7678/8082)Updating files:  96% (7759/8082)Updating files:  97% (7840/8082)Updating files:  98% (7921/8082)Updating files:  99% (8002/8082)Updating files: 100% (8082/8082)Updating files: 100% (8082/8082), done.
+#13 18.66 HEAD is now at f43a133244 ddl: get scatter variable from executor session context (#61331) (#61388)
+#13 18.66 applying /patches/rcafix/recovered-table-crashes-every-tidb.patch
+#13 18.78  M pkg/ddl/table.go
+#13 18.78 ?? pkg/ddl/recover_table_info_test.go
+#13 18.78 v8.5.2
+#13 18.78 f43a13324440f92209e2a9f04c0bbe9cf763978d
+#13 18.79 go version go1.24.13 linux/amd64
+#13 18.84 go: downloading github.com/antithesishq/antithesis-sdk-go v0.9.0
+#13 19.25 go: downloading golang.org/x/tools v0.42.0
+#13 19.26 go: downloading golang.org/x/mod v0.33.0
+#13 19.72 go: downloading golang.org/x/sync v0.19.0
+#13 31.45 go: downloading golang.org/x/crypto v0.48.0
+#13 31.45 go: downloading golang.org/x/sys v0.41.0
+#13 31.45 go: downloading golang.org/x/text v0.34.0
+#13 31.45 go: downloading golang.org/x/term v0.40.0
+#13 31.45 go: downloading golang.org/x/net v0.50.0
+#13 31.91 go: upgraded go 1.23.6 => 1.24.0
+#13 31.91 go: added toolchain go1.24.13
+#13 31.91 go: added github.com/antithesishq/antithesis-sdk-go v0.9.0
+#13 31.91 go: upgraded golang.org/x/crypto v0.28.0 => v0.48.0
+#13 31.91 go: upgraded golang.org/x/mod v0.21.0 => v0.33.0
+#13 31.91 go: upgraded golang.org/x/net v0.30.0 => v0.50.0
+#13 31.91 go: upgraded golang.org/x/sync v0.8.0 => v0.19.0
+#13 31.91 go: upgraded golang.org/x/sys v0.26.0 => v0.41.0
+#13 31.91 go: upgraded golang.org/x/term v0.25.0 => v0.40.0
+#13 31.91 go: upgraded golang.org/x/text v0.19.0 => v0.34.0
+#13 31.91 go: upgraded golang.org/x/tools v0.26.0 => v0.42.0
+#13 31.92 go: downloading github.com/opentracing/opentracing-go v1.2.0
+#13 31.92 go: downloading github.com/pingcap/failpoint v0.0.0-20240528011301-b51a646c7c86
+#13 31.92 go: downloading github.com/pingcap/log v1.1.1-0.20250514022801-14f3b4ca066e
+#13 31.93 go: downloading github.com/pingcap/errors v0.11.5-0.20241219054535-6b8c588c3122
+#13 31.95 go: downloading github.com/tikv/client-go/v2 v2.0.8-0.20250417032542-dfc632806f5f
+#13 31.95 go: downloading github.com/prometheus/client_golang v1.20.5
+#13 31.95 go: downloading go.uber.org/automaxprocs v1.6.0
+#13 31.95 go: downloading go.uber.org/zap v1.27.0
+#13 31.96 go: downloading github.com/pingcap/kvproto v0.0.0-20240924080114-4a3e17f5e62d
+#13 31.96 go: downloading github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c
+#13 31.97 go: downloading github.com/uber/jaeger-client-go v2.22.1+incompatible
+#13 31.97 go: downloading go.uber.org/atomic v1.11.0
+#13 32.02 go: downloading github.com/coocood/freecache v1.2.1
+#13 32.06 go: downloading github.com/pingcap/tipb v0.0.0-20241022082558-0607513e7fa4
+#13 32.06 go: downloading github.com/tikv/pd/client v0.0.0-20250213080903-727c2086a763
+#13 32.10 go: downloading github.com/google/uuid v1.6.0
+#13 32.11 go: downloading github.com/lestrrat-go/jwx/v2 v2.0.21
+#13 32.17 go: downloading go.etcd.io/etcd/client/v3 v3.5.12
+#13 32.20 go: downloading github.com/ngaut/pools v0.0.0-20180318154953-b7bc8c42aac7
+#13 32.21 go: downloading google.golang.org/grpc v1.63.2
+#13 32.22 go: downloading github.com/stretchr/testify v1.9.0
+#13 32.22 go: downloading github.com/pkg/errors v0.9.1
+#13 32.23 go: downloading github.com/otiai10/copy v1.2.0
+#13 32.23 go: downloading github.com/docker/go-units v0.5.0
+#13 32.23 go: downloading github.com/twmb/murmur3 v1.1.6
+#13 32.23 go: downloading golang.org/x/exp v0.0.0-20240909161429-701f63a606c0
+#13 32.23 go: downloading github.com/google/pprof v0.0.0-20241001023024-f4c0cfd0cf1d
+#13 32.23 go: downloading github.com/blacktear23/go-proxyprotocol v1.0.6
+#13 32.23 go: downloading github.com/gorilla/mux v1.8.1
+#13 32.23 go: downloading github.com/klauspost/compress v1.17.9
+#13 32.23 go: downloading github.com/pingcap/fn v1.0.0
+#13 32.24 go: downloading github.com/pingcap/sysutil v1.0.1-0.20240311050922-ae81ee01f3a5
+#13 32.24 go: downloading github.com/soheilhy/cmux v0.1.5
+#13 32.25 go: downloading github.com/tiancaiamao/appdash v0.0.0-20181126055449-889f96f722a2
+#13 32.25 go: downloading github.com/sourcegraph/appdash-data v0.0.0-20151005221446-73f23eafcf67
+#13 32.25 go: downloading github.com/shirou/gopsutil/v3 v3.24.5
+#13 32.25 go: downloading github.com/danjacques/gofslock v0.0.0-20191023191349-0a45f885bc37
+#13 32.26 go: downloading github.com/golang/protobuf v1.5.4
+#13 32.26 go: downloading github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
+#13 32.28 go: downloading github.com/dgraph-io/ristretto v0.1.1
+#13 32.29 go: downloading github.com/gogo/protobuf v1.3.2
+#13 32.31 go: downloading github.com/dolthub/swiss v0.2.1
+#13 32.34 go: downloading github.com/tiancaiamao/gp v0.0.0-20221230034425-4025bc8a4d4a
+#13 32.37 go: downloading github.com/coreos/go-semver v0.3.1
+#13 32.39 go: downloading github.com/spf13/pflag v1.0.5
+#13 32.39 go: downloading github.com/opentracing/basictracer-go v1.0.0
+#13 32.43 go: downloading github.com/bits-and-blooms/bitset v1.14.3
+#13 32.44 go: downloading github.com/prometheus/common v0.57.0
+#13 32.44 go: downloading github.com/sourcegraph/appdash v0.0.0-20190731080439-ebfcffb1b5c0
+#13 32.44 go: downloading github.com/prometheus/client_model v0.6.1
+#13 32.45 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#13 32.47 go: downloading go.uber.org/multierr v1.11.0
+#13 32.47 go: downloading github.com/uber/jaeger-lib v2.4.1+incompatible
+#13 32.47 go: downloading gopkg.in/natefinch/lumberjack.v2 v2.2.1
+#13 32.48 go: downloading github.com/beorn7/perks v1.0.1
+#13 32.49 go: downloading github.com/prometheus/procfs v0.15.1
+#13 32.49 go: downloading google.golang.org/protobuf v1.34.2
+#13 32.54 go: downloading github.com/json-iterator/go v1.1.12
+#13 32.57 go: downloading github.com/cloudfoundry/gosigar v1.3.6
+#13 32.59 go: downloading github.com/lestrrat-go/blackmagic v1.0.2
+#13 32.59 go: downloading github.com/lestrrat-go/httprc v1.0.5
+#13 32.59 go: downloading github.com/lestrrat-go/iter v1.0.2
+#13 32.60 go: downloading github.com/lestrrat-go/option v1.0.1
+#13 32.60 go: downloading github.com/google/btree v1.1.2
+#13 32.60 go: downloading github.com/YangKeao/ldap/v3 v3.4.5-0.20230421065457-369a3bab1117
+#13 32.61 go: downloading go.etcd.io/etcd/api/v3 v3.5.12
+#13 32.63 go: downloading go.etcd.io/etcd/client/pkg/v3 v3.5.12
+#13 32.63 go: downloading github.com/ngaut/sync2 v0.0.0-20141008032647-7a24ed77b2ef
+#13 32.63 go: downloading github.com/dgryski/go-farm v0.0.0-20240924180020-3414d57e47da
+#13 32.64 go: downloading gopkg.in/yaml.v2 v2.4.0
+#13 32.64 go: downloading github.com/go-sql-driver/mysql v1.7.1
+#13 32.65 go: downloading go.uber.org/mock v0.4.0
+#13 32.66 go: downloading github.com/influxdata/tdigest v0.0.1
+#13 32.67 go: downloading golang.org/x/time v0.7.0
+#13 32.67 go: downloading github.com/jellydator/ttlcache/v3 v3.0.1
+#13 32.68 go: downloading github.com/cznic/mathutil v0.0.0-20181122101859-297441e03548
+#13 32.68 go: downloading github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2
+#13 32.70 go: downloading github.com/qri-io/jsonschema v0.2.1
+#13 32.74 go: downloading github.com/dolthub/maphash v0.1.0
+#13 32.74 go: downloading github.com/wangjohn/quickselect v0.0.0-20161129230411-ed8402a42d5f
+#13 32.74 go: downloading github.com/golang/snappy v0.0.4
+#13 32.75 go: downloading cloud.google.com/go/storage v1.38.0
+#13 32.75 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azcore v1.12.0
+#13 32.75 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.6.0
+#13 32.75 go: downloading github.com/Azure/azure-sdk-for-go/sdk/storage/azblob v1.0.0
+#13 32.79 go: downloading github.com/aliyun/alibaba-cloud-sdk-go v1.61.1581
+#13 32.81 go: downloading cloud.google.com/go v0.112.1
+#13 32.82 go: downloading github.com/aws/aws-sdk-go v1.55.5
+#13 32.87 go: downloading github.com/go-resty/resty/v2 v2.11.0
+#13 32.92 go: downloading github.com/ks3sdklib/aws-sdk-go v1.2.9
+#13 32.95 go: downloading golang.org/x/oauth2 v0.23.0
+#13 32.98 go: downloading google.golang.org/api v0.169.0
+#13 49.04 go: downloading github.com/cockroachdb/pebble v1.1.4-0.20250120151818-5dd133a1e6fb
+#13 49.04 go: downloading github.com/jfcg/sorty/v2 v2.1.0
+#13 49.17 go: downloading github.com/carlmjohnson/flagext v0.21.0
+#13 49.17 go: downloading github.com/fatih/color v1.17.0
+#13 49.17 go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+#13 49.18 go: downloading github.com/spf13/cobra v1.8.1
+#13 49.18 go: downloading github.com/cheggaaa/pb/v3 v3.0.8
+#13 49.18 go: downloading github.com/spkg/bom v1.0.0
+#13 49.18 go: downloading github.com/xitongsys/parquet-go v1.6.3-0.20240520233950-75e935fc3e17
+#13 49.19 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#13 49.19 go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+#13 49.19 go: downloading github.com/modern-go/reflect2 v1.0.2
+#13 49.19 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20240515191416-fc5f0ca64291
+#13 49.20 go: downloading github.com/lestrrat-go/httpcc v1.0.1
+#13 49.20 go: downloading github.com/Azure/go-ntlmssp v0.0.0-20221128193559-754e69321358
+#13 49.21 go: downloading google.golang.org/genproto v0.0.0-20240227224415-6ceb2ff114de
+#13 49.21 go: downloading github.com/go-asn1-ber/asn1-ber v1.5.4
+#13 49.21 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20240318140521-94a12d6c2237
+#13 49.21 go: downloading github.com/coreos/go-systemd/v22 v22.5.0
+#13 49.22 go: downloading github.com/joho/sqltocsv v0.0.0-20210428211105-a6d6801d59df
+#13 49.22 go: downloading github.com/robfig/cron/v3 v3.0.1
+#13 49.22 go: downloading github.com/pingcap/goleveldb v0.0.0-20191226122134-f82aafb29989
+#13 49.29 go: downloading github.com/pingcap/badger v1.5.1-0.20241015064302-38533b6cbf8d
+#13 49.30 go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+#13 49.30 go: downloading github.com/tklauser/go-sysconf v0.3.12
+#13 49.30 go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+#13 49.30 go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+#13 49.31 go: downloading gopkg.in/yaml.v3 v3.0.1
+#13 49.31 go: downloading github.com/dustin/go-humanize v1.0.1
+#13 49.31 go: downloading github.com/golang/glog v1.2.4
+#13 49.32 go: downloading github.com/qri-io/jsonpointer v0.1.1
+#13 49.32 go: downloading github.com/Azure/azure-sdk-for-go/sdk/internal v1.9.0
+#13 49.33 go: downloading github.com/AzureAD/microsoft-authentication-library-for-go v1.2.2
+#13 49.35 go: downloading cloud.google.com/go/compute/metadata v0.3.0
+#13 49.37 go: downloading cloud.google.com/go/iam v1.1.6
+#13 49.38 go: downloading github.com/googleapis/gax-go/v2 v2.12.2
+#13 49.40 go: downloading go.opencensus.io v0.24.0
+#13 49.40 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.49.0
+#13 49.41 go: downloading github.com/jfcg/sixb v1.3.8
+#13 49.41 go: downloading github.com/jedib0t/go-pretty/v6 v6.2.2
+#13 49.42 go: downloading github.com/Masterminds/semver v1.5.0
+#13 49.42 go: downloading k8s.io/api v0.29.11
+#13 49.44 go: downloading github.com/emirpasic/gods v1.18.1
+#13 49.50 go: downloading github.com/mattn/go-colorable v0.1.13
+#13 49.50 go: downloading github.com/mattn/go-isatty v0.0.20
+#13 49.51 go: downloading github.com/VividCortex/ewma v1.2.0
+#13 49.51 go: downloading github.com/mattn/go-runewidth v0.0.16
+#13 49.51 go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+#13 49.52 go: downloading github.com/apache/thrift v0.16.0
+#13 49.52 go: downloading github.com/tklauser/numcpus v0.6.1
+#13 49.52 go: downloading github.com/kylelemons/godebug v1.1.0
+#13 49.52 go: downloading github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
+#13 49.52 go: downloading go.opentelemetry.io/otel v1.24.0
+#13 49.53 go: downloading go.opentelemetry.io/otel/trace v1.24.0
+#13 49.57 go: downloading github.com/google/s2a-go v0.1.7
+#13 49.62 go: downloading github.com/felixge/httpsnoop v1.0.4
+#13 49.63 go: downloading go.opentelemetry.io/otel/metric v1.24.0
+#13 49.70 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.2
+#13 49.70 go: downloading github.com/jmespath/go-jmespath v0.4.0
+#13 49.70 go: downloading github.com/apache/arrow/go/v12 v12.0.1
+#13 49.70 go: downloading github.com/goccy/go-reflect v1.2.0
+#13 49.72 go: downloading github.com/golang-jwt/jwt/v5 v5.2.1
+#13 49.72 go: downloading github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da
+#13 49.75 go: downloading github.com/rivo/uniseg v0.4.7
+#13 49.76 go: downloading go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.49.0
+#13 49.80 go: downloading github.com/go-logr/logr v1.4.1
+#13 49.82 go: downloading cloud.google.com/go/kms v1.15.7
+#13 49.84 go: downloading github.com/pierrec/lz4/v4 v4.1.15
+#13 49.84 go: downloading github.com/ncw/directio v1.0.5
+#13 49.84 go: downloading github.com/coocood/rtutil v0.0.0-20190304133409-c84515f646f2
+#13 49.84 go: downloading github.com/coocood/bbloom v0.0.0-20190830030839-58deb6228d64
+#13 49.85 go: downloading github.com/go-logr/stdr v1.2.2
+#13 49.85 go: downloading github.com/cockroachdb/errors v1.11.3
+#13 49.85 go: downloading github.com/DataDog/zstd v1.5.5
+#13 49.86 go: downloading github.com/cockroachdb/fifo v0.0.0-20240606204812-0bbfbd93a7ce
+#13 49.87 go: downloading github.com/cockroachdb/redact v1.1.5
+#13 49.88 go: downloading github.com/cockroachdb/tokenbucket v0.0.0-20230807174530-cc333fc44b06
+#13 49.89 go: downloading github.com/klauspost/cpuid v1.3.1
+#13 49.92 go: downloading github.com/getsentry/sentry-go v0.27.0
+#13 49.92 go: downloading github.com/cockroachdb/logtags v0.0.0-20230118201751-21c54148d20b
+#13 49.93 go: downloading github.com/kr/pretty v0.3.1
+#13 49.94 go: downloading github.com/rogpeppe/go-internal v1.12.0
+#13 49.94 go: downloading github.com/kr/text v0.2.0
+#13 49.96 go: downloading k8s.io/apimachinery v0.29.11
+#13 50.10 go: downloading k8s.io/klog/v2 v2.120.1
+#13 50.10 go: downloading sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd
+#13 50.10 go: downloading sigs.k8s.io/structured-merge-diff/v4 v4.4.1
+#13 50.10 go: downloading gopkg.in/inf.v0 v0.9.1
+#13 50.10 go: downloading github.com/google/gofuzz v1.2.0
+#13 50.10 go: downloading k8s.io/utils v0.0.0-20230726121419-3b25d923346b
+#13 50.18 go: downloading github.com/goccy/go-json v0.10.2
+#13 50.18 go: downloading golang.org/x/xerrors v0.0.0-20231012003039-104605ab7028
+#13 50.18 go: downloading github.com/google/flatbuffers v2.0.8+incompatible
+#13 50.18 go: downloading github.com/zeebo/xxh3 v1.0.2
+#13 50.18 go: downloading github.com/andybalholm/brotli v1.0.5
+#13 50.21 go: downloading github.com/klauspost/cpuid/v2 v2.0.9
+#13 250.5 # github.com/pingcap/tidb/cmd/tidb-server
+#13 250.5 antithesis-go-toolexec: collected 404 symbol tables into /symbols
+#13 251.3 go: downloading github.com/cheynewallace/tabby v1.1.1
+#13 281.8 # github.com/pingcap/tidb/br/cmd/br
+#13 281.8 antithesis-go-toolexec: collected 410 symbol tables into /symbols
+#13 283.8 tidb-server init_coverage symbols: 4
+#13 285.7 br init_coverage symbols: 4
+#13 285.7 symbol tables in /symbols: 410
+#13 285.8 Release Version: v8.5.2
+#13 285.8 Edition: Community
+#13 285.8 Git Commit Hash: f43a13324440f92209e2a9f04c0bbe9cf763978d
+#13 285.8 Git Branch: HEAD
+#13 285.8 UTC Build Time: 2026-12-15 18:10:34
+#13 285.8 GoVersion: go1.24.13
+#13 285.8 Race Enabled: false
+#13 285.8 Check Table Before Drop: false
+#13 285.8 Store: unistore
+#13 DONE 287.6s
+
+#14 [stage-1 3/4] COPY --from=build /out/tidb-server /out/br /usr/local/bin/
+#14 DONE 1.9s
+
+#15 [stage-1 4/4] COPY --from=build /symbols/ /symbols/
+#15 DONE 0.2s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 32.4s done
+#16 exporting manifest sha256:ed7b4ec05ef11cce7bdcc754d89a93bfbd391038e4f520bf5fcaf06c2010478c 0.0s done
+#16 exporting config sha256:8cbd6ed362ab86930997d7b738adcfcb5097e25ec26c7e064211dd73d5b07038 0.0s done
+#16 exporting attestation manifest sha256:4e93cda37c6eff6f7b712728b9e71040ef7f918ed7e445a08ee6e327f4b3f9fc 0.0s done
+#16 exporting manifest list sha256:df790264ca10bc7fe01250dc3789979118abe4effb2c5c9c9819071de8386867 0.0s done
+#16 naming to docker.io/library/linkedin-tidb-tidb:f43a1332-rcafix done
+#16 unpacking to docker.io/library/linkedin-tidb-tidb:f43a1332-rcafix
+#16 unpacking to docker.io/library/linkedin-tidb-tidb:f43a1332-rcafix 4.9s done
+#16 DONE 37.4s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.36kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/linkedin-tidb-tidb:f43a1332-rcafix
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [fusenfs 1/4] FROM docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+#6 resolve docker.io/library/debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/6] FROM docker.io/library/linkedin-tidb-tidb:f43a1332-rcafix@sha256:df790264ca10bc7fe01250dc3789979118abe4effb2c5c9c9819071de8386867
+#7 resolve docker.io/library/linkedin-tidb-tidb:f43a1332-rcafix@sha256:df790264ca10bc7fe01250dc3789979118abe4effb2c5c9c9819071de8386867 0.0s done
+#7 DONE 0.1s
+
+#8 [fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#8 DONE 0.3s
+
+#9 [stage-1 2/6] RUN if [ -n "f43a13324440f92209e2a9f04c0bbe9cf763978d" ] && [ "f43a13324440f92209e2a9f04c0bbe9cf763978d" != "f43a13324440f92209e2a9f04c0bbe9cf763978d" ]; then       echo "SUT_REF=f43a13324440f92209e2a9f04c0bbe9cf763978d but base image has SPEEDRUN_SUT_REF=f43a13324440f92209e2a9f04c0bbe9cf763978d" >&2; exit 1; fi
+#9 ...
+
+#10 [fusenfs 2/4] RUN apt-get update  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       build-essential autoconf automake libtool pkg-config libnfs-dev libfuse-dev ca-certificates  && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [fusenfs 3/4] ADD https://github.com/sahlberg/fuse-nfs/archive/6889a5b5a552521a0ba0b955950b635924ba3c29.tar.gz /src/fuse-nfs.tar.gz
+#11 CACHED
+
+#12 [fusenfs 4/4] RUN cd /src && tar xzf fuse-nfs.tar.gz && cd fuse-nfs-6889a5b5a552521a0ba0b955950b635924ba3c29  && ./setup.sh && ./configure --prefix=/usr/local && make -j"$(nproc)"  && install -m 0755 fuse/fuse-nfs /usr/local/bin/fuse-nfs
+#12 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 35B done
+#5 DONE 0.0s
+
+#9 [stage-1 2/6] RUN if [ -n "f43a13324440f92209e2a9f04c0bbe9cf763978d" ] && [ "f43a13324440f92209e2a9f04c0bbe9cf763978d" != "f43a13324440f92209e2a9f04c0bbe9cf763978d" ]; then       echo "SUT_REF=f43a13324440f92209e2a9f04c0bbe9cf763978d but base image has SPEEDRUN_SUT_REF=f43a13324440f92209e2a9f04c0bbe9cf763978d" >&2; exit 1; fi
+#9 DONE 1.8s
+
+#13 [stage-1 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libnfs13 libfuse2 nfs-common netbase netcat-openbsd jq default-mysql-client  && rm -rf /var/lib/apt/lists/* && mkdir -p /mnt/backup
+#13 0.576 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#13 0.592 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#13 0.592 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#13 0.682 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#13 0.794 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#13 0.880 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [393 kB]
+#13 2.087 Fetched 9432 kB in 2s (6159 kB/s)
+#13 2.087 Reading package lists...
+#13 2.882 Reading package lists...
+#13 3.705 Building dependency tree...
+#13 3.961 Reading state information...
+#13 4.289 nfs-common is already the newest version (1:2.6.2-4+deb12u1).
+#13 4.289 The following additional packages will be installed:
+#13 4.289   libconfig-inifiles-perl libedit2 libgdbm-compat4 libgdbm6 libjq1 libmariadb3
+#13 4.289   libncurses6 libonig5 libperl5.36 mariadb-client mariadb-client-core
+#13 4.289   mariadb-common mysql-common perl perl-modules-5.36
+#13 4.290 Suggested packages:
+#13 4.290   gdbm-l10n perl-doc libterm-readline-gnu-perl | libterm-readline-perl-perl
+#13 4.290   make libtap-harness-archive-perl
+#13 4.290 Recommended packages:
+#13 4.290   libgpm2 libdbd-mariadb-perl | libdbd-mysql-perl libdbi-perl
+#13 4.290   libterm-readkey-perl
+#13 4.434 The following NEW packages will be installed:
+#13 4.434   default-mysql-client jq libconfig-inifiles-perl libedit2 libfuse2
+#13 4.434   libgdbm-compat4 libgdbm6 libjq1 libmariadb3 libncurses6 libnfs13 libonig5
+#13 4.435   libperl5.36 mariadb-client mariadb-client-core mariadb-common mysql-common
+#13 4.436   netbase netcat-openbsd perl perl-modules-5.36
+#13 4.466 0 upgraded, 21 newly installed, 0 to remove and 16 not upgraded.
+#13 4.466 Need to get 12.3 MB of archives.
+#13 4.466 After this operation, 132 MB of additional disk space will be used.
+#13 4.466 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#13 4.490 Get:2 http://deb.debian.org/debian bookworm/main amd64 libgdbm6 amd64 1.23-3 [72.2 kB]
+#13 4.491 Get:3 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+#13 4.492 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+#13 4.525 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+#13 4.526 Get:6 http://deb.debian.org/debian bookworm/main amd64 netbase all 6.4 [12.8 kB]
+#13 4.527 Get:7 http://deb.debian.org/debian bookworm/main amd64 libconfig-inifiles-perl all 3.000003-2+deb12u1 [46.0 kB]
+#13 4.528 Get:8 http://deb.debian.org/debian bookworm/main amd64 mysql-common all 5.8+1.1.0 [6636 B]
+#13 4.530 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 mariadb-common all 1:10.11.19-0+deb12u1 [27.6 kB]
+#13 4.530 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libmariadb3 amd64 1:10.11.19-0+deb12u1 [180 kB]
+#13 4.530 Get:11 http://deb.debian.org/debian bookworm/main amd64 libedit2 amd64 3.1-20221030-2 [93.0 kB]
+#13 4.531 Get:12 http://deb.debian.org/debian bookworm/main amd64 libncurses6 amd64 6.4-4 [103 kB]
+#13 4.532 Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 mariadb-client-core amd64 1:10.11.19-0+deb12u1 [870 kB]
+#13 4.539 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 mariadb-client amd64 1:10.11.19-0+deb12u1 [2952 kB]
+#13 4.563 Get:15 http://deb.debian.org/debian bookworm/main amd64 default-mysql-client all 1.1.0 [2852 B]
+#13 4.563 Get:16 http://deb.debian.org/debian bookworm/main amd64 libonig5 amd64 6.9.8-1 [188 kB]
+#13 4.565 Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
+#13 4.566 Get:18 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
+#13 4.567 Get:19 http://deb.debian.org/debian bookworm/main amd64 libfuse2 amd64 2.9.9-6+b1 [119 kB]
+#13 4.573 Get:20 http://deb.debian.org/debian-security bookworm-security/main amd64 libnfs13 amd64 4.0.0-1+deb12u1 [98.5 kB]
+#13 4.575 Get:21 http://deb.debian.org/debian bookworm/main amd64 netcat-openbsd amd64 1.219-1 [41.5 kB]
+#13 4.787 debconf: delaying package configuration, since apt-utils is not installed
+#13 4.841 Fetched 12.3 MB in 0s (97.1 MB/s)
+#13 4.889 Selecting previously unselected package perl-modules-5.36.
+#13 4.889 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8195 files and directories currently installed.)
+#13 4.913 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#13 4.928 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#13 5.397 Selecting previously unselected package libgdbm6:amd64.
+#13 5.397 Preparing to unpack .../01-libgdbm6_1.23-3_amd64.deb ...
+#13 5.410 Unpacking libgdbm6:amd64 (1.23-3) ...
+#13 5.470 Selecting previously unselected package libgdbm-compat4:amd64.
+#13 5.470 Preparing to unpack .../02-libgdbm-compat4_1.23-3_amd64.deb ...
+#13 5.480 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+#13 5.629 Selecting previously unselected package libperl5.36:amd64.
+#13 5.629 Preparing to unpack .../03-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+#13 5.640 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#13 6.123 Selecting previously unselected package perl.
+#13 6.125 Preparing to unpack .../04-perl_5.36.0-7+deb12u4_amd64.deb ...
+#13 6.138 Unpacking perl (5.36.0-7+deb12u4) ...
+#13 6.220 Selecting previously unselected package netbase.
+#13 6.220 Preparing to unpack .../05-netbase_6.4_all.deb ...
+#13 6.226 Unpacking netbase (6.4) ...
+#13 6.272 Selecting previously unselected package libconfig-inifiles-perl.
+#13 6.272 Preparing to unpack .../06-libconfig-inifiles-perl_3.000003-2+deb12u1_all.deb ...
+#13 6.278 Unpacking libconfig-inifiles-perl (3.000003-2+deb12u1) ...
+#13 6.345 Selecting previously unselected package mysql-common.
+#13 6.345 Preparing to unpack .../07-mysql-common_5.8+1.1.0_all.deb ...
+#13 6.363 Unpacking mysql-common (5.8+1.1.0) ...
+#13 6.434 Selecting previously unselected package mariadb-common.
+#13 6.436 Preparing to unpack .../08-mariadb-common_1%3a10.11.19-0+deb12u1_all.deb ...
+#13 6.445 Unpacking mariadb-common (1:10.11.19-0+deb12u1) ...
+#13 6.505 Selecting previously unselected package libmariadb3:amd64.
+#13 6.506 Preparing to unpack .../09-libmariadb3_1%3a10.11.19-0+deb12u1_amd64.deb ...
+#13 6.511 Unpacking libmariadb3:amd64 (1:10.11.19-0+deb12u1) ...
+#13 6.585 Selecting previously unselected package libedit2:amd64.
+#13 6.585 Preparing to unpack .../10-libedit2_3.1-20221030-2_amd64.deb ...
+#13 6.595 Unpacking libedit2:amd64 (3.1-20221030-2) ...
+#13 6.702 Selecting previously unselected package libncurses6:amd64.
+#13 6.704 Preparing to unpack .../11-libncurses6_6.4-4_amd64.deb ...
+#13 6.710 Unpacking libncurses6:amd64 (6.4-4) ...
+#13 6.769 Selecting previously unselected package mariadb-client-core.
+#13 6.769 Preparing to unpack .../12-mariadb-client-core_1%3a10.11.19-0+deb12u1_amd64.deb ...
+#13 6.774 Unpacking mariadb-client-core (1:10.11.19-0+deb12u1) ...
+#13 7.035 Selecting previously unselected package mariadb-client.
+#13 7.038 Preparing to unpack .../13-mariadb-client_1%3a10.11.19-0+deb12u1_amd64.deb ...
+#13 7.048 Unpacking mariadb-client (1:10.11.19-0+deb12u1) ...
+#13 7.534 Selecting previously unselected package default-mysql-client.
+#13 7.534 Preparing to unpack .../14-default-mysql-client_1.1.0_all.deb ...
+#13 7.541 Unpacking default-mysql-client (1.1.0) ...
+#13 7.597 Selecting previously unselected package libonig5:amd64.
+#13 7.597 Preparing to unpack .../15-libonig5_6.9.8-1_amd64.deb ...
+#13 7.603 Unpacking libonig5:amd64 (6.9.8-1) ...
+#13 7.678 Selecting previously unselected package libjq1:amd64.
+#13 7.678 Preparing to unpack .../16-libjq1_1.6-2.1+deb12u3_amd64.deb ...
+#13 7.684 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) ...
+#13 7.746 Selecting previously unselected package jq.
+#13 7.746 Preparing to unpack .../17-jq_1.6-2.1+deb12u3_amd64.deb ...
+#13 7.768 Unpacking jq (1.6-2.1+deb12u3) ...
+#13 7.875 Selecting previously unselected package libfuse2:amd64.
+#13 7.878 Preparing to unpack .../18-libfuse2_2.9.9-6+b1_amd64.deb ...
+#13 7.890 Unpacking libfuse2:amd64 (2.9.9-6+b1) ...
+#13 7.962 Selecting previously unselected package libnfs13:amd64.
+#13 7.962 Preparing to unpack .../19-libnfs13_4.0.0-1+deb12u1_amd64.deb ...
+#13 7.968 Unpacking libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#13 8.074 Selecting previously unselected package netcat-openbsd.
+#13 8.077 Preparing to unpack .../20-netcat-openbsd_1.219-1_amd64.deb ...
+#13 8.093 Unpacking netcat-openbsd (1.219-1) ...
+#13 8.219 Setting up libconfig-inifiles-perl (3.000003-2+deb12u1) ...
+#13 8.244 Setting up mysql-common (5.8+1.1.0) ...
+#13 8.311 update-alternatives: using /etc/mysql/my.cnf.fallback to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+#13 8.323 Setting up libedit2:amd64 (3.1-20221030-2) ...
+#13 8.342 Setting up netcat-openbsd (1.219-1) ...
+#13 8.360 update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+#13 8.360 update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#13 8.360 update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#13 8.372 Setting up libnfs13:amd64 (4.0.0-1+deb12u1) ...
+#13 8.390 Setting up libfuse2:amd64 (2.9.9-6+b1) ...
+#13 8.409 Setting up mariadb-common (1:10.11.19-0+deb12u1) ...
+#13 8.431 update-alternatives: using /etc/mysql/mariadb.cnf to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+#13 8.444 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#13 8.462 Setting up libncurses6:amd64 (6.4-4) ...
+#13 8.481 Setting up libmariadb3:amd64 (1:10.11.19-0+deb12u1) ...
+#13 8.499 Setting up netbase (6.4) ...
+#13 8.546 Setting up libonig5:amd64 (6.9.8-1) ...
+#13 8.565 Setting up libgdbm6:amd64 (1.23-3) ...
+#13 8.584 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
+#13 8.602 Setting up mariadb-client-core (1:10.11.19-0+deb12u1) ...
+#13 8.621 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+#13 8.648 Setting up jq (1.6-2.1+deb12u3) ...
+#13 8.667 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#13 8.685 Setting up perl (5.36.0-7+deb12u4) ...
+#13 8.722 Setting up mariadb-client (1:10.11.19-0+deb12u1) ...
+#13 8.766 Setting up default-mysql-client (1.1.0) ...
+#13 8.787 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#13 DONE 9.2s
+
+#14 [stage-1 4/6] COPY --from=fusenfs /usr/local/bin/fuse-nfs /usr/local/bin/fuse-nfs
+#14 DONE 0.1s
+
+#15 [stage-1 5/6] COPY entrypoint.sh /usr/local/bin/tidb-node-entrypoint.sh
+#15 DONE 0.1s
+
+#16 [stage-1 6/6] RUN chmod 0755 /usr/local/bin/tidb-node-entrypoint.sh
+#16 DONE 0.3s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 6.4s done
+#17 exporting manifest sha256:277d571c50fa3d3ed41480497da69b57deeada98f796d9d78a86479a34f2e8d5 0.0s done
+#17 exporting config sha256:d785e455ea6d7a1c5cb6a8f3065fd6d44c6455c875b6139bd17275b43f87bc7c 0.0s done
+#17 exporting attestation manifest sha256:a240425eeb6fc530375cdb7c89b4d8516f0996279a47f26f3c7a8424284923ce 0.0s done
+#17 exporting manifest list sha256:de3d6f427408465053f7f3bab8b07bc194b72b0a46864375db9fb763f176caf6
+#17 exporting manifest list sha256:de3d6f427408465053f7f3bab8b07bc194b72b0a46864375db9fb763f176caf6 0.0s done
+#17 naming to docker.io/library/linkedin-tidb-tidb-node:f43a1332-rcafix done
+#17 unpacking to docker.io/library/linkedin-tidb-tidb-node:f43a1332-rcafix
+#17 unpacking to docker.io/library/linkedin-tidb-tidb-node:f43a1332-rcafix 1.5s done
+#17 DONE 8.1s
+BUILD_OK

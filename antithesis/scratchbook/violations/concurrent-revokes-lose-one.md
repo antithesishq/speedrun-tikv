@@ -25,3 +25,12 @@
 - Property: [../properties/revoked-access-denied.md](../properties/revoked-access-denied.md)
 - Patch: [../../fixes/concurrent-revokes-lose-one.patch](../../fixes/concurrent-revokes-lose-one.patch)
 - Adversarial review: [../adversarial/concurrent-revokes-lose-one.md](../adversarial/concurrent-revokes-lose-one.md)
+
+## Later occurrences (second round, v8.5.2)
+
+| Run | Moment | What happened | Log |
+|---|---|---|---|
+| `98cb6a8bae36f8b981e417107442e49d-68-8` | input_hash `-4199280867802843103`, vtime 44.93 | `REVOKE SELECT` from `wl_u4` on tidb3 at 37.03; tidb3's internal retry at 37.23 rewrites `Table_priv='Select,Grant,Create'`; SELECT allowed at 44.69 | [kb5b-timeline-45.txt](../logs/kb5b-timeline-45.txt) |
+| same run | input_hash `-939426607640306096`, vtime 62.49 | same history, seen through `SELECT COUNT(*)` on tidb2 | [kb5b-timeline-nocol.txt](../logs/kb5b-timeline-nocol.txt) |
+| `0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8` | input_hash `-7420128534032069689`, vtime 122.57 | `REVOKE SELECT` and `REVOKE INSERT` on `wl_u4` concurrently on tidb2 (116.48 / 116.52); the retry at 116.60 rewrote `Table_priv='Select'` | [kb6-timeline-122.txt](../logs/kb6-timeline-122.txt) |
+| same run | input_hash `385838966955009039`, vtime 407.06 | same lost REVOKE SELECT, seen through `COUNT(*)` on tidb3 | [kb6-timeline-407.txt](../logs/kb6-timeline-407.txt) |

@@ -1,0 +1,156 @@
+
+
+
+Try it with "python3 -m http.server 4444"
+
+===== tikv2
+pid=36
+VmRSS:	  766928 kB
+     16 S snap-generator- futex_do_wait
+      7 S impwkr-v1 futex_do_wait
+      4 S unified-read-po futex_do_wait
+      4 S snap-sender futex_do_wait
+      4 S sched-worker-pr futex_do_wait
+      4 S sched-worker-po futex_do_wait
+      4 S sched-worker-hi futex_do_wait
+      4 S cdcwkr futex_do_wait
+      3 S impwkr-v0 futex_do_wait
+      2 S tikv-server futex_do_wait
+      2 S rtkp do_epoll_wait
+      2 S resource-meteri futex_do_wait
+      2 S inc-scan futex_do_wait
+      2 S grpc_global_tim futex_do_wait
+      2 S archive-worker- futex_do_wait
+      1 updater) time updater hrtimer_nanosleep
+      1 S waiter-manager futex_do_wait
+      1 S tso-worker futex_do_wait
+      1 S tso futex_do_wait
+      1 S transport-stats futex_do_wait
+      1 S time-monitor hrtimer_nanosleep
+      1 S tikv-server unix_stream_read_generic
+      1 S steady-timer futex_do_wait
+      1 S status-server do_epoll_wait
+      1 S stats-monitor futex_do_wait
+-- open files on NFS
+      5 /data/db
+      1 /mnt/backup/log/1
+      1 /data/rocksdb.info
+      1 /data/raftdb.info
+      1 /data/raft-engine/N.rewrite
+      1 /data/raft-engine/N.raftlog
+      1 /data/raft-engine/LOCK
+      1 /data/db/titandb/MANIFEST-N
+      1 /data/db/titandb/LOCK
+      1 /data/db/titandb
+-- one D stack
+store-writer-0
+[<0>] folio_wait_bit_common+0x133/0x330
+[<0>] folio_wait_writeback+0x2b/0x80
+[<0>] __filemap_fdatawait_range+0x82/0xd0
+[<0>] file_write_and_wait_range+0x85/0xb0
+[<0>] nfs_file_fsync+0x9f/0x1b0 [nfs]
+[<0>] do_fsync+0x39/0x80
+[<0>] __x64_sys_fdatasync+0x16/0x20
+[<0>] do_syscall_64+0xd9/0x3f0
+[<0>] entry_SYSCALL_64_after_hwframe+0x77/0x7f
+===== tikv5
+pid=36
+VmRSS:	  765896 kB
+     16 S snap-generator- futex_do_wait
+      7 S impwkr-v1 futex_do_wait
+      4 S unified-read-po futex_do_wait
+      4 S snap-sender futex_do_wait
+      4 S sched-worker-pr futex_do_wait
+      4 S sched-worker-po futex_do_wait
+      4 S sched-worker-hi futex_do_wait
+      4 S cdcwkr futex_do_wait
+      3 S impwkr-v0 futex_do_wait
+      2 S tikv-server futex_do_wait
+      2 S rtkp do_epoll_wait
+      2 S resource-meteri futex_do_wait
+      2 S inc-scan futex_do_wait
+      2 S grpc_global_tim futex_do_wait
+      2 S archive-worker- futex_do_wait
+      1 updater) time updater hrtimer_nanosleep
+      1 S waiter-manager futex_do_wait
+      1 S tso-worker futex_do_wait
+      1 S tso futex_do_wait
+      1 S transport-stats futex_do_wait
+      1 S timer futex_do_wait
+      1 S time-monitor hrtimer_nanosleep
+      1 S tikv-server unix_stream_read_generic
+      1 S steady-timer futex_do_wait
+      1 S status-server do_epoll_wait
+-- open files on NFS
+      5 /data/db
+      1 /mnt/backup/log/1
+      1 /data/rocksdb.info
+      1 /data/raftdb.info
+      1 /data/raft-engine/N.rewrite
+      1 /data/raft-engine/N.raftlog
+      1 /data/raft-engine/LOCK
+      1 /data/db/titandb/MANIFEST-N
+      1 /data/db/titandb/LOCK
+      1 /data/db/titandb
+-- one D stack
+store-writer-0
+[<0>] folio_wait_bit_common+0x133/0x330
+[<0>] folio_wait_writeback+0x2b/0x80
+[<0>] __filemap_fdatawait_range+0x82/0xd0
+[<0>] file_write_and_wait_range+0x85/0xb0
+[<0>] nfs_file_fsync+0x9f/0x1b0 [nfs]
+[<0>] do_fsync+0x39/0x80
+[<0>] __x64_sys_fdatasync+0x16/0x20
+[<0>] do_syscall_64+0xd9/0x3f0
+[<0>] entry_SYSCALL_64_after_hwframe+0x77/0x7f
+===== tikv1
+pid=36
+VmRSS:	  781668 kB
+     16 S snap-generator- futex_do_wait
+      7 S impwkr-v1 futex_do_wait
+      4 S unified-read-po futex_do_wait
+      4 S snap-sender futex_do_wait
+      4 S sched-worker-pr futex_do_wait
+      4 S sched-worker-po futex_do_wait
+      4 S sched-worker-hi futex_do_wait
+      4 S cdcwkr futex_do_wait
+      3 S impwkr-v0 futex_do_wait
+      3 S grpc_global_tim futex_do_wait
+      2 S tikv-server futex_do_wait
+      2 S rtkp do_epoll_wait
+      2 S resource-meteri futex_do_wait
+      2 S inc-scan futex_do_wait
+      2 S archive-worker- futex_do_wait
+      1 updater) time updater hrtimer_nanosleep
+      1 S waiter-manager futex_do_wait
+      1 S tso-worker futex_do_wait
+      1 S tso futex_do_wait
+      1 S transport-stats futex_do_wait
+      1 S timer futex_do_wait
+      1 S time-monitor hrtimer_nanosleep
+      1 S tikv-server unix_stream_read_generic
+      1 S status-server do_epoll_wait
+      1 S stats-monitor futex_do_wait
+-- open files on NFS
+      5 /data/db
+      1 /mnt/backup/log/1
+      1 /data/rocksdb.info
+      1 /data/raftdb.info
+      1 /data/raft-engine/N.rewrite
+      1 /data/raft-engine/N.raftlog
+      1 /data/raft-engine/LOCK
+      1 /data/db/titandb/MANIFEST-N
+      1 /data/db/titandb/LOCK
+      1 /data/db/titandb
+-- one D stack
+store-writer-0
+[<0>] folio_wait_bit_common+0x133/0x330
+[<0>] folio_wait_writeback+0x2b/0x80
+[<0>] __filemap_fdatawait_range+0x82/0xd0
+[<0>] file_write_and_wait_range+0x85/0xb0
+[<0>] nfs_file_fsync+0x9f/0x1b0 [nfs]
+[<0>] do_fsync+0x39/0x80
+[<0>] __x64_sys_fdatasync+0x16/0x20
+[<0>] do_syscall_64+0xd9/0x3f0
+[<0>] entry_SYSCALL_64_after_hwframe+0x77/0x7f
+end moment: 8469815972344169946 44.02032263344154

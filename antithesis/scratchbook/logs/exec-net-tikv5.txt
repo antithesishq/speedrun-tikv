@@ -1,0 +1,43 @@
+
+
+
+
+mount.nfs4 pid=27
+[<0>] rpc_wait_bit_killable+0x11/0x60 [sunrpc]
+[<0>] __rpc_execute+0x11e/0x480 [sunrpc]
+[<0>] rpc_execute+0x12f/0x150 [sunrpc]
+[<0>] rpc_run_task+0x103/0x160 [sunrpc]
+[<0>] nfs4_call_sync_sequence+0x74/0xb0 [nfsv4]
+[<0>] _nfs4_proc_access+0x10a/0x1b0 [nfsv4]
+[<0>] nfs4_proc_access+0x6d/0x100 [nfsv4]
+[<0>] nfs_do_access+0xcc/0x290 [nfs]
+[<0>] nfs_permission+0x97/0x1a0 [nfs]
+[<0>] inode_permission+0xe7/0x190
+[<0>] link_path_walk+0x324/0x3d0
+[<0>] path_lookupat+0x68/0x180
+[<0>] filename_lookup+0xf4/0x200
+[<0>] vfs_path_lookup+0x4f/0x80
+[<0>] mount_subtree+0x88/0x130
+[<0>] do_nfs4_mount+0x326/0x450 [nfsv4]
+[<0>] nfs4_try_get_tree+0x48/0xc0 [nfsv4]
+[<0>] vfs_get_tree+0x29/0xe0
+[<0>] fc_mount+0x13/0x90
+[<0>] path_mount+0x347/0xbe0
+[<0>] __x64_sys_mount+0x121/0x150
+[<0>] do_syscall_64+0xd9/0x3f0
+[<0>] entry_SYSCALL_64_after_hwframe+0x77/0x7f
+== tcp to nfs:2049
+10.89.0.2       linkedin-tidb-nfs.dns.podman
+10.89.0.2       linkedin-tidb-nfs.dns.podman
+10.89.0.2       linkedin-tidb-nfs.dns.podman
+tcp-ok
+== sockets
+1500590A:02AB 0200590A:0801 01
+1500590A:B872 0200590A:0801 06
+1500590A:C954 0200590A:0801 04
+== nfsfs
+NV SERVER   PORT USE HOSTNAME
+v4 0a590002  801   1 linkedin-tidb-nfs
+NV SERVER   PORT DEV          FSID                              FSC
+v4 0a590002  801 0:120        98:98                             no 
+end moment: 6179299144005488699 670.342309637228

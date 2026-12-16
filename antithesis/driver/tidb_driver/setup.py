@@ -1,4 +1,5 @@
-"""Startup: wait for the cluster, run admin setup, start log backup.
+"""Startup: wait for the cluster, run admin setup, load bulk backup data, start log backup,
+measure TiKV's calm backup baseline.
 
 Nothing here draws from hegel: every timeline branches from a snapshot taken while the driver
 waits for /workload-active, so all randomness comes after setup.
@@ -7,6 +8,7 @@ waits for /workload-active, so all randomness comes after setup.
 from __future__ import annotations
 
 import os
+import random
 import subprocess
 import time
 
@@ -141,6 +143,7 @@ def schema_statements(ctx: Ctx) -> list[str]:
         "created_at DATETIME) TTL = created_at + INTERVAL 1 MINUTE TTL_JOB_INTERVAL = '1m'",
         "CREATE TABLE IF NOT EXISTS bkdb.items (id INT PRIMARY KEY, v BIGINT)",
         *recovery.SCHEMA,
+        *BULK_SCHEMA,
     ]
     for i, (name, t) in enumerate(m.ddl.items()):
         if i % 2 == 0:
@@ -174,18 +177,65 @@ def wait_haproxy(pool: Pool) -> None:
             time.sleep(1)
 
 
-def run_br(args: list[str], timeout: float) -> tuple[int, str]:
-    """Run the SUT's own br (published by tidb1 to /tools). Returns (rc, tail of output);
-    rc -1 means it timed out and was killed."""
+BULK_DB = "bkbulk"
+BULK_SCHEMA = [
+    f"CREATE DATABASE IF NOT EXISTS {BULK_DB}",
+    f"CREATE TABLE IF NOT EXISTS {BULK_DB}.blobs (id INT PRIMARY KEY, pad MEDIUMBLOB NOT NULL)",
+]
+"""Bulk data that every full backup includes (``sizes.bulk_mib``, default 1 MiB), so a backup runs
+long enough for an operator to cancel it while TiKV writes SST files to the NFS export. No rule
+writes it and restore never drops it."""
+BULK_ROW = 8192
+BULK_BATCH = 256
+
+
+def load_bulk(pool: Pool, mib: int) -> None:
+    """Fill bkbulk.blobs with ``mib`` MiB of incompressible rows (8 KiB each, seeded random bytes:
+    TiDB folds RANDOM_BYTES() to one value per statement, which compresses to nothing). Runs
+    before log backup starts, so the log backup doesn't carry it. INSERT IGNORE: a retried batch
+    is harmless."""
+    rows = mib * (1 << 20) // BULK_ROW
+    rng = random.Random(20261214)
+    w = Waiter(f"bulk data ({mib} MiB in {BULK_DB}.blobs)")
+    for base in range(0, rows, BULK_BATCH):
+        batch = [(i, rng.randbytes(BULK_ROW)) for i in range(base, min(rows, base + BULK_BATCH))]
+        sql = (f"INSERT IGNORE INTO {BULK_DB}.blobs (id, pad) VALUES "
+               + ", ".join(["(%s, %s)"] * len(batch)))
+        args = [x for r in batch for x in r]
+        while True:
+            try:
+                c = pool.connect("tidb1", read_timeout=ADMIN_TIMEOUT)
+                try:
+                    execute(c, sql, args)
+                finally:
+                    c.close()
+                break
+            except Exception as e:
+                cls, code = classify(e)
+                w.note(f"{cls}/{code}: {str(e)[:150]}")
+                time.sleep(1)
+    w.done()
+
+
+def run_br(args: list[str], timeout: float, tail: int = 600) -> tuple[int, str]:
+    """Run the SUT's own br (published by tidb1 to /tools). Returns (rc, last ``tail`` characters
+    of output); rc -1 means it timed out and was killed."""
     try:
         p = subprocess.run([BR, *args, "--pd", PD_ENDPOINTS, "--log-file", "/dev/null"],
                            capture_output=True, text=True, timeout=timeout)
         out = (p.stdout + p.stderr).strip()
-        return p.returncode, out[-600:]
+        return p.returncode, out[-tail:]
     except subprocess.TimeoutExpired:
         return -1, "timed out"
     except OSError as e:
         return -2, str(e)
+
+
+def start_br(args: list[str]) -> subprocess.Popen:
+    """Start the SUT's br without waiting (an operator's terminal: it can be interrupted with
+    Ctrl-C, i.e. SIGINT). Same arguments as run_br."""
+    return subprocess.Popen([BR, *args, "--pd", PD_ENDPOINTS, "--log-file", "/dev/null"],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
 def wait_br() -> None:
@@ -225,6 +275,11 @@ def run_setup(ctx: Ctx) -> None:
     # Guarantee 1's model starts from setup's acknowledged users and grants.
     ctx.priv.seed_held([k for u, st in ctx.m.users.items() if st.exists
                         for k in [("exists", u), *[("u", u, lv, p) for lv, p in st.privs]]])
+    load_bulk(ctx.pool, ctx.m.bulk_mib)
     wait_haproxy(ctx.pool)
     wait_br()
     start_log_backup(ctx)
+    # Calm per-TiKV baseline of the backup signals, before the first full backup and with log
+    # backup running (backup_release.py imports this module, hence the late import).
+    from . import backup_release
+    ctx.m.backup_baseline = backup_release.wait_baseline()

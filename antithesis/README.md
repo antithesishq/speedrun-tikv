@@ -56,7 +56,8 @@ concurrent state machine run forever; ~48 rules covering the surface in `scratch
   drop/modify column, partition add/drop/truncate/reorganize, views, ADMIN SHOW/CANCEL DDL JOBS,
   ADMIN CHECK TABLE, ANALYZE, SPLIT TABLE, with concurrent DML.
 - **Operator actions** (each with a cooldown): log backup start/pause/resume/status/stop (br),
-  full backup (SQL BACKUP or br) to `local:///mnt/backup`, RESTORE of `bkdb`, PD schedulers,
+  full backup (SQL BACKUP or br) to `local:///mnt/backup`, sometimes cancelled mid-flight (KILL QUERY /
+  KILL TIDB on the TiDB server, or Ctrl-C to br), RESTORE of `bkdb`, PD schedulers,
   PD config, region operators, PD leader resign/transfer, TiKV online config, TiDB rolling restart
   (`SHUTDOWN`), GC life time, KILL, cluster status.
 
@@ -69,7 +70,11 @@ dropped user's new login) must be refused, at once on the TiDB server that ran t
 after 10 s on the others. Guarantee 4 (recovery) is
 a quiescent check, the hegel invariant `recovery_check` (`tidb_driver/recovery.py`): with faults
 paused it retries a small transaction through HAProxy and asserts it commits within 300 s
-(paced by `cooldowns.recovery_check`). Guarantee 2 (acknowledged commits survive) is checked
+(paced by `cooldowns.recovery_check`). Its backup-path sibling, the invariant `backup_release_check`
+(`tidb_driver/backup_release.py`), cancels running backups with faults paused and asserts that
+every TiKV's backup threads and log-backup buffer return to their calm level within 300 s (TiKV
+status-port metrics), that `br log` status/pause/resume complete within 300 s, and that a new full
+backup completes within 600 s. Guarantee 2 (acknowledged commits survive) is checked
 against a write history of the kv table (`tidb_driver/kvhist.py`: every write is an event with a
 unique value, acked / maybe / in flight): every point or batch get in `kv_read` must return a
 write not overwritten before the read started, and the quiescent hegel invariant
@@ -125,6 +130,21 @@ still mounts the backup export with fuse-nfs.
 only `NFS_CLIENT: kernel` to tikv1-6 and tidb1-3. Same images and tags as the default configs.
 Use these once the tenant's guest kernel has NFS_FS, NFS_V4 and NFS_V4_1
 (`scratchbook/fault-needs.md`); today's guest kernel would fail them at startup.
+
+## Backup-NFS mode
+
+LinkedIn's bug is on the backup path (TiKV writing a backup to NFS, hanging when the NFS server
+stops answering, holding memory after the backup is cancelled on the TiDB side). The TiKV node
+entrypoint reads `NFS_DATA`: `nfs` (default) mounts `/export/tikv<k>` at `/data`; `local` keeps
+`/data` on the container's own disk, so NFS carries only the backup export at `/mnt/backup`.
+
+`scripts/render-backupnfs.sh` renders `config-backupnfs/` (from `config/`) and
+`config-prefix-backupnfs/` (from `config-prefix/`), adding `NFS_CLIENT: kernel` to tikv1-6 and
+tidb1-3, `NFS_DATA: local` to tikv1-6, and `SPEEDRUN_FOCUS: /focus/backup-nfs.json` to the
+driver (128 MiB of bulk data in every full backup, full backups often, cancelled half the time).
+Same images and tags as the source configs; launches need `custom.nfs.enable=true`. Guarantee 4's
+backup release check (`tidb_driver/backup_release.py`, property
+`scratchbook/properties/cancelled-backup-releases-tikv.md`) runs in every config.
 
 ## Known limits
 

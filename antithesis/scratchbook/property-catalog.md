@@ -95,3 +95,17 @@ One entry per guarantee in [guarantees.md](guarantees.md), in rank order. Analys
 **Open Questions:**
 
 - Whether "faults stopped" covers a TiKV that exited (panic on I/O error, or fail-fast on a disk hang in v8.5.8) and must be restarted: Antithesis does not restart crashed containers by itself; the harness decides. Resolved for process exits: `config/supervise.sh` restarts tikv/tidb/pd 15 s after any exit (TiUP systemd stand-in), inside the window.
+
+<a id="cancelled-backup-releases-tikv"></a>
+### cancelled-backup-releases-tikv — A cancelled backup releases TiKV
+
+| | |
+|---|---|
+| **Type** | Liveness |
+| **Property** | Once failures stop and running backups are cancelled, every TiKV's backup work ends and its backup memory returns to its pre-backup level within 300 s, br can still drive log backup within 300 s, and a new full backup to the NFS export completes within 600 s. |
+| **Invariant** | Quiescent check (`driver/tidb_driver/backup_release.py`, hegel invariant with `pause_faults`, paced by `cooldowns.backup_release_check`, runs only after a full backup started). Cancels the driver's running backups (KILL QUERY / SIGINT), runs `br log status` + pause/resume, scrapes every TiKV's status port: jemalloc per-thread alloc−dealloc of `bkwkr`+`backup-io` ≤ pre-backup reference + 1 MiB, log backup's `temp_file_memory_usage`+`heap_memory` ≤ baseline + 32 MiB; then SQL BACKUP through HAProxy. Three `Always`; lead-ups in `rules_ops.full_backup` (cancelled mid-flight per path, backup threads working at the cancel, backup memory rose) and in the check. Details: [properties/cancelled-backup-releases-tikv.md](properties/cancelled-backup-releases-tikv.md). |
+| **Antithesis Angle** | NFS server paused/throttled/partitioned while TiKV writes backup SSTs to a hard NFS mount; backups cancelled on the TiDB side (KILL) or br interrupted; repeated cancelled backups; log backup flushing to the same export. |
+| **Why It Matters** | LinkedIn's reported bug: "TiKV writes to an NFS mount and hangs when NFS servers don't respond, holding memory despite the backup tasks being cancelled on the TiDB side" ([inputs.md](inputs.md)). |
+| **Priority** | 4 (must-have, known-bug hunt) |
+| **Status** | `implemented` |
+| **Guarantee** | `guarantee-4` |

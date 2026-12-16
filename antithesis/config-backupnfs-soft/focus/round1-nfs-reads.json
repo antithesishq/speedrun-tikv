@@ -1,0 +1,9 @@
+{
+  "description": "steering round 1 (known-bug loop, user-directed): read-heavy load incl. follower/replica reads and more concurrency to fill TiKV's read pool while NFS stalls; log backup more often; recovery check every 60 s",
+  "weights": {"kv_read": 16, "bank_audit": 10, "kv_write": 10, "bank_transfer": 10, "large_txn": 2, "log_backup": 2,
+              "sec_create_user": 0.5, "sec_drop_user": 0.3, "sec_alter_user": 0.3, "sec_rename_user": 0.1, "sec_grant": 1, "sec_revoke": 1, "sec_role": 0.5, "sec_access": 2,
+              "ddl_create_table": 0.3, "ddl_drop_table": 0.1, "ddl_recover": 0.1, "ddl_column": 0.3, "ddl_partition": 0.2, "ddl_misc": 0.2, "ddl_dml": 1},
+  "probabilities": {"audit.replica_read": 0.7, "audit.stale": 0.15, "kv.batch": 0.5, "target.direct": 0.5},
+  "sizes": {"max_concurrency": 12},
+  "cooldowns": {"recovery_check": 60, "log_backup": 20}
+}

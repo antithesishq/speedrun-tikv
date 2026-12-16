@@ -1,0 +1,47 @@
+[   0.02s] version: ['Release Version: v8.5.2', 'Edition: Community', 'Git Commit Hash: f43a13324440f92209e2a9f04c0bbe9cf763978d']
+[   0.03s] tidb_enable_metadata_lock = 1
+[   0.03s] S1: CREATE TABLE test.t (id BIGINT PRIMARY KEY, a INT, b VARCHAR(64), c BIGINT, x INT)
+[   0.59s] S3: BEGIN; SELECT * FROM test.t
+[   0.59s] S3 sees: ((1, 1, 'a', 1, 1), (2, 2, 'b', 2, 2))
+[   0.59s] S1: ALTER TABLE test.t DROP COLUMN x (background)
+[   0.82s] drop column job 120 is in 'write only' (state )
+[   2.34s] stored columns now: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]
+[   2.35s] S2: DROP TABLE test.t (background)
+[   4.35s] --- ADMIN SHOW DDL JOBS (after DROP TABLE queued)
+    120 | test | t | drop column | write only | 2 | 116 | 0 | 2026-12-15 18:12:14.092000 | 2026-12-15 18:12:14.142000 | None | running | 
+    127 | test | t | drop table | public | 2 | 116 | 0 | 2026-12-15 18:12:15.892000 | None | None | queueing | 
+    117 | test | t | create table | public | 2 | 116 | 0 | 2026-12-15 18:12:13.542000 | 2026-12-15 18:12:13.542000 | 2026-12-15 18:12:13.642000 | synced | 
+[   4.35s] S3: COMMIT
+[   5.64s] S1: 'ALTER TABLE test.t DROP COLUMN x' returned ok after 5.03s
+[   6.39s] S2: 'DROP TABLE test.t' returned ok after 4.02s
+[   6.39s] --- ADMIN SHOW DDL JOBS (after both DDLs)
+    127 | test | t | drop table | none | 2 | 116 | 0 | 2026-12-15 18:12:15.892000 | 2026-12-15 18:12:18.642000 | 2026-12-15 18:12:18.993000 | synced | 
+    120 | test | t | drop column | none | 2 | 116 | 0 | 2026-12-15 18:12:14.092000 | 2026-12-15 18:12:14.142000 | 2026-12-15 18:12:18.242000 | synced | 
+    117 | test | t | create table | public | 2 | 116 | 0 | 2026-12-15 18:12:13.542000 | 2026-12-15 18:12:13.542000 | 2026-12-15 18:12:13.642000 | synced | 
+[   6.41s] S1: FLASHBACK TABLE test.t
+[   6.95s] FLASHBACK TABLE test.t ok after 0.55s
+[   6.95s] SHOW CREATE TABLE test.t:
+CREATE TABLE `t` (
+  `id` bigint NOT NULL,
+  `a` int DEFAULT NULL,
+  `b` varchar(64) DEFAULT NULL,
+  `c` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+[   6.96s] SELECT: ((1, 1, 'a', 1), (2, 2, 'b', 2))
+[   6.96s] stored columns (name, offset, state, id) via :10080/schema/test/t: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]
+[   6.96s] S1: ALTER TABLE test.t ADD COLUMN y INT DEFAULT 9
+[   7.54s] ADD COLUMN ok after 0.57s
+[  12.67s] probe 0: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  17.74s] probe 1: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  22.79s] probe 2: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  27.86s] probe 3: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  32.92s] probe 4: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  38.00s] probe 5: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  43.06s] probe 6: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  48.17s] probe 7: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  53.25s] probe 8: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  58.31s] probe 9: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  63.36s] probe 10: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  68.43s] probe 11: {1: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 2: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))", 3: "ok ((1, 1, 'a', 1, 9), (2, 2, 'b', 2, 9))"}
+[  68.46s] final inspection failed: (1105, 'runtime error: invalid memory address or nil pointer dereference')

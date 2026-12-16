@@ -1,0 +1,27 @@
+driver: mounted /export/backup at /mnt/backup
+Assertion output will be sent to: "/tmp/sdk.jsonl"
+
+focus: profile=/focus-local/backup-nfs-fast.json; applied: weights.full_backup=4.0, weights.log_backup=1.0, weights.restore_backup=0.3, probabilities.backup.cancel=0.6, probabilities.backup.sql=0.6, probabilities.log.stop=0.05, sizes.bulk_mib=128, cooldowns.full_backup=15.0, cooldowns.log_backup=45.0, cooldowns.backup_release_check=60.0, cooldowns.recovery_check=120.0
+focus: unknown keys: none
+setup: PD cluster (3 members, a leader): ready after 0s
+setup: 6 TiKV stores Up: ready after 0s
+setup: SQL on tidb1: ready after 0s
+setup: SQL on tidb2: ready after 0s
+setup: SQL on tidb3: ready after 0s
+setup: bulk data (128 MiB in bkbulk.blobs): ready after 69s
+setup: HAProxy routing to TiDB: ready after 0s
+setup: HAProxy routed to linkedin-tidb-tidb1
+setup: br published at /tools/br and backup export at /mnt/backup: ready after 0s
+setup: br log start: ready after 0s
+setup: TiKV backup baseline after 0s: tikv1 held=-2903432 io_threads=2 rss=845MiB, tikv2 held=-1742864 io_threads=2 rss=865MiB, tikv3 held=-1978640 io_threads=2 rss=841MiB, tikv4 held=-2570448 io_threads=2 rss=836MiB, tikv5 held=-1561048 io_threads=2 rss=838MiB, tikv6 held=-2542176 io_threads=2 rss=820MiB
+driver: setup complete; waiting for /workload-active
+driver: workload active
+driver: rules enabled: bank_transfer=10 bank_audit=4 kv_write=8 kv_read=6 kv_delete=1.5 large_txn=1 savepoint_txn=1 long_txn_begin=0.7 long_txn_finish=0.7 prepared_stmt=2 autoid_insert=2 sequence_next=0.5 fk_ops=0.7 ttl_insert=0.5 bkdb_write=1 sec_create_user=2 sec_drop_user=1 sec_alter_user=1 sec_rename_user=0.4 sec_grant=4 sec_revoke=4 sec_role=2 sec_access=7 sec_show_grants=0.7 sec_flush=0.3 ddl_create_table=1 ddl_drop_table=0.5 ddl_recover=0.3 ddl_index=1.5 ddl_column=1.2 ddl_partition=0.8 ddl_misc=0.6 ddl_dml=4 ddl_admin=0.6 analyze=0.3 split_table=0.4 log_backup=1 full_backup=4 restore_backup=0.3 pd_scheduler=0.6 pd_config=0.4 pd_operator=0.8 pd_leader=0.3 tikv_config=0.4 tidb_restart=0.15 gc_lifetime=0.2 kill_session=0.4 cluster_status=0.5
+recovery check 1: faults paused; assertions start (invariant calls so far 1)
+recovery check 1: committed=True after 0.0 s, 1 attempt(s); last error None
+durability check 1: faults paused; assertions start (invariant calls so far 1; stores not Up 0, restarted since last check 0)
+durability check 1: served ['haproxy', 'tidb1', 'tidb2', 'tidb3'] skipped []; violations 796; 0.2 s
+backup release check 1: faults paused; 3 backups started so far, 0 cancelled since last check, 1 cancelled now; above baseline: none; log backup memory low on 6/6
+backup release check 1: released=False after 2.6 s; still above baseline: none; log memory never low on none
+backup release check 1: br log control ok=False: {'state': 'running', 'cmds': [{'cmd': 'status', 'ok': False, 'tries': 1, 'at_s': 6.0}], 'ok': False}
+backup release check 1: new backup ok=True after 10.4 s, 1 attempt(s); last error None

@@ -1,0 +1,53 @@
+--------------
+UPDATE test.t SET z = 5 WHERE id = 1
+--------------
+
+Query OK, 0 rows affected (0.004 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+--------------
+SELECT * FROM test.t
+--------------
+
++----+------+------+------+------+
+| id | a    | b    | c    | z    |
++----+------+------+------+------+
+|  1 |    1 | a    |    1 | NULL |
++----+------+------+------+------+
+1 row in set (0.003 sec)
+
+--------------
+UPDATE test.t SET a = 6 WHERE id = 1
+--------------
+
+Query OK, 1 row affected (0.011 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+--------------
+SELECT * FROM test.t
+--------------
+
++----+------+------+------+------+
+| id | a    | b    | c    | z    |
++----+------+------+------+------+
+|  1 |    6 | a    |    1 | NULL |
++----+------+------+------+------+
+1 row in set (0.002 sec)
+
+--------------
+SELECT COLUMN_NAME, ORDINAL_POSITION FROM information_schema.columns WHERE table_schema='test' AND table_name='t'
+--------------
+
++-------------+------------------+
+| COLUMN_NAME | ORDINAL_POSITION |
++-------------+------------------+
+| id          |                1 |
+| a           |                2 |
+| b           |                3 |
+| c           |                4 |
+| x           |                5 |
+| z           |                6 |
++-------------+------------------+
+6 rows in set (0.002 sec)
+
+Bye

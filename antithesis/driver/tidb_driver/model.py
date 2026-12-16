@@ -107,6 +107,15 @@ class Model:
         self.backups: list[dict[str, Any]] = []     # completed backups of bkdb
         self.backup_seq = itertools.count(1)
         self.bkdb_restoring = False
+        self.bulk_mib = sz["bulk_mib"]             # MiB of bulk data in bkbulk (>= 1)
+        # cancelled backups and the backup release check (backup_release.py)
+        self.backup_cancels: list[dict[str, Any]] = []  # {n, via, server, kind, by, at, wall}
+        self.backup_running: dict[int, Any] = {}    # n -> rules_ops.RunningBackup
+        self.backups_started = 0
+        self.backup_check_active = False
+        self.backup_baseline: dict[str, dict[str, Any]] = {}  # TiKV host -> calm sample
+        # TiKV host -> sample just before the first full backup since the last release check
+        self.backup_reference: dict[str, dict[str, Any]] = {}
         # operator state
         self.log_backup = "stopped"                 # running | paused | stopped
         self.log_task_seq = itertools.count(1)

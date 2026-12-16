@@ -76,8 +76,9 @@
     {
       "fault_type": "kernel NFS client (NFS_FS/NFS_V4) in guest kernel",
       "needed_by": "known bug",
-      "available": false,
-      "user_told_at": "2026-12-11T20:42:37Z"
+      "available": true,
+      "user_told_at": "2026-12-11T20:42:37Z",
+      "available_note": "kernel NFS client enabled on the tenant 2026-12-14 (custom.nfs.enable=true)"
     }
   ],
   "recurring_warnings": [],
@@ -104,12 +105,13 @@
     "compute_hours": {
       "budget": 2500,
       "max": 5000,
-      "used": 2500,
+      "used": 5006,
       "extended": false,
       "extended_at": null,
       "must_have_broken_at": null,
       "steer_at": 1000,
-      "_steer_at": "0.4 x budget, set at P0 and whenever the budget changes; steering may start once spend reaches it (run-loop.md)"
+      "_steer_at": "0.4 x budget, set at P0 and whenever the budget changes; steering may start once spend reaches it (run-loop.md)",
+      "note": "after the 2,500 budget ran out (2026-12-12), the user directed the kernel-NFS and backup-path hunts (2026-12-14..16), ~2,500 more; total 5,006 exceeds the 5,000 max, at the user's direction"
     }
   },
   "phases": {
@@ -608,6 +610,102 @@
       "cancelled_at": "2026-12-12T04:59:55Z",
       "outcome": "~2.5 h on v8.5.2 (focus round1-nfs-reads): NFS hang not reproduced (no recovery check over 10 s)",
       "compute_hours": 512
+    },
+    {
+      "name": "kernelnfs-probe",
+      "run_id": "d0c6dcfda36f613f127b8efe9d011989-68-8",
+      "purpose": "confirm custom.nfs.enable gives a kernel NFS client; tikv/tidb nfs4 vers=4.1 hard mounts (v8.5.2)",
+      "config": "antithesis/config-prefix-kernelnfs",
+      "duration_min": 10,
+      "status": "completed",
+      "launched_at": "2026-12-14T17:51:40Z",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=d0c6dcfda36f613f127b8efe9d011989-68-8",
+      "launch_script": "logs/launch-kernelnfs-probe.sh",
+      "outcome": "setup ok; all tikv mounted /data and /mnt/backup as kernel nfs4 vers=4.1 hard (TiKV config.rs reports mount_fs nfs4); no Always failures; only unreached Sometimes (no faults, 10 min)",
+      "compute_hours": 8
+    },
+    {
+      "name": "known-bug-5",
+      "run_id": "32dfb878f9d057172d2bc858d1c6200b-68-8",
+      "purpose": "hunt LinkedIn's NFS stall on v8.5.2 with the kernel NFS client (nfs4 4.1 hard), full fault set incl. NFS server pause/throttle",
+      "config": "antithesis/config-prefix-kernelnfs",
+      "duration_min": 312,
+      "tier": "turbo",
+      "status": "incomplete",
+      "launched_at": "2026-12-14T18:22:42Z",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=32dfb878f9d057172d2bc858d1c6200b-68-8",
+      "launch_script": "logs/launch-known-bug-5.sh",
+      "compute_hours": 0,
+      "outcome": "never started: platform kernel determinism check eager_flush_tlb_func FAILED ('only 3 windows without a task switch') while building the NFS-enabled kernel 6.18.36 under QEMU without KVM; same kernel passed in kernelnfs-probe -> flaky platform check (logs/build-logs-known-bug-5.txt)"
+    },
+    {
+      "name": "known-bug-5b",
+      "run_id": "98cb6a8bae36f8b981e417107442e49d-68-8",
+      "purpose": "relaunch of known-bug-5 after platform kernel-check flake",
+      "config": "antithesis/config-prefix-kernelnfs",
+      "duration_min": 312,
+      "tier": "turbo",
+      "status": "cancelled",
+      "launched_at": "2026-12-14T18:33:35Z",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=98cb6a8bae36f8b981e417107442e49d-68-8",
+      "launch_script": "logs/launch-known-bug-5.sh",
+      "cancelled_at": "2026-12-14T21:07:50Z",
+      "outcome": "data-path NFS hang (store-writer fdatasync on NFS /data; TiKV unkillable, never restarted; Guarantee 4 FAIL vtime 635.92) - not LinkedIn's bug, which is on the backup path; lost REVOKE x2 (vtime 44.93, 62.49). runs/known-bug-5b-nfs-hang.md",
+      "compute_hours": 490,
+      "compute_hours_note": "estimated: started 18:34:32Z, cancelled 21:07:50Z (153 min turbo x 192/h)"
+    },
+    {
+      "name": "backupnfs-probe",
+      "id": "b735afca85dfd27e787ef450fae260e5-68-8",
+      "purpose": "10-min probe: backup-only kernel NFS, TiKV data local, v8.5.2 tikv a150e456-8f6ba93dfeb2, driver ed988cd54d2e",
+      "status": "incomplete",
+      "launched_at": "2026-12-14T22:48:12Z",
+      "compute_hours": 0,
+      "note": "platform kernel determinism check eager_flush_tlb_func failed (dropped IPI); never started",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=b735afca85dfd27e787ef450fae260e5-68-8",
+      "report_url_kind": "run page (tenant login)",
+      "run_id": "b735afca85dfd27e787ef450fae260e5-68-8"
+    },
+    {
+      "name": "backupnfs-probe-2",
+      "id": "ac9130e105b6c788dd47846f96c2f8ee-68-8",
+      "purpose": "relaunch of backupnfs-probe after platform kernel-check flake",
+      "status": "completed",
+      "compute_hours": 8,
+      "result": "all Always passed incl. 3 backup-release Always; backup cancels (KILL, SIGINT) reached; release check ran",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=ac9130e105b6c788dd47846f96c2f8ee-68-8",
+      "report_url_kind": "run page (tenant login)",
+      "run_id": "ac9130e105b6c788dd47846f96c2f8ee-68-8",
+      "images": "tikv-node:a150e456-8f6ba93dfeb2 tidb-node:f43a1332-40df446afb69 driver:ed988cd54d2e",
+      "duration_min": 10
+    },
+    {
+      "name": "known-bug-6",
+      "id": "0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8",
+      "purpose": "v8.5.2 hunt for LinkedIn backup-path NFS hang: backup-only kernel NFS, cancelled backups, release check; no TiKV termination; turbo 312 min",
+      "status": "completed",
+      "compute_hours": 1000,
+      "result": "LinkedIn backup-path hang NOT reproduced: all 3 backup-release Always passed (release within 300 s, br log control, new backup); cancels via KILL/SIGINT mid-flight reached, work-still-in-progress-after-faults reached. Only failures: concurrent-revokes-lose-one (vtime 122.57, 407.06) + platform log limit.",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8",
+      "report_url_kind": "run page (tenant login)",
+      "run_id": "0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "images": "tikv-node:a150e456-8f6ba93dfeb2 tidb-node:f43a1332-40df446afb69 driver:ed988cd54d2e config-prefix-backupnfs (hard)"
+    },
+    {
+      "name": "known-bug-7",
+      "id": "4be6b542ff257aeb3b72c0f4b136f702-68-8",
+      "purpose": "v8.5.2 hunt, backup mount soft (tikv1-3,tidb1-2) / softerr (tikv4-6,tidb3) timeo=20 retrans=2; else as known-bug-6. User-approved extra 1000 compute hours.",
+      "status": "completed",
+      "compute_hours": 1000,
+      "result": "Backup-path hang NOT reproduced with soft/softerr mounts: all 3 backup Always passed. New: recovered-table-crashes-every-tidb (22 failing recovery checks, all branches of one history, all after the TiDB panic; a 2nd branch panicked at 347.33). Guarantee 1 failed in two histories, not diagnosed (RENAME wl_u4->wl_u3 at 97.62 overlapped DROP USER IF EXISTS wl_u3 at 97.67 on tidb3, so a lost-REVOKE-style retry is possible, as is a missed privilege notice on tidb2): wl_u2 REVOKE on tidb1 122.48 still allowed on tidb3 at 143.02; wl_u4 RENAMEd away on tidb3 103.33 still allowed on tidb2 at 155.92-156.16 (tidb2 had PD/TSO timeouts from 107.7). logs/search-kb7-revoked.json Soft mounts: TiKV paused the log backup task after NFS EIO (tikv4 315.62, tikv6 366.46).",
+      "report_url": "https://honey-whale.antithesis.com/run?run_id=4be6b542ff257aeb3b72c0f4b136f702-68-8",
+      "report_url_kind": "run page (tenant login)",
+      "run_id": "4be6b542ff257aeb3b72c0f4b136f702-68-8",
+      "duration_min": 312,
+      "performance_tier": "turbo",
+      "images": "tikv-node:a150e456-7e2ddcf60b82 tidb-node:f43a1332-dc10985bb9e8 driver:ed988cd54d2e config-prefix-backupnfs-soft"
     }
   ],
   "control": {
@@ -618,13 +716,22 @@
     "moot": true,
     "_reproduced_values": "null | true | \"unclean\" | false | \"not run\"",
     "moot_reason": "must-have violations stand on current (count-star-skips-select-check, dropped-user-keeps-access-on-other-server)",
-    "note": "NFS hang not reproduced with fuse-nfs stand-in; kernel-NFS mode prepared for when the tenant enables the guest NFS client",
+    "note": "known-bug-5b reproduced a data-path NFS hang, not LinkedIn's backup-path bug (customer clarified 2026-12-14) | known-bug-6 (backup-path, 1000 compute hours, v8.5.2) did not reproduce. | known-bug-7 (soft/softerr backup mounts, 1000 ch, v8.5.2) did not reproduce either.",
     "run_ids": [
       "320a2b4255b5a888cff10e6d39778dbd-68-0",
       "48e9ba2fb7504b820a525feb9cf4ae14-68-0",
       "ccff66bf55afa85bcdde621647a5236f-68-0",
-      "8677ac9169d16f4e41cb3200b0c78ca7-68-0"
-    ]
+      "8677ac9169d16f4e41cb3200b0c78ca7-68-0",
+      "98cb6a8bae36f8b981e417107442e49d-68-8",
+      "0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8",
+      "4be6b542ff257aeb3b72c0f4b136f702-68-8"
+    ],
+    "evidence": "runs/known-bug-5b-nfs-hang.md",
+    "moment": {
+      "run": "98cb6a8bae36f8b981e417107442e49d-68-8",
+      "input_hash": "2264231029359804155",
+      "vtime": 635.92
+    }
   },
   "loop": {
     "build": 0,
@@ -718,6 +825,30 @@
           "input_hash": "4525126597529011099",
           "vtime": 132.29,
           "note": "later branch of the vtime 123 history"
+        },
+        {
+          "run": "98cb6a8bae36f8b981e417107442e49d-68-8",
+          "input_hash": "-4199280867802843103",
+          "vtime": 44.93,
+          "note": "wl_u4: REVOKE SELECT at 37.03 on tidb3; tidb3 internal [retrying] at 37.23 rewrites Table_priv='Select,Grant,Create'; SELECT allowed at 44.69 (logs/kb5b-timeline-45.txt)"
+        },
+        {
+          "run": "98cb6a8bae36f8b981e417107442e49d-68-8",
+          "input_hash": "-939426607640306096",
+          "vtime": 62.49,
+          "note": "same history as vtime 44.93: wl_u4 SELECT revived by tidb3 retry at 37.23; seen via SELECT COUNT(*) on tidb2 at 62.25 (logs/kb5b-timeline-nocol.txt)"
+        },
+        {
+          "run": "0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8",
+          "input_hash": "-7420128534032069689",
+          "vtime": 122.57,
+          "note": "REVOKE SELECT + REVOKE INSERT on wl_u4 concurrently on tidb2 (116.48/116.52); retry at 116.60 rewrote Table_priv='Select'; logs/kb6-timeline-122.txt"
+        },
+        {
+          "run": "0a2bbb2fd5f3b9fa8b5119ebfce2d795-68-8",
+          "input_hash": "385838966955009039",
+          "vtime": 407.06,
+          "note": "same lost REVOKE SELECT (116.31) seen via COUNT(*) on tidb3; logs/kb6-timeline-407.txt"
         }
       ],
       "adversarial": "stands",
@@ -760,11 +891,68 @@
       "fix_verify": "not run (budget)",
       "id": "dropped-user-keeps-access-on-other-server",
       "title": "A dropped user can still log in on another TiDB server"
+    },
+    {
+      "name": "nfs-data-stall-wedges-tikv",
+      "id": "nfs-data-stall-wedges-tikv",
+      "title": "TiKV stuck on its NFS data mount, cluster never recovers",
+      "guarantee": "guarantee-4",
+      "property": "recovers-after-faults",
+      "version": "v8.5.2",
+      "run": "98cb6a8bae36f8b981e417107442e49d-68-8",
+      "input_hash": "2264231029359804155",
+      "vtime": 635.92,
+      "file": "violations/nfs-data-stall-wedges-tikv.md",
+      "adversarial": "harness-caused",
+      "rca": "not done (harness-caused)",
+      "recorded_at": "2026-12-14T21:22:50Z",
+      "classification": "false-positive",
+      "adversarial_file": "adversarial/nfs-data-stall-wedges-tikv.md"
+    },
+    {
+      "name": "recovered-table-crashes-every-tidb",
+      "guarantee": "guarantee-4",
+      "run": "4be6b542ff257aeb3b72c0f4b136f702-68-8",
+      "input_hash": "4551410266669750032",
+      "vtime": 729.75,
+      "file": "violations/recovered-table-crashes-every-tidb.md",
+      "adversarial": "stands",
+      "rca": "rca/recovered-table-crashes-every-tidb.md",
+      "occurrences": [
+        {
+          "run": "4be6b542ff257aeb3b72c0f4b136f702-68-8",
+          "input_hash": "4551410266669750032",
+          "vtime": 729.75
+        },
+        {
+          "run": "4be6b542ff257aeb3b72c0f4b136f702-68-8",
+          "input_hash": "-7851429331765433291",
+          "vtime": 347.33,
+          "note": "second branch: all three TiDB panic at 347.33 (and 377.6); logs/search-kb7-panic-early.ndjson"
+        }
+      ],
+      "adversarial_file": "adversarial/recovered-table-crashes-every-tidb.md",
+      "known_upstream": "pingcap/tidb#68222 (stale table info on recover after queued drop); fix #68229 master only, not in release-8.5/v8.5.8 (per adversarial review; crash-loop on partitioned table is new info)",
+      "blind_hash": {
+        "rca": "35f77334a885d286275f5dfb38bd3aecd59dee13b8b857d8c9aa83e436593b76",
+        "patch": "78cd1f894eb0d540d09c31a3482c35d5cf6cb10b9560c81dec37b53caefc6677",
+        "at": "2026-12-15T18:05:20Z"
+      },
+      "patch": "antithesis/fixes/recovered-table-crashes-every-tidb.patch",
+      "repro": "repro/recovered-table-crashes-every-tidb.md: v8.5.2 crash reproduced locally (FLASHBACK+RECOVER); v8.5.8 no crash but ADD COLUMN cancelled forever; non-partitioned: INSERT nil-pointer error + UPDATE silently not applied on both versions; patched v8.5.2 fixed",
+      "fix_verify": "local only; Antithesis fix-verify not run (budget)",
+      "id": "recovered-table-crashes-every-tidb",
+      "title": "After FLASHBACK or RECOVER TABLE, adding a column can crash every TiDB server, on every restart",
+      "property": "recovers-after-faults",
+      "must_have": true,
+      "status": "confirmed",
+      "comparison": "partial",
+      "upstream": "pingcap/tidb#68222 (stale definition, no crash); fix #68229 master only"
     }
   ],
   "stop": {
     "code": null,
-    "reason": "budget reached (2,500 compute hours) with one must-have guarantee (Guarantee 1) broken, by three findings; loop ends per budget rules"
+    "reason": "budget reached (2,500 compute hours) with one must-have guarantee (Guarantee 1) broken, by three findings; loop ends per budget rules | Second round (2026-12-14..15, user-directed): kernel-NFS and backup-path hunts on v8.5.2; ended when the user-approved runs completed; summary rewritten 2026-12-16."
   },
   "_shapes": {
     "guarantee": {
@@ -884,8 +1072,34 @@
       "run": "ccff66bf55afa85bcdde621647a5236f-68-0",
       "input_hash": "-7454241920089560047",
       "vtime": 148.7,
-      "verdict": "not counted: 11.2 s vs 10 s window while tidb1-PD link clogged",
+      "verdict": "not counted: login sent ~10.2 s after the drop, ~0.2 s past the 10 s window, while the tidb1-PD link was clogged",
       "file": "runs/triage-kb3-untriaged.md"
+    },
+    {
+      "name": "revoke-all-keeps-table-privileges",
+      "note": "TiDB parses REVOKE ALL PRIVILEGES, GRANT OPTION FROM u as a global-level revoke only (pkg/parser/parser.y:14715 in v8.5.2), leaving db/table/column grants; MySQL docs say this syntax drops all levels. Driver model already assumes TiDB's behaviour. Check TiDB docs before calling it a finding.",
+      "seen_in": "98cb6a8b moment -939426607640306096"
+    }
+  ],
+  "unconfirmed": [
+    {
+      "name": "kb7-cross-server-privilege-delay",
+      "run": "4be6b542ff257aeb3b72c0f4b136f702-68-8",
+      "moments": [
+        {
+          "input_hash": "6293791870677580829",
+          "vtime": 143.02,
+          "what": "wl_u2 REVOKE SELECT on tidb1 at 122.48; SELECT COUNT(v) allowed on tidb3 20.3 s later"
+        },
+        {
+          "input_hash": "-8719797409193265489",
+          "vtime": 155.92,
+          "what": "RENAME USER wl_u4 TO wl_u3 started on tidb3 at 97.62 (ok at 103.33), overlapping DROP USER IF EXISTS wl_u3 at 97.67 (ok 102.32); login as wl_u4 allowed on tidb2 at 155.92"
+        }
+      ],
+      "doubt": "not diagnosed. Two explanations fit: the RENAME (97.62) and DROP USER IF EXISTS wl_u3 (97.67) overlapped on tidb3, the shape of the lost-REVOKE internal-retry race; or tidb2 missed the privilege notice (TSO timeouts from 107.7), the shape of dropped-user-keeps-access-on-other-server. wl_u2 case: no timeline saved.",
+      "evidence": "logs/search-kb7-revoked.json, logs/kb7-timeline-156-full.txt",
+      "adversarial": "not run"
     }
   ]
 }

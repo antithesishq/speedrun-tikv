@@ -2,6 +2,8 @@
 # TiDB node entrypoint: mount the NFS backup export, publish br, run tidb-server supervised.
 #   NODE_INDEX   k in 1..3 (hostname linkedin-tidb-tidb<k>)
 #   NFS_SERVER   NFS server host (default linkedin-tidb-nfs)
+#   NFS_MOUNT_OPTS  kernel client only: recovery options after vers=4.1,proto=tcp
+#                (default hard,timeo=600,retrans=2; e.g. soft,timeo=20,retrans=2 or softerr,...)
 #   NFS_CLIENT   fuse (default): fuse-nfs, NFSv3 over FUSE
 #                kernel: the guest kernel's NFS client, mount -t nfs4 -o vers=4.1,hard,...
 #                (needs NFS_FS/NFS_V4/NFS_V4_1 in the kernel; exits loudly if missing, never
@@ -12,6 +14,7 @@
 set -u
 NFS_SERVER=${NFS_SERVER:-linkedin-tidb-nfs}
 NFS_CLIENT=${NFS_CLIENT:-fuse}
+NFS_MOUNT_OPTS=${NFS_MOUNT_OPTS:-hard,timeo=600,retrans=2}
 k=${NODE_INDEX:?NODE_INDEX must be set}
 
 log() { echo "tidb-node[$k]: $*"; }
@@ -48,8 +51,8 @@ mount_nfs_kernel() {
   mkdir -p "$mnt"
   while :; do
     if grep -qs " $mnt nfs" /proc/self/mounts; then umount -l "$mnt" 2>/dev/null; fi
-    if out=$(mount -t nfs4 -o vers=4.1,hard,proto=tcp,timeo=600,retrans=2 "$NFS_SERVER:$exp" "$mnt" 2>&1); then
-      if grep -qs " $mnt nfs4" /proc/self/mounts; then log "mounted $exp at $mnt (kernel nfs4 vers=4.1 hard)"; return 0; fi
+    if out=$(mount -t nfs4 -o "vers=4.1,proto=tcp,$NFS_MOUNT_OPTS" "$NFS_SERVER:$exp" "$mnt" 2>&1); then
+      if grep -qs " $mnt nfs4" /proc/self/mounts; then log "mounted $exp at $mnt (kernel nfs4 vers=4.1 $NFS_MOUNT_OPTS): $(grep " $mnt nfs4" /proc/self/mounts)"; return 0; fi
     fi
     [ -n "$out" ] && echo "$out"
     case "$out" in

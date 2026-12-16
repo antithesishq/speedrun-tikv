@@ -1,6 +1,6 @@
 # TiKV node image: the pinned, instrumented TiKV image (antithesis/tikv/Dockerfile, unchanged)
 # plus fuse-nfs (user-space NFSv3 client over FUSE), nfs-common + netbase (mount.nfs4, kernel mode)
-# and the node entrypoint, which mounts the store's NFS export at /data and the backup export at
+# and the node entrypoint, which mounts the store's NFS export at /data (unless NFS_DATA=local) and the backup export at
 # /mnt/backup, then runs tikv-server under the supervisor (config/supervise.sh, mounted by compose).
 #
 # The SUT binary comes only from the base image, chosen by SUT_SHORT (the 8-char SUT ref):

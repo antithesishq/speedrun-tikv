@@ -39,3 +39,9 @@
 - Possibly related public hang, no NFS mention: https://www.github.com/tikv/tikv/issues/16941
 
 - 2026-12-12T04:40:53Z USER-DECISION: the user will enable the kernel NFS client on the tenant later; the NFS hang is to be hunted again in kernel-NFS mode once it is enabled.
+
+## Customer detail on the NFS bug (2026-12-14T19:31:56Z)
+
+> "No worries. The bug was on the backup path where TiKV writes to an NFS mount and hangs when NFS servers don't respond, holding memory despite the backup tasks being cancelled on the TiDB side"
+
+So: the NFS mount is the backup destination (BR `local://` storage on NFS), not the TiKV data dirs. Symptom: TiKV backup writers hang on an unresponsive NFS server and keep their memory after the backup is cancelled from the TiDB/BR side.

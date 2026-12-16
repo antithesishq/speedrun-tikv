@@ -5,36 +5,51 @@ run does, what the driver remembers, and every action and check it makes, with l
 in [antithesis/driver/](antithesis/driver/). The driver is Python, built on hegel (Antithesis's
 property-based test library), and talks to TiDB over the MySQL protocol.
 
+It describes driver `ed988cd54d2e`. The backup release check
+([`backup_release_check`](#backup_release_check)) and the cancellation of full backups
+([`full_backup`](#full_backup)) exist only in that driver, which ran in the backup-path runs; the
+earlier runs used driver `f66ab9d4e0b2` and earlier.
+
 ## How a test run goes
 
-1. **Startup, with no random choices.** The driver ([`main`](antithesis/driver/tidb_driver/main.py#L92),
-   [`run_setup`](antithesis/driver/tidb_driver/setup.py#L219)) waits for PD, for all six TiKV
+1. **Startup, with no random choices.** The driver ([`main`](antithesis/driver/tidb_driver/main.py#L97),
+   [`run_setup`](antithesis/driver/tidb_driver/setup.py#L269)) waits for PD, for all six TiKV
    stores, and for each of the three TiDB servers to answer SQL. It then runs the admin setup as
    root: schemas and tables (bank accounts, the key-value table, the `secdb` table that privilege
    tests target, the backup-and-restore database, the tables schema changes run on), the
    workload users and their first grants, the login HAProxy's health check uses, and the memory
-   limits (`SET GLOBAL`). It waits for HAProxy to route, waits for the `br` backup tool, and
-   starts one log backup (point-in-time recovery) task writing to the NFS backup export, as an
-   operator of a production cluster would. Then it reports that setup is done (`setup_complete`)
-   and waits until Antithesis starts the test proper.
+   limits (`SET GLOBAL`). It loads incompressible bulk data into `bkbulk.blobs`
+   ([`load_bulk`](antithesis/driver/tidb_driver/setup.py#L192); 1 MiB by default, 128 MiB in the
+   backup-path profile), which every full backup includes, so a backup runs long enough for an
+   operator to cancel it mid-flight. It waits for HAProxy to route, waits for the `br` backup
+   tool, and starts one log backup (point-in-time recovery) task writing to the NFS backup
+   export, as an operator of a production cluster would. Last, it scrapes every TiKV's metrics
+   for the calm baseline of its backup memory, before any full backup
+   ([`wait_baseline`](antithesis/driver/tidb_driver/backup_release.py#L140)), which the backup
+   release check compares against. Then it reports that setup is done (`setup_complete`) and
+   waits until Antithesis starts the test proper.
 2. **Rules under faults.** The driver runs 48 actions (rules) at random, several at once (6
    worker threads by default, 12 in the focused profile), while Antithesis injects faults:
    network partitions and delays, paused and slowed containers, killed and restarted servers,
    clock jumps. hegel picks which rule runs next, weighted by the rule's weight, and turns random
    subsets of rules off for stretches of a run (swarm testing). The first rule run is marked by
-   the `Reachable` assertion "the workload starts" ([main.py line 88](antithesis/driver/tidb_driver/main.py#L88)).
+   the `Reachable` assertion "the workload starts" ([main.py line 93](antithesis/driver/tidb_driver/main.py#L93)).
    A rule that raises a Python error is logged and the workload goes on
-   ([`_guarded`](antithesis/driver/tidb_driver/main.py#L47)). Many rules check a guarantee as
+   ([`_guarded`](antithesis/driver/tidb_driver/main.py#L49)). Many rules check a guarantee as
    they go: [`sec_access`](#sec_access) (Guarantee 1), [`kv_read`](#kv_read) (Guarantee 2),
    [`bank_transfer`](#bank_transfer) and [`bank_audit`](#bank_audit) (Guarantee 3).
-3. **Checks with faults paused.** Between rounds hegel samples two invariants that pause every
+3. **Checks with faults paused.** Between rounds hegel samples three invariants that pause every
    fault first and wait for the system to recover (quiescent checks):
    [`recovery_check`](#recovery_check) (Guarantee 4: a transaction commits through HAProxy within
-   300 s of faults stopping) and [`durability_check`](#durability_check) (Guarantee 2: every
-   acknowledged write reads back through every server). Each is paced by a cooldown, so it runs
-   again and again for as long as the timeline lasts.
+   300 s of faults stopping), [`durability_check`](#durability_check) (Guarantee 2: every
+   acknowledged write reads back through every server) and
+   [`backup_release_check`](#backup_release_check) (Guarantee 4, backup path: once running
+   backups are cancelled, TiKV's backup work ends and its memory is released, br can still
+   control log backup, and a new full backup completes). Each is paced by a cooldown, so it runs
+   again and again for as long as the timeline lasts; the backup release check runs only if a
+   full backup started since the last one.
 
-The rules are registered in a loop over four tables ([`build_machine`](antithesis/driver/tidb_driver/main.py#L63)),
+The rules are registered in a loop over four tables ([`build_machine`](antithesis/driver/tidb_driver/main.py#L65)),
 so each rule's entry below links to its function.
 
 ## The model
@@ -72,14 +87,23 @@ one JSON line to `driver-ops.jsonl` in the run's output.
   transactions hold locks on a hot key range that writers also touch; 6 users and 3 roles share
   one table, `secdb.data`, so GRANTs, REVOKEs and access checks on different servers overlap on
   the same grant rows.
+- **Backups** ([`model.py`](antithesis/driver/tidb_driver/model.py#L71)): the completed full
+  backups (the last three are kept), every full backup still running and how to cancel it, every
+  cancellation sent, the number of full backups started, and each TiKV's backup-memory baseline
+  (from setup) and pre-backup reference (sampled just before the first full backup since the
+  last backup release check).
 - **Randomness** comes only from hegel, through the test case each rule receives. Nothing is
   drawn before the test starts, so Antithesis can branch a timeline at any moment and replay it.
 
 The weights, probabilities, sizes and cooldowns can be changed without changing code, through a
-JSON profile ([FOCUS.md](antithesis/driver/FOCUS.md)). All runs used the defaults except one
-run on v8.5.2, which used the focused profile
+JSON profile ([FOCUS.md](antithesis/driver/FOCUS.md)). The runs on driver `f66ab9d4e0b2` and
+earlier used the defaults except one run on v8.5.2, which used the focused profile
 [`round1-nfs-reads.json`](antithesis/config/focus/round1-nfs-reads.json) (more reads, follower
-reads, 12 workers, the recovery check every 60 s) to look for LinkedIn's NFS hang.
+reads, 12 workers, the recovery check every 60 s) to look for LinkedIn's NFS hang. The
+backup-path runs (driver `ed988cd54d2e`) used the backup-path profile
+[`backup-nfs.json`](antithesis/config/focus/backup-nfs.json): 128 MiB of bulk data, full backups
+at weight 4 with a 20 s cooldown and cancelled half the time, log backup at weight 1, and the
+backup release check every 240 s.
 
 ## Clients
 
@@ -96,13 +120,13 @@ servers, PD, TiKV and the NFS server.
 | [Guarantee 1](speedrun-report.md#guarantee-1) (revoked access is denied) | [`sec_create_user`](#sec_create_user), [`sec_drop_user`](#sec_drop_user), [`sec_alter_user`](#sec_alter_user), [`sec_rename_user`](#sec_rename_user), [`sec_grant`](#sec_grant), [`sec_revoke`](#sec_revoke), [`sec_role`](#sec_role), [`sec_show_grants`](#sec_show_grants), [`sec_flush`](#sec_flush), [`tidb_restart`](#tidb_restart) | [`sec_access`](#sec_access) |
 | [Guarantee 2](speedrun-report.md#guarantee-2) (acknowledged commits survive) | [`kv_write`](#kv_write), [`kv_delete`](#kv_delete), [`savepoint_txn`](#savepoint_txn), [`long_txn_begin`](#long_txn_begin), [`long_txn_finish`](#long_txn_finish), [`prepared_stmt`](#prepared_stmt) | [`kv_read`](#kv_read), [`durability_check`](#durability_check) |
 | [Guarantee 3](speedrun-report.md#guarantee-3) (snapshot isolation holds) | [`bank_transfer`](#bank_transfer) | [`bank_transfer`](#bank_transfer) (re-read after debit), [`bank_audit`](#bank_audit) |
-| [Guarantee 4](speedrun-report.md#guarantee-4) (the cluster recovers after faults) | every rule, as load; the operator rules below change the cluster under it | [`recovery_check`](#recovery_check) |
-| Load and operator actions, no guarantee of their own | [`large_txn`](#large_txn), [`autoid_insert`](#autoid_insert), [`sequence_next`](#sequence_next), [`fk_ops`](#fk_ops), [`ttl_insert`](#ttl_insert), [`bkdb_write`](#bkdb_write), [`ddl_create_table`](#ddl_create_table), [`ddl_drop_table`](#ddl_drop_table), [`ddl_recover`](#ddl_recover), [`ddl_index`](#ddl_index), [`ddl_column`](#ddl_column), [`ddl_partition`](#ddl_partition), [`ddl_misc`](#ddl_misc), [`ddl_dml`](#ddl_dml), [`ddl_admin`](#ddl_admin), [`analyze`](#analyze), [`split_table`](#split_table), [`log_backup`](#log_backup), [`full_backup`](#full_backup), [`restore_backup`](#restore_backup), [`pd_scheduler`](#pd_scheduler), [`pd_config`](#pd_config), [`pd_operator`](#pd_operator), [`pd_leader`](#pd_leader), [`tikv_config`](#tikv_config), [`gc_lifetime`](#gc_lifetime), [`kill_session`](#kill_session), [`cluster_status`](#cluster_status) | their own `Sometimes` assertions, which show the situation was reached |
+| [Guarantee 4](speedrun-report.md#guarantee-4) (the cluster recovers after faults) | every rule, as load; the operator rules below change the cluster under it; [`full_backup`](#full_backup) (backups to the NFS export, some cancelled mid-flight) and [`log_backup`](#log_backup) for the backup path | [`recovery_check`](#recovery_check), [`backup_release_check`](#backup_release_check) |
+| Load and operator actions, no guarantee of their own | [`large_txn`](#large_txn), [`autoid_insert`](#autoid_insert), [`sequence_next`](#sequence_next), [`fk_ops`](#fk_ops), [`ttl_insert`](#ttl_insert), [`bkdb_write`](#bkdb_write), [`ddl_create_table`](#ddl_create_table), [`ddl_drop_table`](#ddl_drop_table), [`ddl_recover`](#ddl_recover), [`ddl_index`](#ddl_index), [`ddl_column`](#ddl_column), [`ddl_partition`](#ddl_partition), [`ddl_misc`](#ddl_misc), [`ddl_dml`](#ddl_dml), [`ddl_admin`](#ddl_admin), [`analyze`](#analyze), [`split_table`](#split_table), [`log_backup`](#log_backup), [`restore_backup`](#restore_backup), [`pd_scheduler`](#pd_scheduler), [`pd_config`](#pd_config), [`pd_operator`](#pd_operator), [`pd_leader`](#pd_leader), [`tikv_config`](#tikv_config), [`gc_lifetime`](#gc_lifetime), [`kill_session`](#kill_session), [`cluster_status`](#cluster_status) | their own `Sometimes` assertions, which show the situation was reached |
 
 # Every rule and invariant
 
 Each entry gives the rule's kind, its code, its default weight (and its weight in the focused
-profile, where that differs), the guarantees it checks, its doc comment, and every assertion in
+profile or the backup-path profile, where that differs), the guarantees it checks, its doc comment, and every assertion in
 it. A `Sometimes` or `Reachable` assertion marks a situation the tests must reach at least once;
 an `Always` assertion must hold every time. "—" in the Guarantee column means the assertion
 labels a situation and checks no guarantee.
@@ -574,7 +598,7 @@ An operator pre-splits a table's key range into regions (SPLIT TABLE ... BY / RE
 <a id="log_backup"></a>
 ### `log_backup`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 23](antithesis/driver/tidb_driver/rules_ops.py#L23) · **Weight:** 0.5 (focused profile: 2) · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 27](antithesis/driver/tidb_driver/rules_ops.py#L27) · **Weight:** 0.5 (focused profile: 2; backup-path profile: 1) · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator manages the log backup (PITR) task with br: pause and resume it, check its status, or (rarely) stop it and later start a new one, writing to the NFS backup export.
 
@@ -582,136 +606,142 @@ Runs on a background thread (br may block while NFS or PD is unreachable); one b
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| log backup was paused and then resumed | `Sometimes` | — | [61](antithesis/driver/tidb_driver/rules_ops.py#L61) |
-| a stopped log backup was started again | `Sometimes` | — | [62](antithesis/driver/tidb_driver/rules_ops.py#L62) |
-| a br log command failed | `Sometimes` | — | [63](antithesis/driver/tidb_driver/rules_ops.py#L63) |
+| log backup was paused and then resumed | `Sometimes` | — | [65](antithesis/driver/tidb_driver/rules_ops.py#L65) |
+| a stopped log backup was started again | `Sometimes` | — | [66](antithesis/driver/tidb_driver/rules_ops.py#L66) |
+| a br log command failed | `Sometimes` | — | [67](antithesis/driver/tidb_driver/rules_ops.py#L67) |
 
 <a id="full_backup"></a>
 ### `full_backup`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 68](antithesis/driver/tidb_driver/rules_ops.py#L68) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 131](antithesis/driver/tidb_driver/rules_ops.py#L131) · **Weight:** 0.4 (backup-path profile: 4) · **Checks:** [Guarantee 4](speedrun-report.md#guarantee-4) (lead-ups of the backup release check)
 
-The operator takes a full backup to the NFS backup export, with SQL (BACKUP DATABASE ... TO 'local:///mnt/backup/full/<n>' on a drawn TiDB server) or with the br CLI; it backs up bkdb (sometimes with kv and bank too). Old backups are deleted, keeping the last three.
+The operator takes a full backup to the NFS backup export, with SQL (BACKUP DATABASE ... TO 'local:///mnt/backup/full/<n>' on a drawn TiDB server) or with the br CLI; it backs up bkdb and the bulk data in bkbulk (sometimes with kv and bank too). Sometimes (`backup.cancel`, probability 0.2; 0.5 in the backup-path profile) the operator cancels it after a drawn delay (1 to 30 s): KILL QUERY or KILL TIDB <connection id> from a second session on the same TiDB server (cancelled on the TiDB side), or Ctrl-C (SIGINT) to br, then kill -9 if br is still there 60 s later. Cancelled and failed backups are deleted; of the completed ones the last three are kept. No backup starts while the backup release check runs.
+
+Paced by the `full_backup` cooldown (120 s; 20 s in the backup-path profile), on a background thread. Just before the backup it samples every TiKV's backup memory; the first such sample since the last backup release check is that check's pre-backup reference. When it cancels, it samples again right after the cancellation, to tell whether TiKV's backup threads were working at that moment. Each cancellation sent, with its server and time, is recorded for the backup release check and in `driver-ops.jsonl` (op `backup_cancel`).
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| a full backup to the NFS backup export completed | `Sometimes` | — | [120](antithesis/driver/tidb_driver/rules_ops.py#L120) |
-| a full backup failed | `Sometimes` | — | [121](antithesis/driver/tidb_driver/rules_ops.py#L121) |
+| a full backup to the NFS backup export completed | `Sometimes` | — | [263](antithesis/driver/tidb_driver/rules_ops.py#L263) |
+| a full backup failed | `Sometimes` | — | [264](antithesis/driver/tidb_driver/rules_ops.py#L264) |
+| a SQL BACKUP was cancelled mid-flight with KILL | `Sometimes` | [Guarantee 4](speedrun-report.md#guarantee-4) | [266](antithesis/driver/tidb_driver/rules_ops.py#L266) |
+| a br backup was cancelled mid-flight with SIGINT | `Sometimes` | [Guarantee 4](speedrun-report.md#guarantee-4) | [268](antithesis/driver/tidb_driver/rules_ops.py#L268) |
+| TiKV backup threads were working when a backup was cancelled | `Sometimes` | [Guarantee 4](speedrun-report.md#guarantee-4) | [271](antithesis/driver/tidb_driver/rules_ops.py#L271) |
+| TiKV backup memory rose during a backup | `Sometimes` | [Guarantee 4](speedrun-report.md#guarantee-4) | [273](antithesis/driver/tidb_driver/rules_ops.py#L273) |
 
 <a id="restore_backup"></a>
 ### `restore_backup`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 131](antithesis/driver/tidb_driver/rules_ops.py#L131) · **Weight:** 0.3 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 284](antithesis/driver/tidb_driver/rules_ops.py#L284) · **Weight:** 0.3 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator restores the bkdb database from its latest full backup: DROP DATABASE bkdb, then RESTORE DATABASE bkdb FROM the backup, on a drawn TiDB server.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| bkdb was restored from a full backup | `Sometimes` | — | [181](antithesis/driver/tidb_driver/rules_ops.py#L181) |
-| a restore failed | `Sometimes` | — | [182](antithesis/driver/tidb_driver/rules_ops.py#L182) |
+| bkdb was restored from a full backup | `Sometimes` | — | [334](antithesis/driver/tidb_driver/rules_ops.py#L334) |
+| a restore failed | `Sometimes` | — | [335](antithesis/driver/tidb_driver/rules_ops.py#L335) |
 
 <a id="pd_scheduler"></a>
 ### `pd_scheduler`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 194](antithesis/driver/tidb_driver/rules_ops.py#L194) · **Weight:** 0.6 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 347](antithesis/driver/tidb_driver/rules_ops.py#L347) · **Weight:** 0.6 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator changes PD scheduling with the HTTP API pd-ctl wraps: drain leaders off a store before maintenance (evict-leader-scheduler) and undo it, add or remove the shuffle schedulers, or pause a balance scheduler for a while.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| an evict-leader scheduler was added for a store | `Sometimes` | — | [245](antithesis/driver/tidb_driver/rules_ops.py#L245) |
-| a scheduler the operator added was removed | `Sometimes` | — | [246](antithesis/driver/tidb_driver/rules_ops.py#L246) |
-| a balance scheduler was paused | `Sometimes` | — | [247](antithesis/driver/tidb_driver/rules_ops.py#L247) |
+| an evict-leader scheduler was added for a store | `Sometimes` | — | [398](antithesis/driver/tidb_driver/rules_ops.py#L398) |
+| a scheduler the operator added was removed | `Sometimes` | — | [399](antithesis/driver/tidb_driver/rules_ops.py#L399) |
+| a balance scheduler was paused | `Sometimes` | — | [400](antithesis/driver/tidb_driver/rules_ops.py#L400) |
 
 <a id="pd_config"></a>
 ### `pd_config`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 254](antithesis/driver/tidb_driver/rules_ops.py#L254) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 407](antithesis/driver/tidb_driver/rules_ops.py#L407) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator changes PD schedule limits (leader/region schedule limits, merge thresholds; merge disabled with 0) and later sets them back to the tuned values.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| PD's schedule config was changed and later restored | `Sometimes` | — | [278](antithesis/driver/tidb_driver/rules_ops.py#L278) |
+| PD's schedule config was changed and later restored | `Sometimes` | — | [431](antithesis/driver/tidb_driver/rules_ops.py#L431) |
 
 <a id="pd_operator"></a>
 ### `pd_operator`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 281](antithesis/driver/tidb_driver/rules_ops.py#L281) · **Weight:** 0.8 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 434](antithesis/driver/tidb_driver/rules_ops.py#L434) · **Weight:** 0.8 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator moves regions by hand: transfer a region's leader to another of its peers, scatter it, split it, or merge two adjacent regions. Regions come from SHOW TABLE ... REGIONS for kv.kv or bank.accounts.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| PD accepted a transfer-leader operator | `Sometimes` | — | [327](antithesis/driver/tidb_driver/rules_ops.py#L327) |
-| PD accepted a split-region or merge-region operator | `Sometimes` | — | [329](antithesis/driver/tidb_driver/rules_ops.py#L329) |
+| PD accepted a transfer-leader operator | `Sometimes` | — | [480](antithesis/driver/tidb_driver/rules_ops.py#L480) |
+| PD accepted a split-region or merge-region operator | `Sometimes` | — | [482](antithesis/driver/tidb_driver/rules_ops.py#L482) |
 
 <a id="pd_leader"></a>
 ### `pd_leader`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 332](antithesis/driver/tidb_driver/rules_ops.py#L332) · **Weight:** 0.3 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 485](antithesis/driver/tidb_driver/rules_ops.py#L485) · **Weight:** 0.3 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator moves PD leadership: the leader resigns, or leadership is transferred to a named member (pd-ctl member leader resign / transfer).
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| PD leadership was handed over by the operator | `Sometimes` | — | [353](antithesis/driver/tidb_driver/rules_ops.py#L353) |
+| PD leadership was handed over by the operator | `Sometimes` | — | [506](antithesis/driver/tidb_driver/rules_ops.py#L506) |
 
 <a id="tikv_config"></a>
 ### `tikv_config`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 364](antithesis/driver/tidb_driver/rules_ops.py#L364) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 517](antithesis/driver/tidb_driver/rules_ops.py#L517) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator changes TiKV configuration online (SET CONFIG tikv ...) and later sets it back to the tuned value.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| a TiKV setting was changed online | `Sometimes` | — | [397](antithesis/driver/tidb_driver/rules_ops.py#L397) |
+| a TiKV setting was changed online | `Sometimes` | — | [550](antithesis/driver/tidb_driver/rules_ops.py#L550) |
 
 <a id="tidb_restart"></a>
 ### `tidb_restart`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 400](antithesis/driver/tidb_driver/rules_ops.py#L400) · **Weight:** 0.15 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 553](antithesis/driver/tidb_driver/rules_ops.py#L553) · **Weight:** 0.15 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator restarts one TiDB server (rolling-restart style): SHUTDOWN on that server, after checking the other two answer. Its supervisor brings it back 15 s later; HAProxy routes around it meanwhile.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| a TiDB server accepted SHUTDOWN for a rolling restart | `Sometimes` | — | [443](antithesis/driver/tidb_driver/rules_ops.py#L443) |
+| a TiDB server accepted SHUTDOWN for a rolling restart | `Sometimes` | — | [596](antithesis/driver/tidb_driver/rules_ops.py#L596) |
 
 <a id="gc_lifetime"></a>
 ### `gc_lifetime`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 446](antithesis/driver/tidb_driver/rules_ops.py#L446) · **Weight:** 0.2 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 599](antithesis/driver/tidb_driver/rules_ops.py#L599) · **Weight:** 0.2 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator changes the MVCC GC life time (tidb_gc_life_time 10m or 20m).
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| tidb_gc_life_time was changed | `Reachable` | — | [460](antithesis/driver/tidb_driver/rules_ops.py#L460) |
+| tidb_gc_life_time was changed | `Reachable` | — | [613](antithesis/driver/tidb_driver/rules_ops.py#L613) |
 
 <a id="kill_session"></a>
 ### `kill_session`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 466](antithesis/driver/tidb_driver/rules_ops.py#L466) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 619](antithesis/driver/tidb_driver/rules_ops.py#L619) · **Weight:** 0.4 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator kills a workload session (KILL QUERY or KILL CONNECTION) found in the cluster-wide process list, through any server (global kill).
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| KILL of a session on another TiDB server succeeded | `Sometimes` | — | [495](antithesis/driver/tidb_driver/rules_ops.py#L495) |
+| KILL of a session on another TiDB server succeeded | `Sometimes` | — | [648](antithesis/driver/tidb_driver/rules_ops.py#L648) |
 
 <a id="cluster_status"></a>
 ### `cluster_status`
 
-- **Kind:** rule · **Code:** [`rules_ops.py` line 498](antithesis/driver/tidb_driver/rules_ops.py#L498) · **Weight:** 0.5 · **Checks:** no guarantee (its assertions label situations reached)
+- **Kind:** rule · **Code:** [`rules_ops.py` line 651](antithesis/driver/tidb_driver/rules_ops.py#L651) · **Weight:** 0.5 · **Checks:** no guarantee (its assertions label situations reached)
 
 The operator looks at cluster health: INFORMATION_SCHEMA.CLUSTER_INFO and TIKV_STORE_STATUS through SQL, or PD's /stores and /members.
 
 | Assertion | Type | Guarantee | Line |
 |---|---|---|---|
-| PD reported a TiKV store that was not Up | `Sometimes` | — | [529](antithesis/driver/tidb_driver/rules_ops.py#L529) |
-| a TiKV store held no region leaders | `Sometimes` | — | [530](antithesis/driver/tidb_driver/rules_ops.py#L530) |
+| PD reported a TiKV store that was not Up | `Sometimes` | — | [682](antithesis/driver/tidb_driver/rules_ops.py#L682) |
+| a TiKV store held no region leaders | `Sometimes` | — | [683](antithesis/driver/tidb_driver/rules_ops.py#L683) |
 
 ## Invariants (quiescent checks)
 
@@ -745,6 +775,23 @@ Runs as a sampled invariant with hegel's pause-faults flag, at most once per `co
 | durability check read back keys after a TiKV node had been restarted | `Sometimes` | [Guarantee 2](speedrun-report.md#guarantee-2) | [195](antithesis/driver/tidb_driver/durability.py#L195) |
 | durability check ran while a TiKV store was not Up | `Sometimes` | [Guarantee 2](speedrun-report.md#guarantee-2) | [198](antithesis/driver/tidb_driver/durability.py#L198) |
 
+<a id="backup_release_check"></a>
+### `backup_release_check`
+
+- **Kind:** invariant, run with faults paused, paced by the `backup_release_check` cooldown (600 s; 240 s in the backup-path profile), and run only if a full backup started since the last one · **Code:** [`backup_release.py` line 184](antithesis/driver/tidb_driver/backup_release.py#L184) · **Checks:** [Guarantee 4](speedrun-report.md#guarantee-4)
+
+Guarantee 4 (backup path): once faults stop and running backups are cancelled, each TiKV's backup work (full and log backup) ends and its backup memory returns to its calm level within 300 s, the operator can still control log backup with br within 300 s, and a new full backup to the NFS export then completes (within 600 s of faults stopping).
+
+Runs as a sampled invariant with hegel's pause-faults flag, at most once per `cooldowns.backup_release_check` seconds, and only if a full backup started since the last check (a sampled run otherwise returns at once). While it runs, `full_backup` starts no new backup and `log_backup` runs no br command. From the moment faults stop: (1) every full backup the driver still has running is cancelled the way the operator cancels it (KILL QUERY on its TiDB server, or SIGINT to br); (2) meanwhile, on another thread, the operator checks log backup with br: `br log status`, then, if it shows the task running (NORMAL), `br log pause` and `br log resume` (if PAUSE: resume, then pause; stopped or anything else: status only), each retried until it succeeds or 300 s have passed since faults stopped; (3) every 2 s it scrapes all six TiKVs' status ports (`http://<tikv>:20180/metrics`), until for two scrapes in a row every TiKV answers and its full-backup threads (`bkwkr*`, `backup-io`; jemalloc's per-thread allocated minus freed bytes) hold at most 1 MiB more than its pre-backup reference, and every TiKV's log backup memory (`tikv_log_backup_temp_file_memory_usage` plus `tikv_log_backup_heap_memory`) has been within 32 MiB of its setup baseline at least once since faults stopped, or until 300 s have passed; (4) it takes a new full backup of bkdb and bkbulk with SQL BACKUP through HAProxy to `local:///mnt/backup/full/check-<n>`, retrying every 5 s, until one succeeds or 600 s have passed since faults stopped; the check's backup is deleted afterwards. The pre-backup reference is the sample `full_backup` took just before the first backup since the previous check (a TiKV that restarted since then, whose counters start again from zero, is compared with its setup baseline instead). Per-TiKV samples (held memory, backup I/O threads, log backup memory, RSS, threads in D state) at the start and end, and whether each TiKV's status port answered (a TiKV stuck in NFS I/O still answers; a stopped container doesn't), are in the details and in `driver-ops.jsonl` (op `backup_release_check`). Property: [cancelled-backup-releases-tikv](antithesis/scratchbook/properties/cancelled-backup-releases-tikv.md).
+
+| Assertion | Type | Guarantee | Line |
+|---|---|---|---|
+| TiKV backup work ends and its memory is released within 300 s after faults stop | `Always` | [Guarantee 4](speedrun-report.md#guarantee-4) | [361](antithesis/driver/tidb_driver/backup_release.py#L361) |
+| br log status and pause/resume complete within 300 s after faults stop | `Always` | [Guarantee 4](speedrun-report.md#guarantee-4) | [373](antithesis/driver/tidb_driver/backup_release.py#L373) |
+| a new full backup to the NFS export completes within 600 s after faults stop | `Always` | [Guarantee 4](speedrun-report.md#guarantee-4) | [409](antithesis/driver/tidb_driver/backup_release.py#L409) |
+| the backup release check ran after a cancelled backup | `Sometimes` | [Guarantee 4](speedrun-report.md#guarantee-4) | [363](antithesis/driver/tidb_driver/backup_release.py#L363) |
+| backup release check found TiKV backup work still in progress after faults stopped | `Sometimes` | [Guarantee 4](speedrun-report.md#guarantee-4) | [366](antithesis/driver/tidb_driver/backup_release.py#L366) |
+
 # Mapped assertions, by guarantee
 
 The table below is generated by `tests_doc.py` from [assertion-map.json](antithesis/scratchbook/assertion-map.json). The script can't see rules registered in a loop, so it lists every mapped assertion here, including those already shown under their rules above.
@@ -773,7 +820,16 @@ The table below is generated by `tests_doc.py` from [assertion-map.json](antithe
 | an optimistic transfer committed | `sometimes` | lead-up | [Guarantee 3](speedrun-report.md#guarantee-3) | [rules_data.py line 160](antithesis/driver/tidb_driver/rules_data.py#L160) |
 | every audit snapshot sums to the bank's total | `always` | check | [Guarantee 3](speedrun-report.md#guarantee-3) | [rules_data.py line 270](antithesis/driver/tidb_driver/rules_data.py#L270) |
 | no account balance is negative in an audit snapshot | `always` | check | [Guarantee 3](speedrun-report.md#guarantee-3) | [rules_data.py line 272](antithesis/driver/tidb_driver/rules_data.py#L272) |
+| TiKV backup memory rose during a backup | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [rules_ops.py line 273](antithesis/driver/tidb_driver/rules_ops.py#L273) |
+| TiKV backup threads were working when a backup was cancelled | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [rules_ops.py line 271](antithesis/driver/tidb_driver/rules_ops.py#L271) |
+| TiKV backup work ends and its memory is released within 300 s after faults stop | `always` | check | [Guarantee 4](speedrun-report.md#guarantee-4) | [backup_release.py line 361](antithesis/driver/tidb_driver/backup_release.py#L361) |
+| a SQL BACKUP was cancelled mid-flight with KILL | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [rules_ops.py line 266](antithesis/driver/tidb_driver/rules_ops.py#L266) |
+| a br backup was cancelled mid-flight with SIGINT | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [rules_ops.py line 268](antithesis/driver/tidb_driver/rules_ops.py#L268) |
+| a new full backup to the NFS export completes within 600 s after faults stop | `always` | check | [Guarantee 4](speedrun-report.md#guarantee-4) | [backup_release.py line 409](antithesis/driver/tidb_driver/backup_release.py#L409) |
+| backup release check found TiKV backup work still in progress after faults stopped | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [backup_release.py line 366](antithesis/driver/tidb_driver/backup_release.py#L366) |
+| br log status and pause/resume complete within 300 s after faults stop | `always` | check | [Guarantee 4](speedrun-report.md#guarantee-4) | [backup_release.py line 373](antithesis/driver/tidb_driver/backup_release.py#L373) |
 | recovery check needed more than one attempt | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [recovery.py line 186](antithesis/driver/tidb_driver/recovery.py#L186) |
 | recovery check started while a TiKV node was unreachable or busy | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [recovery.py line 192](antithesis/driver/tidb_driver/recovery.py#L192) |
+| the backup release check ran after a cancelled backup | `sometimes` | lead-up | [Guarantee 4](speedrun-report.md#guarantee-4) | [backup_release.py line 363](antithesis/driver/tidb_driver/backup_release.py#L363) |
 | transaction commits within 300 s after faults stop | `always` | check | [Guarantee 4](speedrun-report.md#guarantee-4) | [recovery.py line 185](antithesis/driver/tidb_driver/recovery.py#L185) |
 

@@ -1,0 +1,731 @@
+# Copy of config-prefix-backupnfs/ with tidb1-3 on the patched v8.5.2 image (fixes/recovered-table-crashes-every-tidb.patch; built by tidb-ramdisk.Dockerfile with PATCH_SET=rcafix).
+# Originally rendered by scripts/render-backupnfs.sh from config-prefix/: TiKV data local (NFS_DATA=local on tikv1-6);
+# kernel NFS (NFS_CLIENT=kernel on tikv1-6, tidb1-3) only for the backup export; focus backup-nfs.
+name: linkedin-tidb
+services:
+  driver:
+    build:
+      context: ../driver
+      dockerfile: Dockerfile
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-driver
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      PYTHONUNBUFFERED: "1"
+      SPEEDRUN_FOCUS: /focus/backup-nfs.json
+    hostname: linkedin-tidb-driver
+    image: linkedin-tidb-driver:ed988cd54d2e
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./focus
+        target: /focus
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: volume
+        source: tools
+        target: /tools
+        read_only: true
+        volume: {}
+  haproxy:
+    container_name: linkedin-tidb-haproxy
+    depends_on:
+      tidb1:
+        condition: service_started
+        required: true
+      tidb2:
+        condition: service_started
+        required: true
+      tidb3:
+        condition: service_started
+        required: true
+    hostname: linkedin-tidb-haproxy
+    image: haproxy:2.8
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    volumes:
+      - type: bind
+        source: ./haproxy.cfg
+        target: /usr/local/etc/haproxy/haproxy.cfg
+        read_only: true
+        bind:
+          create_host_path: true
+  nfs:
+    build:
+      context: ../nfs-server
+      dockerfile: Dockerfile
+    cap_add:
+      - DAC_READ_SEARCH
+      - SYS_RESOURCE
+      - SYS_ADMIN
+    container_name: linkedin-tidb-nfs
+    hostname: linkedin-tidb-nfs
+    image: linkedin-tidb-nfs:53220dc16c3d
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    tmpfs:
+      - /export:size=2g,mode=1777
+  pd1:
+    build:
+      context: ..
+      dockerfile: pd/Dockerfile
+      args:
+        PATCH_SET: common
+        SUT_REF: 4cd009c4db3c15215341a96521dd53e53c55e5bd
+        SUT_REPO: https://github.com/tikv/pd
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    container_name: linkedin-tidb-pd1
+    entrypoint:
+      - /bin/sh
+      - /usr/local/bin/supervise.sh
+      - pd-server
+      - /usr/local/bin/pd-server
+      - --name=pd1
+      - --data-dir=/var/lib/pd
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://linkedin-tidb-pd1:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://linkedin-tidb-pd1:2380
+      - --initial-cluster=pd1=http://linkedin-tidb-pd1:2380,pd2=http://linkedin-tidb-pd2:2380,pd3=http://linkedin-tidb-pd3:2380
+      - --config=/config/pd.toml
+    environment:
+      GOMAXPROCS: "2"
+    hostname: linkedin-tidb-pd1
+    image: linkedin-tidb-pd:4cd009c4
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./pd.toml
+        target: /config/pd.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  pd2:
+    build:
+      context: ..
+      dockerfile: pd/Dockerfile
+      args:
+        PATCH_SET: common
+        SUT_REF: 4cd009c4db3c15215341a96521dd53e53c55e5bd
+        SUT_REPO: https://github.com/tikv/pd
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    container_name: linkedin-tidb-pd2
+    entrypoint:
+      - /bin/sh
+      - /usr/local/bin/supervise.sh
+      - pd-server
+      - /usr/local/bin/pd-server
+      - --name=pd2
+      - --data-dir=/var/lib/pd
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://linkedin-tidb-pd2:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://linkedin-tidb-pd2:2380
+      - --initial-cluster=pd1=http://linkedin-tidb-pd1:2380,pd2=http://linkedin-tidb-pd2:2380,pd3=http://linkedin-tidb-pd3:2380
+      - --config=/config/pd.toml
+    environment:
+      GOMAXPROCS: "2"
+    hostname: linkedin-tidb-pd2
+    image: linkedin-tidb-pd:4cd009c4
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./pd.toml
+        target: /config/pd.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  pd3:
+    build:
+      context: ..
+      dockerfile: pd/Dockerfile
+      args:
+        PATCH_SET: common
+        SUT_REF: 4cd009c4db3c15215341a96521dd53e53c55e5bd
+        SUT_REPO: https://github.com/tikv/pd
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    container_name: linkedin-tidb-pd3
+    entrypoint:
+      - /bin/sh
+      - /usr/local/bin/supervise.sh
+      - pd-server
+      - /usr/local/bin/pd-server
+      - --name=pd3
+      - --data-dir=/var/lib/pd
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://linkedin-tidb-pd3:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://linkedin-tidb-pd3:2380
+      - --initial-cluster=pd1=http://linkedin-tidb-pd1:2380,pd2=http://linkedin-tidb-pd2:2380,pd3=http://linkedin-tidb-pd3:2380
+      - --config=/config/pd.toml
+    environment:
+      GOMAXPROCS: "2"
+    hostname: linkedin-tidb-pd3
+    image: linkedin-tidb-pd:4cd009c4
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./pd.toml
+        target: /config/pd.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tidb1:
+    build:
+      context: ../tidb-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        SUT_REF: f43a13324440f92209e2a9f04c0bbe9cf763978d
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_SHORT: f43a1332-rcafix
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tidb1
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "1"
+      NFS_CLIENT: kernel
+      PUBLISH_BR: "1"
+    hostname: linkedin-tidb-tidb1
+    image: linkedin-tidb-tidb-node:f43a1332-rcafix
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tidb.toml
+        target: /config/tidb.toml
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: volume
+        source: tools
+        target: /tools
+        volume: {}
+  tidb2:
+    build:
+      context: ../tidb-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        SUT_REF: f43a13324440f92209e2a9f04c0bbe9cf763978d
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_SHORT: f43a1332-rcafix
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tidb2
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "2"
+      NFS_CLIENT: kernel
+    hostname: linkedin-tidb-tidb2
+    image: linkedin-tidb-tidb-node:f43a1332-rcafix
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tidb.toml
+        target: /config/tidb.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tidb3:
+    build:
+      context: ../tidb-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        SUT_REF: f43a13324440f92209e2a9f04c0bbe9cf763978d
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_SHORT: f43a1332-rcafix
+        TOOLCHAIN_IMAGE: golang:1.24.13-bookworm
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tidb3
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "3"
+      NFS_CLIENT: kernel
+    hostname: linkedin-tidb-tidb3
+    image: linkedin-tidb-tidb-node:f43a1332-rcafix
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tidb.toml
+        target: /config/tidb.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tikv1:
+    build:
+      context: ../tikv-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2023-12-28
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_SHORT: a150e456
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tikv1
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "1"
+      NFS_CLIENT: kernel
+      NFS_DATA: local
+    hostname: linkedin-tidb-tikv1
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tikv.toml
+        target: /config/tikv.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tikv2:
+    build:
+      context: ../tikv-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2023-12-28
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_SHORT: a150e456
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tikv2
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "2"
+      NFS_CLIENT: kernel
+      NFS_DATA: local
+    hostname: linkedin-tidb-tikv2
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tikv.toml
+        target: /config/tikv.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tikv3:
+    build:
+      context: ../tikv-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2023-12-28
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_SHORT: a150e456
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tikv3
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "3"
+      NFS_CLIENT: kernel
+      NFS_DATA: local
+    hostname: linkedin-tidb-tikv3
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tikv.toml
+        target: /config/tikv.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tikv4:
+    build:
+      context: ../tikv-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2023-12-28
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_SHORT: a150e456
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tikv4
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "4"
+      NFS_CLIENT: kernel
+      NFS_DATA: local
+    hostname: linkedin-tidb-tikv4
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tikv.toml
+        target: /config/tikv.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tikv5:
+    build:
+      context: ../tikv-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2023-12-28
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_SHORT: a150e456
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tikv5
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "5"
+      NFS_CLIENT: kernel
+      NFS_DATA: local
+    hostname: linkedin-tidb-tikv5
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tikv.toml
+        target: /config/tikv.toml
+        read_only: true
+        bind:
+          create_host_path: true
+  tikv6:
+    build:
+      context: ../tikv-node
+      dockerfile: Dockerfile
+      args:
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2023-12-28
+        SUT_REF: a150e4569fda1c64763fda297f4e09775759de4a
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_SHORT: a150e456
+    cap_add:
+      - SYS_ADMIN
+    container_name: linkedin-tidb-tikv6
+    depends_on:
+      nfs:
+        condition: service_started
+        required: true
+      pd1:
+        condition: service_started
+        required: true
+      pd2:
+        condition: service_started
+        required: true
+      pd3:
+        condition: service_started
+        required: true
+    devices:
+      - source: /dev/fuse
+        target: /dev/fuse
+        permissions: rwm
+    environment:
+      NODE_INDEX: "6"
+      NFS_CLIENT: kernel
+      NFS_DATA: local
+    hostname: linkedin-tidb-tikv6
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
+    init: false
+    networks:
+      default: null
+    platform: linux/amd64
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
+    volumes:
+      - type: bind
+        source: ./supervise.sh
+        target: /usr/local/bin/supervise.sh
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./tikv.toml
+        target: /config/tikv.toml
+        read_only: true
+        bind:
+          create_host_path: true
+networks:
+  default:
+    name: linkedin-tidb_default
+volumes:
+  tools:
+    name: linkedin-tidb_tools
+x-sut-common:
+  init: false
+  platform: linux/amd64

@@ -1,8 +1,9 @@
 """The driver: one hegel concurrent state machine over the TiDB stack, run forever.
 
 Startup (no hegel draws before the state machine): wait for PD, TiKV, every TiDB server; run
-admin setup; wait for HAProxy; start log backup; report setup complete; wait for
-/workload-active (created by the first_ test command when fuzzing starts); then run the rules.
+admin setup; load bulk data; wait for HAProxy; start log backup; measure the TiKV backup
+baseline; report setup complete; wait for /workload-active (created by the first_ test command
+when fuzzing starts); then run the rules.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from antithesis.assertions import reachable
 from antithesis.lifecycle import setup_complete
 
 from . import rules_data, rules_ddl, rules_ops, rules_sec
+from .backup_release import BackupReleaseCheck
 from .durability import DurabilityCheck
 from .focus import Focus
 from .model import Ctx
@@ -74,6 +76,9 @@ def build_machine(tc: hegel.TestCase, ctx: Ctx) -> hegel.Machine:
     machine.invariant("recovery_check", RecoveryCheck(ctx), pause_faults=True)
     # Guarantee 2: the quiescent durability check (sampled; paced by cooldowns.durability_check).
     machine.invariant("durability_check", DurabilityCheck(ctx), pause_faults=True)
+    # Guarantee 4, backup path: cancelled backups release TiKV and a new backup completes
+    # (sampled; paced by cooldowns.backup_release_check).
+    machine.invariant("backup_release_check", BackupReleaseCheck(ctx), pause_faults=True)
     machine.steps(STEPS).min_concurrency(1).max_concurrency(max(2, ctx.focus.sizes["max_concurrency"]))
     return machine
 

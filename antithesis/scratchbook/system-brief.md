@@ -227,3 +227,10 @@ timestamp (TiDB supports reading "as of" a timestamp).
   framing, not LinkedIn's own words.
 - `gh repo list linkedin` filtered for database/Kafka names. Antithesis-tooling sweep run over
   tikv, tidb, pd manifests and LinkedIn's public org.
+
+## Update 2026-12-16
+
+LinkedIn later clarified the NFS issue ([inputs.md](inputs.md), "Customer detail on the NFS bug"):
+it is on the backup path, where TiKV writes backups to an NFS mount, not the TiKV data
+directories. The NFS-mounted data directories above, and item 4's reading of the symptom, reflect
+what was known on 2026-12-11.

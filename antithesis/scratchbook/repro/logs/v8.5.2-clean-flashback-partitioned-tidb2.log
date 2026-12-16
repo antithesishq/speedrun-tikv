@@ -1,0 +1,712 @@
+tidb-node[2]: linkedin-tidb-nfs:2049 is reachable
+tidb-node[2]: mounted /export/backup at /mnt/backup (kernel nfs4 vers=4.1 hard,timeo=600,retrans=2): linkedin-tidb-nfs:/export/backup /mnt/backup nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=172.18.0.12,local_lock=none,addr=172.18.0.2 0 0
+supervise[tidb-server]: starting (start #1)
+[2026/12/15 18:28:51.445 +00:00] [INFO] [meminfo.go:179] ["use cgroup memory hook because TiDB is in the container"]
+[2026/12/15 18:28:51.445 +00:00] [INFO] [cpuprofile.go:113] ["parallel cpu profiler started"]
+[2026/12/15 18:28:51.448 +00:00] [INFO] [cgmon.go:60] ["cgroup monitor started"]
+[2026/12/15 18:28:51.448 +00:00] [INFO] [printer.go:52] ["Welcome to TiDB."] ["Release Version"=v8.5.2] [Edition=Community] ["Git Commit Hash"=f43a13324440f92209e2a9f04c0bbe9cf763978d] ["Git Branch"=HEAD] ["UTC Build Time"="2026-12-11 20:57:16"] [GoVersion=go1.24.13] ["Race Enabled"=false] ["Check Table Before Drop"=false]
+[2026/12/15 18:28:51.448 +00:00] [INFO] [cgmon.go:130] ["set the maxprocs"] [quota=16]
+[2026/12/15 18:28:51.448 +00:00] [INFO] [cgmon.go:154] ["set the memory limit"] [memLimit=67415154688]
+[2026/12/15 18:28:51.449 +00:00] [INFO] [printer.go:57] ["loaded config"] [config="{\"host\":\"0.0.0.0\",\"advertise-address\":\"linkedin-tidb-tidb2\",\"port\":4000,\"cors\":\"\",\"store\":\"tikv\",\"path\":\"linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379\",\"socket\":\"/tmp/tidb-4000.sock\",\"lease\":\"45s\",\"split-table\":true,\"token-limit\":1000,\"temp-dir\":\"/tmp/tidb\",\"tmp-storage-path\":\"/tmp/0_tidb/MC4wLjAuMDo0MDAwLzAuMC4wLjA6MTAwODA=/tmp-storage\",\"tmp-storage-quota\":-1,\"server-version\":\"\",\"version-comment\":\"\",\"tidb-edition\":\"\",\"tidb-release-version\":\"\",\"keyspace-name\":\"\",\"log\":{\"level\":\"info\",\"format\":\"text\",\"disable-timestamp\":null,\"enable-timestamp\":null,\"disable-error-stack\":null,\"enable-error-stack\":null,\"file\":{\"filename\":\"\",\"max-size\":300,\"max-days\":0,\"max-backups\":0,\"compression\":\"\"},\"slow-query-file\":\"tidb-slow.log\",\"expensive-threshold\":10000,\"general-log-file\":\"\",\"query-log-max-len\":4096,\"enable-slow-log\":true,\"slow-threshold\":300,\"record-plan-in-slow-log\":1,\"timeout\":0},\"instance\":{\"tidb_general_log\":false,\"tidb_pprof_sql_cpu\":false,\"ddl_slow_threshold\":300,\"tidb_expensive_query_time_threshold\":60,\"tidb_expensive_txn_time_threshold\":600,\"tidb_stmt_summary_enable_persistent\":false,\"tidb_stmt_summary_filename\":\"tidb-statements.log\",\"tidb_stmt_summary_file_max_days\":3,\"tidb_stmt_summary_file_max_size\":64,\"tidb_stmt_summary_file_max_backups\":0,\"tidb_enable_slow_log\":true,\"tidb_slow_log_threshold\":300,\"tidb_record_plan_in_slow_log\":1,\"tidb_check_mb4_value_in_utf8\":true,\"tidb_force_priority\":\"NO_PRIORITY\",\"tidb_memory_usage_alarm_ratio\":0.8,\"tidb_enable_collect_execution_info\":true,\"plugin_dir\":\"/data/deploy/plugin\",\"plugin_load\":\"\",\"max_connections\":0,\"tidb_enable_ddl\":true,\"tidb_enable_stats_owner\":true,\"tidb_rc_read_check_ts\":false,\"tidb_service_scope\":\"\"},\"security\":{\"skip-grant-table\":false,\"ssl-ca\":\"\",\"ssl-cert\":\"\",\"ssl-key\":\"\",\"cluster-ssl-ca\":\"\",\"cluster-ssl-cert\":\"\",\"cluster-ssl-key\":\"\",\"cluster-verify-cn\":null,\"session-token-signing-cert\":\"\",\"session-token-signing-key\":\"\",\"spilled-file-encryption-method\":\"plaintext\",\"enable-sem\":false,\"auto-tls\":false,\"tls-version\":\"\",\"rsa-key-size\":4096,\"secure-bootstrap\":false,\"auth-token-jwks\":\"\",\"auth-token-refresh-interval\":\"1h0m0s\",\"disconnect-on-expired-password\":true},\"status\":{\"status-host\":\"0.0.0.0\",\"metrics-addr\":\"\",\"status-port\":10080,\"metrics-interval\":15,\"report-status\":true,\"record-db-qps\":false,\"record-db-label\":false,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-concurrent-streams\":1024,\"grpc-initial-window-size\":2097152,\"grpc-max-send-msg-size\":2147483647},\"performance\":{\"max-procs\":2,\"max-memory\":0,\"server-memory-quota\":0,\"stats-lease\":\"3s\",\"stmt-count-limit\":5000,\"pseudo-estimate-ratio\":0.8,\"bind-info-lease\":\"3s\",\"txn-entry-size-limit\":6291456,\"txn-total-size-limit\":104857600,\"tcp-keep-alive\":true,\"tcp-no-delay\":true,\"cross-join\":true,\"distinct-agg-push-down\":false,\"max-txn-ttl\":3600000,\"index-usage-sync-lease\":\"\",\"plan-replayer-gc-lease\":\"10m\",\"gogc\":100,\"enforce-mpp\":false,\"stats-load-concurrency\":0,\"stats-load-queue-size\":1000,\"analyze-partition-concurrency-quota\":16,\"plan-replayer-dump-worker-concurrency\":1,\"enable-stats-cache-mem-quota\":true,\"committer-concurrency\":128,\"run-auto-analyze\":true,\"force-priority\":\"NO_PRIORITY\",\"memory-usage-alarm-ratio\":0.8,\"enable-load-fmsketch\":false,\"lite-init-stats\":true,\"force-init-stats\":true,\"concurrently-init-stats\":true,\"projection-push-down\":true},\"prepared-plan-cache\":{\"enabled\":true,\"capacity\":100,\"memory-guard-ratio\":0.1},\"opentracing\":{\"enable\":false,\"rpc-metrics\":false,\"sampler\":{\"type\":\"const\",\"param\":1,\"sampling-server-url\":\"\",\"max-operations\":0,\"sampling-refresh-interval\":0},\"reporter\":{\"queue-size\":0,\"buffer-flush-interval\":0,\"log-spans\":false,\"local-agent-host-port\":\"\"}},\"proxy-protocol\":{\"networks\":\"\",\"header-timeout\":5,\"fallbackable\":false},\"pd-client\":{\"pd-server-timeout\":3},\"tikv-client\":{\"grpc-connection-count\":4,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-compression-type\":\"none\",\"grpc-shared-buffer-pool\":false,\"grpc-initial-window-size\":134217728,\"grpc-initial-conn-window-size\":134217728,\"commit-timeout\":\"41s\",\"async-commit\":{\"keys-limit\":256,\"total-key-size-limit\":4096,\"safe-window\":2000000000,\"allowed-clock-drift\":500000000},\"batch-policy\":\"standard\",\"max-batch-size\":128,\"overload-threshold\":200,\"max-batch-wait-time\":0,\"batch-wait-size\":8,\"enable-chunk-rpc\":true,\"region-cache-ttl\":600,\"store-limit\":0,\"store-liveness-timeout\":\"1s\",\"copr-cache\":{\"capacity-mb\":1000},\"copr-req-timeout\":60000000000,\"ttl-refreshed-txn-size\":33554432,\"resolve-lock-lite-threshold\":16,\"max-concurrency-request-limit\":9223372036854775807,\"enable-replica-selector-v2\":true},\"compatible-kill-query\":false,\"pessimistic-txn\":{\"max-retry-count\":256,\"deadlock-history-capacity\":10,\"deadlock-history-collect-retryable\":false,\"pessimistic-auto-commit\":false,\"constraint-check-in-place-pessimistic\":true},\"max-index-length\":3072,\"index-limit\":64,\"table-column-count-limit\":1017,\"graceful-wait-before-shutdown\":0,\"alter-primary-key\":false,\"treat-old-version-utf8-as-utf8mb4\":true,\"enable-table-lock\":false,\"delay-clean-table-lock\":0,\"split-region-max-num\":1000,\"top-sql\":{\"receiver-address\":\"\"},\"repair-mode\":false,\"repair-table-list\":[],\"isolation-read\":{\"engines\":[\"tikv\",\"tiflash\",\"tidb\"]},\"new_collations_enabled_on_first_bootstrap\":true,\"experimental\":{\"allow-expression-index\":false},\"skip-register-to-dashboard\":false,\"enable-telemetry\":false,\"labels\":{},\"enable-global-index\":false,\"deprecate-integer-display-length\":true,\"enable-enum-length-limit\":true,\"stores-refresh-interval\":60,\"enable-tcp4-only\":false,\"enable-forwarding\":false,\"max-ballast-object-size\":0,\"ballast-object-size\":0,\"transaction-summary\":{\"transaction-summary-capacity\":500,\"transaction-id-digest-min-duration\":2147483647},\"enable-global-kill\":true,\"enable-32bits-connection-id\":true,\"initialize-sql-file\":\"\",\"enable-batch-dml\":false,\"mem-quota-query\":1073741824,\"oom-action\":\"cancel\",\"oom-use-tmp-storage\":true,\"check-mb4-value-in-utf8\":true,\"enable-collect-execution-info\":true,\"plugin\":{\"dir\":\"/data/deploy/plugin\",\"load\":\"\"},\"max-server-connections\":0,\"run-ddl\":true,\"disaggregated-tiflash\":false,\"autoscaler-type\":\"aws\",\"autoscaler-addr\":\"tiflash-autoscale-lb.tiflash-autoscale.svc.cluster.local:8081\",\"is-tiflashcompute-fixed-pool\":false,\"autoscaler-cluster-id\":\"\",\"use-autoscaler\":false,\"tidb-max-reuse-chunk\":64,\"tidb-max-reuse-column\":256,\"tidb-enable-exit-check\":false,\"in-mem-slow-query-topn-num\":30,\"in-mem-slow-query-recent-num\":500}"]
+[2026/12/15 18:28:51.449 +00:00] [INFO] [main.go:427] ["disable Prometheus push client"]
+[2026/12/15 18:28:51.450 +00:00] [INFO] [store.go:76] ["new store"] [path=tikv://linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379]
+[2026/12/15 18:28:51.449 +00:00] [INFO] [systime_mon.go:26] ["start system time monitor"]
+[2026/12/15 18:28:52.453 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd1:2379] [error="[PD:client:ErrClientGetMember]error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:52258->172.18.0.3:2379: use of closed network connection\" target:linkedin-tidb-pd1:2379 status:TRANSIENT_FAILURE: error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:52258->172.18.0.3:2379: use of closed network connection\" target:linkedin-tidb-pd1:2379 status:TRANSIENT_FAILURE"]
+[2026/12/15 18:28:53.454 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd2:2379] [error="[PD:client:ErrClientGetMember]error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:38084->172.18.0.5:2379: use of closed network connection\" target:linkedin-tidb-pd2:2379 status:TRANSIENT_FAILURE: error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:38084->172.18.0.5:2379: use of closed network connection\" target:linkedin-tidb-pd2:2379 status:TRANSIENT_FAILURE"]
+[2026/12/15 18:28:54.013 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd3:2379] [error="[PD:client:ErrClientGetMember]error:type:UNKNOWN message:\"[PD:server:ErrServerNotStarted]server not started\"  target:linkedin-tidb-pd3:2379 status:READY: error:type:UNKNOWN message:\"[PD:server:ErrServerNotStarted]server not started\"  target:linkedin-tidb-pd3:2379 status:READY"]
+[2026/12/15 18:28:54.017 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd1:2379] [error="[PD:client:ErrClientGetMember]error:type:UNKNOWN message:\"[PD:server:ErrServerNotStarted]server not started\"  target:linkedin-tidb-pd1:2379 status:READY: error:type:UNKNOWN message:\"[PD:server:ErrServerNotStarted]server not started\"  target:linkedin-tidb-pd1:2379 status:READY"]
+[2026/12/15 18:28:54.017 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd2:2379] [error="[PD:client:ErrClientGetMember]error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:38084->172.18.0.5:2379: use of closed network connection\" target:linkedin-tidb-pd2:2379 status:TRANSIENT_FAILURE: error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:38084->172.18.0.5:2379: use of closed network connection\" target:linkedin-tidb-pd2:2379 status:TRANSIENT_FAILURE"]
+[2026/12/15 18:28:54.018 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd3:2379] [error="[PD:client:ErrClientGetMember]error:type:UNKNOWN message:\"[PD:server:ErrServerNotStarted]server not started\"  target:linkedin-tidb-pd3:2379 status:READY: error:type:UNKNOWN message:\"[PD:server:ErrServerNotStarted]server not started\"  target:linkedin-tidb-pd3:2379 status:READY"]
+[2026/12/15 18:28:54.453 +00:00] [WARN] [pd_service_discovery.go:841] ["[pd] failed to get cluster id"] [url=http://linkedin-tidb-pd2:2379] [error="[PD:client:ErrClientGetMember]error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:38084->172.18.0.5:2379: use of closed network connection\" target:linkedin-tidb-pd2:2379 status:TRANSIENT_FAILURE: error:rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: read tcp 172.18.0.12:38084->172.18.0.5:2379: use of closed network connection\" target:linkedin-tidb-pd2:2379 status:TRANSIENT_FAILURE"]
+[2026/12/15 18:28:54.455 +00:00] [INFO] [pd_service_discovery.go:1023] ["[pd] switch leader"] [new-leader=http://linkedin-tidb-pd1:2379] [old-leader=]
+[2026/12/15 18:28:54.455 +00:00] [INFO] [pd_service_discovery.go:499] ["[pd] init cluster id"] [cluster-id=7719599559712695307]
+[2026/12/15 18:28:54.456 +00:00] [INFO] [client.go:532] ["[pd] changing service mode"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:28:54.456 +00:00] [INFO] [tso_client.go:296] ["[tso] switch dc tso global allocator serving url"] [dc-location=global] [new-url=http://linkedin-tidb-pd1:2379]
+[2026/12/15 18:28:54.457 +00:00] [INFO] [client.go:538] ["[pd] service mode changed"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:28:54.457 +00:00] [INFO] [tso_dispatcher.go:140] ["[tso] start tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:28:54.457 +00:00] [INFO] [tso_dispatcher.go:198] ["[tso] tso dispatcher created"] [dc-location=global]
+[2026/12/15 18:28:54.457 +00:00] [INFO] [tso_dispatcher.go:723] ["[tso] switching tso rpc concurrency"] [old=0] [new=1]
+[2026/12/15 18:28:54.457 +00:00] [INFO] [tso_dispatcher.go:476] ["[tso] start tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:28:54.457 +00:00] [INFO] [tso_client.go:132] ["[tso] start tso dispatcher check loop"]
+[2026/12/15 18:28:54.458 +00:00] [INFO] [tikv_driver.go:201] ["using API V1."]
+[2026/12/15 18:28:54.459 +00:00] [INFO] [store.go:82] ["new store with retry success"]
+[2026/12/15 18:28:54.732 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=2] [addr=linkedin-tidb-tikv2:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:28:54.841 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=6] ["first split key"=748000FFFFFFFFFFFE]
+[2026/12/15 18:28:54.863 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=19] ["first split key"=748000FFFFFFFFFFFD]
+[2026/12/15 18:28:54.882 +00:00] [INFO] [split_region.go:187] ["batch split regions complete"] ["batch region ID"=19] ["first at"=748000FFFFFFFFFFFD] ["first new region left"="{Id:27 StartKey: EndKey:748000FFFFFFFFFFFFFD00000000000000F8 RegionEpoch:{ConfVer:1 Version:3} Peers:[id:28 store_id:2 ] EncryptionMeta:<nil> IsInFlashback:false FlashbackStartTs:0}"] ["new region count"=1]
+[2026/12/15 18:28:54.882 +00:00] [INFO] [split_region.go:236] ["split regions complete"] ["region count"=1] ["region IDs"="[27]"]
+[2026/12/15 18:28:54.882 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=19] ["first split key"=748000FFFFFFFFFFFC]
+[2026/12/15 18:28:54.897 +00:00] [INFO] [split_region.go:187] ["batch split regions complete"] ["batch region ID"=27] ["first at"=748000FFFFFFFFFFFC] ["first new region left"="{Id:31 StartKey: EndKey:748000FFFFFFFFFFFFFC00000000000000F8 RegionEpoch:{ConfVer:1 Version:4} Peers:[id:32 store_id:2 ] EncryptionMeta:<nil> IsInFlashback:false FlashbackStartTs:0}"] ["new region count"=1]
+[2026/12/15 18:28:54.897 +00:00] [INFO] [split_region.go:236] ["split regions complete"] ["region count"=1] ["region IDs"="[31]"]
+[2026/12/15 18:28:54.899 +00:00] [INFO] [add_column.go:1317] ["Automatically convert BLOB(65535) to MEDIUMBLOB"] [category=ddl]
+[2026/12/15 18:28:54.899 +00:00] [INFO] [add_column.go:1317] ["Automatically convert BLOB(65535) to MEDIUMBLOB"] [category=ddl]
+[2026/12/15 18:28:54.905 +00:00] [INFO] [add_column.go:1317] ["Automatically convert BLOB(65535) to MEDIUMBLOB"] [category=ddl]
+[2026/12/15 18:28:54.905 +00:00] [INFO] [add_column.go:1317] ["Automatically convert BLOB(65535) to MEDIUMBLOB"] [category=ddl]
+[2026/12/15 18:28:54.929 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=31] ["first split key"=748000FFFFFFFFFFFB]
+[2026/12/15 18:28:54.941 +00:00] [INFO] [split_region.go:187] ["batch split regions complete"] ["batch region ID"=31] ["first at"=748000FFFFFFFFFFFB] ["first new region left"="{Id:35 StartKey: EndKey:748000FFFFFFFFFFFFFB00000000000000F8 RegionEpoch:{ConfVer:1 Version:5} Peers:[id:36 store_id:2 ] EncryptionMeta:<nil> IsInFlashback:false FlashbackStartTs:0}"] ["new region count"=1]
+[2026/12/15 18:28:54.941 +00:00] [INFO] [split_region.go:236] ["split regions complete"] ["region count"=1] ["region IDs"="[35]"]
+[2026/12/15 18:28:54.942 +00:00] [INFO] [add_column.go:1317] ["Automatically convert BLOB(65535) to MEDIUMBLOB"] [category=ddl]
+[2026/12/15 18:28:54.962 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=35] ["first split key"=748000FFFFFFFFFFFA]
+[2026/12/15 18:28:54.976 +00:00] [INFO] [split_region.go:187] ["batch split regions complete"] ["batch region ID"=35] ["first at"=748000FFFFFFFFFFFA] ["first new region left"="{Id:39 StartKey: EndKey:748000FFFFFFFFFFFFFA00000000000000F8 RegionEpoch:{ConfVer:1 Version:6} Peers:[id:40 store_id:2 ] EncryptionMeta:<nil> IsInFlashback:false FlashbackStartTs:0}"] ["new region count"=1]
+[2026/12/15 18:28:54.976 +00:00] [INFO] [split_region.go:236] ["split regions complete"] ["region count"=1] ["region IDs"="[39]"]
+[2026/12/15 18:28:54.976 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=35] ["first split key"=748000FFFFFFFFFFF9]
+[2026/12/15 18:28:55.003 +00:00] [INFO] [split_region.go:187] ["batch split regions complete"] ["batch region ID"=39] ["first at"=748000FFFFFFFFFFF9] ["first new region left"="{Id:41 StartKey: EndKey:748000FFFFFFFFFFFFF900000000000000F8 RegionEpoch:{ConfVer:1 Version:7} Peers:[id:42 store_id:2 ] EncryptionMeta:<nil> IsInFlashback:false FlashbackStartTs:0}"] ["new region count"=1]
+[2026/12/15 18:28:55.003 +00:00] [INFO] [split_region.go:236] ["split regions complete"] ["region count"=1] ["region IDs"="[41]"]
+[2026/12/15 18:28:55.035 +00:00] [INFO] [split_region.go:85] ["split batch regions request"] ["split key count"=1] ["batch count"=1] ["first batch, region ID"=41] ["first split key"=748000FFFFFFFFFFF8]
+[2026/12/15 18:28:55.051 +00:00] [INFO] [split_region.go:187] ["batch split regions complete"] ["batch region ID"=41] ["first at"=748000FFFFFFFFFFF8] ["first new region left"="{Id:43 StartKey: EndKey:748000FFFFFFFFFFFFF800000000000000F8 RegionEpoch:{ConfVer:1 Version:8} Peers:[id:44 store_id:2 ] EncryptionMeta:<nil> IsInFlashback:false FlashbackStartTs:0}"] ["new region count"=1]
+[2026/12/15 18:28:55.051 +00:00] [INFO] [split_region.go:236] ["split regions complete"] ["region count"=1] ["region IDs"="[43]"]
+[2026/12/15 18:28:55.078 +00:00] [INFO] [prewrite.go:446] ["prewrite encounters lock. More locks belonging to the same transaction may be omitted"] [session=0] [txnID=471166965519220738] [lock="key: 6D44423A3100000000FB00000000000000685461626C653A3238FF3134373439373637FF3130363438000000FC, primary: 6D44423A3100000000FB00000000000000685461626C653A3238FF3134373439373637FF3130363438000000FC, txnStartTS: 471166965519220741, lockForUpdateTS:0, minCommitTs:471166965519220742, ttl: 3010, type: Put, UseAsyncCommit: false, txnSize: 2"]
+[2026/12/15 18:28:55.078 +00:00] [WARN] [txn.go:167] [RunInNewTxn] ["retry txn"=471166965519220738] ["original txn"=471166965519220738] [error="[kv:9007]Write conflict, txnStartTS=471166965519220738, conflictStartTS=471166965519220741, conflictCommitTS=0, key={metaKey=true, key=DB:1, field=Table:281474976710648}, originalKey=6d44423a3100000000fb00000000000000685461626c653a3238ff3134373439373637ff3130363438000000fc, primary=[]byte(nil), originalPrimaryKey=, reason=Optimistic [try again later]"]
+[2026/12/15 18:28:55.096 +00:00] [INFO] [prewrite.go:446] ["prewrite encounters lock. More locks belonging to the same transaction may be omitted"] [session=0] [txnID=471166965532327940] [lock="key: 6D536368656D614361FF63686553697A6500FE0000000000000073, primary: 6D536368656D614361FF63686553697A6500FE0000000000000073, txnStartTS: 471166965532327939, lockForUpdateTS:0, minCommitTs:471166965532327940, ttl: 3000, type: Put, UseAsyncCommit: false, txnSize: 1"]
+[2026/12/15 18:28:55.157 +00:00] [WARN] [txn.go:167] [RunInNewTxn] ["retry txn"=471166965532327940] ["original txn"=471166965532327940] [error="[kv:9007]Write conflict, txnStartTS=471166965532327940, conflictStartTS=471166965532327939, conflictCommitTS=471166965532327941, key=[]byte{0x6d, 0x53, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x43, 0x61, 0xff, 0x63, 0x68, 0x65, 0x53, 0x69, 0x7a, 0x65, 0x0, 0xfe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x73}, originalKey=6d536368656d614361ff63686553697a6500fe0000000000000073, primary=[]byte{0x6d, 0x53, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x43, 0x61, 0xff, 0x63, 0x68, 0x65, 0x53, 0x69, 0x7a, 0x65, 0x0, 0xfe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x73}, originalPrimaryKey=6d536368656d614361ff63686553697a6500fe0000000000000073, reason=Optimistic [try again later]"]
+[2026/12/15 18:28:55.159 +00:00] [INFO] [tidb.go:85] ["new domain"] [store=tikv-7719599559712695307] ["ddl lease"=45s] ["stats lease"=3s]
+[2026/12/15 18:28:55.217 +00:00] [WARN] [info.go:367] ["init TiFlashReplicaManager"]
+[2026/12/15 18:28:55.284 +00:00] [INFO] [domain.go:3047] [acquireServerID] [serverID=198] ["lease id"=f97a27af6e6e51b]
+[2026/12/15 18:28:55.291 +00:00] [INFO] [controller.go:198] ["load resource controller config"] [config="{\"degraded-mode-wait-duration\":\"0s\",\"ltb-max-wait-duration\":\"30s\",\"ltb-token-rpc-max-delay\":\"1s\",\"request-unit\":{\"read-base-cost\":0.125,\"read-per-batch-base-cost\":0.5,\"read-cost-per-byte\":0.0000152587890625,\"write-base-cost\":1,\"write-per-batch-base-cost\":1,\"write-cost-per-byte\":0.0009765625,\"read-cpu-ms-cost\":0.3333333333333333},\"enable-controller-trace-log\":\"false\",\"token-rpc-params\":{\"wait-retry-interval\":\"50ms\",\"wait-retry-times\":20}}"] [ru-config="{\"ReadBaseCost\":0.125,\"ReadPerBatchBaseCost\":0.5,\"ReadBytesCost\":0.0000152587890625,\"WriteBaseCost\":1,\"WritePerBatchBaseCost\":1,\"WriteBytesCost\":0.0009765625,\"CPUMsCost\":0.3333333333333333,\"LTBMaxWaitDuration\":30000000000,\"WaitRetryInterval\":50000000,\"WaitRetryTimes\":20,\"DegradedModeWaitDuration\":0}"]
+[2026/12/15 18:28:55.295 +00:00] [WARN] [domain.go:303] ["failed to get schema version"] [error="There is no Write MVCC info for the schema version"] [version=0]
+[2026/12/15 18:28:55.321 +00:00] [INFO] [domain.go:406] ["full load InfoSchema success"] [isV2=true] [currentSchemaVersion=0] [neededSchemaVersion=0] ["elapsed time"=25.303743ms]
+[2026/12/15 18:28:55.321 +00:00] [INFO] [domain.go:809] ["full load and reset schema validator"]
+[2026/12/15 18:28:55.327 +00:00] [INFO] [ddl.go:953] ["change job version in use"] [category=ddl] [old=v1] [new=v2]
+[2026/12/15 18:28:55.327 +00:00] [INFO] [ddl.go:787] ["start DDL"] [category=ddl] [ID=f7f8564e-7207-4afc-b1c4-b90583d62563] [runWorker=true] [jobVersion=v2]
+[2026/12/15 18:28:55.327 +00:00] [INFO] [ddl.go:764] ["start delRangeManager OK"] [category=ddl] ["is a emulator"=false]
+[2026/12/15 18:28:55.381 +00:00] [INFO] [manager.go:295] ["start campaign owner"] [ownerInfo="[ddl] /tidb/ddl/fg/owner"]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [env.go:109] ["the ingest sorted directory"] [category=ddl-ingest] ["data path"=/tmp/tidb/tmp_ddl-4000]
+[2026/12/15 18:28:55.393 +00:00] [WARN] [backend_mgr.go:97] ["ingest backfill may not be available"] [category=ddl-ingest] [error="the available disk space(1446559744) in /tmp/tidb/tmp_ddl-4000 should be greater than @@tidb_ddl_disk_quota(107374182400)"]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [env.go:81] ["init global ingest backend environment finished"] [category=ddl-ingest] ["memory limitation"=33707577344] ["disk usage info"="disk usage: 167527084032/168973643776, backend usage: 0"] ["max open file number"=524287] ["lightning is initialized"=true]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=loadSchemaInLoop]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=mdlCheckLoop]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=topNSlowQueryLoop]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=infoSyncerKeeper]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=globalConfigSyncerKeeper]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=runawayStartLoop]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=requestUnitsWriterLoop]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=topologySyncerKeeper]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=closestReplicaReadCheckLoop]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [owner_daemon.go:70] ["begin advancer daemon"] [daemon-id=LogBackup::Advancer]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [manager.go:295] ["start campaign owner"] [ownerInfo="[log-backup] /tidb/br-stream/owner"]
+[2026/12/15 18:28:55.393 +00:00] [INFO] [runaway.go:68] ["try to start runaway manager loop"]
+[2026/12/15 18:28:55.428 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=logBackupAdvancer]
+[2026/12/15 18:28:55.428 +00:00] [INFO] [owner_daemon.go:81] ["begin running daemon"] [id=1b39028e-3dcf-44f6-a72e-cb93f16cebac] [daemon-id=LogBackup::Advancer]
+[2026/12/15 18:28:55.503 +00:00] [INFO] [domain.go:406] ["full load InfoSchema success"] [isV2=true] [currentSchemaVersion=0] [neededSchemaVersion=1] ["elapsed time"=28.226709ms]
+[2026/12/15 18:28:55.510 +00:00] [INFO] [domain.go:809] ["full load and reset schema validator"]
+[2026/12/15 18:28:55.515 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:55.515 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=3] [version=1]
+[2026/12/15 18:28:55.709 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=1] [neededSchemaVersion=2] ["elapsed time"=1.927758ms] [gotSchemaVersion=2] [phyTblIDs="[4]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:55.726 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:55.726 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=5] [version=2]
+[2026/12/15 18:28:55.831 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=2] [neededSchemaVersion=3] ["elapsed time"=3.973541ms] [gotSchemaVersion=3] [phyTblIDs="[6]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:55.840 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:55.840 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=7] [version=3]
+[2026/12/15 18:28:55.943 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=3] [neededSchemaVersion=4] ["elapsed time"=1.336792ms] [gotSchemaVersion=4] [phyTblIDs="[8]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:55.955 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:55.955 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=9] [version=4]
+[2026/12/15 18:28:56.055 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=4] [neededSchemaVersion=5] ["elapsed time"=1.520721ms] [gotSchemaVersion=5] [phyTblIDs="[10]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.064 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.064 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=11] [version=5]
+[2026/12/15 18:28:56.181 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=5] [neededSchemaVersion=6] ["elapsed time"=1.62462ms] [gotSchemaVersion=6] [phyTblIDs="[12]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.189 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.190 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=13] [version=6]
+[2026/12/15 18:28:56.280 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=6] [neededSchemaVersion=7] ["elapsed time"=1.738285ms] [gotSchemaVersion=7] [phyTblIDs="[14]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.292 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.292 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=15] [version=7]
+[2026/12/15 18:28:56.392 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=7] [neededSchemaVersion=8] ["elapsed time"=1.170304ms] [gotSchemaVersion=8] [phyTblIDs="[16]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.394 +00:00] [WARN] [runaway.go:85] ["failed to start runaway manager loop, please check whether the bootstrap or update is finished"] [error="[schema:1146]Table 'mysql.tidb_runaway_watch' doesn't exist"]
+[2026/12/15 18:28:56.403 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.403 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=17] [version=8]
+[2026/12/15 18:28:56.459 +00:00] [INFO] [pd.go:444] ["adaptive update ts interval state transition"] [configuredInterval=2s] [prevAdaptiveUpdateInterval=2s] [newAdaptiveUpdateInterval=2s] [requiredStaleness=0s] [prevState=unknown(0)] [newState=normal]
+[2026/12/15 18:28:56.492 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=8] [neededSchemaVersion=9] ["elapsed time"=1.356876ms] [gotSchemaVersion=9] [phyTblIDs="[18]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.503 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.503 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=19] [version=9]
+[2026/12/15 18:28:56.596 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=9] [neededSchemaVersion=10] ["elapsed time"=1.890786ms] [gotSchemaVersion=10] [phyTblIDs="[20]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.608 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.608 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=21] [version=10]
+[2026/12/15 18:28:56.721 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=10] [neededSchemaVersion=11] ["elapsed time"=1.412276ms] [gotSchemaVersion=11] [phyTblIDs="[22]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.731 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.731 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=23] [version=11]
+[2026/12/15 18:28:56.828 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=11] [neededSchemaVersion=12] ["elapsed time"=1.663615ms] [gotSchemaVersion=12] [phyTblIDs="[24]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.837 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.837 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=25] [version=12]
+[2026/12/15 18:28:56.963 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=12] [neededSchemaVersion=13] ["elapsed time"=2.091574ms] [gotSchemaVersion=13] [phyTblIDs="[26]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:56.971 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:56.971 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=27] [version=13]
+[2026/12/15 18:28:57.065 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=13] [neededSchemaVersion=14] ["elapsed time"=1.301692ms] [gotSchemaVersion=14] [phyTblIDs="[28]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.076 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.076 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=29] [version=14]
+[2026/12/15 18:28:57.163 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=14] [neededSchemaVersion=15] ["elapsed time"=1.037369ms] [gotSchemaVersion=15] [phyTblIDs="[30]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.171 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.171 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=31] [version=15]
+[2026/12/15 18:28:57.254 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=15] [neededSchemaVersion=16] ["elapsed time"=1.200401ms] [gotSchemaVersion=16] [phyTblIDs="[32]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.266 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.266 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=33] [version=16]
+[2026/12/15 18:28:57.358 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=16] [neededSchemaVersion=17] ["elapsed time"=1.506425ms] [gotSchemaVersion=17] [phyTblIDs="[34]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.368 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.369 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=35] [version=17]
+[2026/12/15 18:28:57.394 +00:00] [INFO] [info.go:1237] [SetTiFlashGroupConfig]
+[2026/12/15 18:28:57.451 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=17] [neededSchemaVersion=18] ["elapsed time"=1.565689ms] [gotSchemaVersion=18] [phyTblIDs="[36]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.460 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.460 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=37] [version=18]
+[2026/12/15 18:28:57.555 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=18] [neededSchemaVersion=19] ["elapsed time"=1.391896ms] [gotSchemaVersion=19] [phyTblIDs="[38]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.563 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.563 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=39] [version=19]
+[2026/12/15 18:28:57.668 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=19] [neededSchemaVersion=20] ["elapsed time"=1.243185ms] [gotSchemaVersion=20] [phyTblIDs="[40]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.680 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.680 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=41] [version=20]
+[2026/12/15 18:28:57.800 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=20] [neededSchemaVersion=21] ["elapsed time"=978.743µs] [gotSchemaVersion=21] [phyTblIDs="[42]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.809 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.809 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=43] [version=21]
+[2026/12/15 18:28:57.900 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=21] [neededSchemaVersion=22] ["elapsed time"=805.866µs] [gotSchemaVersion=22] [phyTblIDs="[44]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:57.910 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:57.910 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=45] [version=22]
+[2026/12/15 18:28:58.003 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=22] [neededSchemaVersion=23] ["elapsed time"=1.409352ms] [gotSchemaVersion=23] [phyTblIDs="[46]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.015 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.015 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=47] [version=23]
+[2026/12/15 18:28:58.096 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=23] [neededSchemaVersion=24] ["elapsed time"=1.047862ms] [gotSchemaVersion=24] [phyTblIDs="[48]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.104 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.104 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=49] [version=24]
+[2026/12/15 18:28:58.194 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=24] [neededSchemaVersion=25] ["elapsed time"=1.344595ms] [gotSchemaVersion=25] [phyTblIDs="[50]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.204 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.204 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=51] [version=25]
+[2026/12/15 18:28:58.300 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=25] [neededSchemaVersion=26] ["elapsed time"=901.773µs] [gotSchemaVersion=26] [phyTblIDs="[52]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.311 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.311 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=53] [version=26]
+[2026/12/15 18:28:58.392 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=26] [neededSchemaVersion=27] ["elapsed time"=1.567127ms] [gotSchemaVersion=27] [phyTblIDs="[54]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.406 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.406 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=55] [version=27]
+[2026/12/15 18:28:58.504 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=27] [neededSchemaVersion=28] ["elapsed time"=1.211514ms] [gotSchemaVersion=28] [phyTblIDs="[56]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.512 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.512 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=57] [version=28]
+[2026/12/15 18:28:58.593 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=28] [neededSchemaVersion=29] ["elapsed time"=1.022641ms] [gotSchemaVersion=29] [phyTblIDs="[58]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.601 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.601 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=59] [version=29]
+[2026/12/15 18:28:58.692 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=29] [neededSchemaVersion=30] ["elapsed time"=1.026222ms] [gotSchemaVersion=30] [phyTblIDs="[60]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.701 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.701 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=61] [version=30]
+[2026/12/15 18:28:58.800 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=30] [neededSchemaVersion=31] ["elapsed time"=1.359736ms] [gotSchemaVersion=31] [phyTblIDs="[62]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.808 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.808 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=63] [version=31]
+[2026/12/15 18:28:58.906 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=31] [neededSchemaVersion=32] ["elapsed time"=1.465541ms] [gotSchemaVersion=32] [phyTblIDs="[64]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:58.918 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:58.918 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=65] [version=32]
+[2026/12/15 18:28:59.011 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=32] [neededSchemaVersion=33] ["elapsed time"=968.433µs] [gotSchemaVersion=33] [phyTblIDs="[66]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:59.019 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:59.019 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=67] [version=33]
+[2026/12/15 18:28:59.114 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=33] [neededSchemaVersion=34] ["elapsed time"=2.223941ms] [gotSchemaVersion=34] [phyTblIDs="[68]"] [actionTypes="[21]"] [diffTypes="[\"create view\"]"]
+[2026/12/15 18:28:59.125 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:59.125 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=69] [version=34]
+[2026/12/15 18:28:59.244 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=34] [neededSchemaVersion=35] ["elapsed time"=1.425894ms] [gotSchemaVersion=35] [phyTblIDs="[70]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:28:59.255 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:28:59.255 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=71] [version=35]
+[2026/12/15 18:29:00.443 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=35] [neededSchemaVersion=36] ["elapsed time"=1.351283ms] [gotSchemaVersion=36] [phyTblIDs="[72]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:00.455 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:00.455 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=73] [version=36]
+[2026/12/15 18:29:00.587 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=36] [neededSchemaVersion=37] ["elapsed time"=1.510274ms] [gotSchemaVersion=37] [phyTblIDs="[74]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:00.599 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:00.599 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=75] [version=37]
+[2026/12/15 18:29:00.705 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=37] [neededSchemaVersion=38] ["elapsed time"=1.972527ms] [gotSchemaVersion=38] [phyTblIDs="[76]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:00.717 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:00.717 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=77] [version=38]
+[2026/12/15 18:29:00.828 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=38] [neededSchemaVersion=39] ["elapsed time"=1.56122ms] [gotSchemaVersion=39] [phyTblIDs="[78]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:00.841 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:00.841 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=79] [version=39]
+[2026/12/15 18:29:00.941 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=39] [neededSchemaVersion=40] ["elapsed time"=2.016312ms] [gotSchemaVersion=40] [phyTblIDs="[80]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:00.952 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:00.952 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=81] [version=40]
+[2026/12/15 18:29:01.066 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=40] [neededSchemaVersion=41] ["elapsed time"=1.622413ms] [gotSchemaVersion=41] [phyTblIDs="[82]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.085 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.085 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=83] [version=41]
+[2026/12/15 18:29:01.191 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=41] [neededSchemaVersion=42] ["elapsed time"=1.575944ms] [gotSchemaVersion=42] [phyTblIDs="[84]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.200 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.200 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=85] [version=42]
+[2026/12/15 18:29:01.303 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=42] [neededSchemaVersion=43] ["elapsed time"=1.883614ms] [gotSchemaVersion=43] [phyTblIDs="[86]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.313 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.313 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=87] [version=43]
+[2026/12/15 18:29:01.407 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=43] [neededSchemaVersion=44] ["elapsed time"=1.257245ms] [gotSchemaVersion=44] [phyTblIDs="[88]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.418 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.418 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=89] [version=44]
+[2026/12/15 18:29:01.504 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=44] [neededSchemaVersion=45] ["elapsed time"=1.893276ms] [gotSchemaVersion=45] [phyTblIDs="[90]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.516 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.516 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=91] [version=45]
+[2026/12/15 18:29:01.621 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=45] [neededSchemaVersion=46] ["elapsed time"=1.441837ms] [gotSchemaVersion=46] [phyTblIDs="[92]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.633 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.633 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=93] [version=46]
+[2026/12/15 18:29:01.728 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=46] [neededSchemaVersion=47] ["elapsed time"=1.207267ms] [gotSchemaVersion=47] [phyTblIDs="[94]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.739 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.739 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=95] [version=47]
+[2026/12/15 18:29:01.824 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=47] [neededSchemaVersion=48] ["elapsed time"=1.367725ms] [gotSchemaVersion=48] [phyTblIDs="[96]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.836 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.836 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=97] [version=48]
+[2026/12/15 18:29:01.922 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=48] [neededSchemaVersion=49] ["elapsed time"=1.114223ms] [gotSchemaVersion=49] [phyTblIDs="[98]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:01.929 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:01.930 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=99] [version=49]
+[2026/12/15 18:29:02.039 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=49] [neededSchemaVersion=50] ["elapsed time"=1.086036ms] [gotSchemaVersion=50] [phyTblIDs="[100]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:02.052 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:02.052 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=101] [version=50]
+[2026/12/15 18:29:02.163 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=50] [neededSchemaVersion=51] ["elapsed time"=2.729805ms] [gotSchemaVersion=51] [phyTblIDs="[]"] [actionTypes="[]"] [diffTypes="[\"create schema\"]"]
+[2026/12/15 18:29:02.176 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:02.176 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=103] [version=51]
+[2026/12/15 18:29:02.265 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=51] [neededSchemaVersion=52] ["elapsed time"=2.013073ms] [gotSchemaVersion=52] [phyTblIDs="[104]"] [actionTypes="[21]"] [diffTypes="[\"create view\"]"]
+[2026/12/15 18:29:02.285 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:02.285 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=105] [version=52]
+[2026/12/15 18:29:02.384 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=52] [neededSchemaVersion=53] ["elapsed time"=3.257406ms] [gotSchemaVersion=53] [phyTblIDs="[106]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:02.404 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:02.404 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=107] [version=53]
+[2026/12/15 18:29:02.404 +00:00] [INFO] [runaway.go:77] ["preparations for the runaway manager are finished and start runaway manager loop"]
+[2026/12/15 18:29:02.404 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=runawayRecordFlushLoop]
+[2026/12/15 18:29:02.404 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=runawayWatchSyncLoop]
+[2026/12/15 18:29:02.404 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=runawayStartLoop]
+[2026/12/15 18:29:02.509 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=53] [neededSchemaVersion=54] ["elapsed time"=1.230538ms] [gotSchemaVersion=54] [phyTblIDs="[108]"] [actionTypes="[3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:02.519 +00:00] [INFO] [domain.go:1063] ["session manager is nil"]
+[2026/12/15 18:29:02.519 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=109] [version=54]
+[2026/12/15 18:29:02.695 +00:00] [INFO] [manager.go:503] ["get owner"] ["owner info"="[log-backup] /tidb/br-stream/owner ownerManager 1b39028e-3dcf-44f6-a72e-cb93f16cebac"] ["owner key"=/tidb/br-stream/owner/5b2da27af6e6e822] [ownerID=1b39028e-3dcf-44f6-a72e-cb93f16cebac] [op=none]
+[2026/12/15 18:29:02.695 +00:00] [INFO] [manager.go:331] ["become owner"] ["owner info"="[log-backup] /tidb/br-stream/owner ownerManager 1b39028e-3dcf-44f6-a72e-cb93f16cebac"]
+[2026/12/15 18:29:02.729 +00:00] [INFO] [bootstrap.go:788] ["upgrade successful in bootstrap"] ["take time"=7.301480517s]
+[2026/12/15 18:29:02.749 +00:00] [INFO] [manager.go:414] ["failed to campaign"] ["owner info"="[ddl] /tidb/ddl/fg/owner ownerManager f7f8564e-7207-4afc-b1c4-b90583d62563"] [error="context canceled"]
+[2026/12/15 18:29:02.749 +00:00] [INFO] [manager.go:398] ["break campaign loop, context is done"] ["owner info"="[ddl] /tidb/ddl/fg/owner ownerManager f7f8564e-7207-4afc-b1c4-b90583d62563"]
+[2026/12/15 18:29:02.757 +00:00] [INFO] [delete_range.go:162] ["closing delRange"] [category=ddl]
+[2026/12/15 18:29:02.757 +00:00] [INFO] [session_pool.go:94] ["closing session pool"] [category=ddl]
+[2026/12/15 18:29:02.757 +00:00] [INFO] [ddl.go:1034] ["DDL closed"] [category=ddl] [ID=f7f8564e-7207-4afc-b1c4-b90583d62563] ["take time"=15.582604ms]
+[2026/12/15 18:29:02.757 +00:00] [INFO] [ddl.go:756] ["stop DDL"] [category=ddl] [ID=f7f8564e-7207-4afc-b1c4-b90583d62563]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [domain.go:3068] ["releaseServerID succeed"] [serverID=198]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=requestUnitsWriterLoop]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [domain.go:935] ["topologySyncerKeeper exited."]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [domain.go:911] ["globalConfigSyncerKeeper exited."]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=globalConfigSyncerKeeper]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=topologySyncerKeeper]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [domain.go:885] ["infoSyncerKeeper exited."]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=infoSyncerKeeper]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [domain.go:3132] ["serverIDKeeper exited."]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [manager.go:425] ["watch owner finished"] ["owner info"="[log-backup] /tidb/br-stream/owner ownerManager 1b39028e-3dcf-44f6-a72e-cb93f16cebac"] []
+[2026/12/15 18:29:02.771 +00:00] [INFO] [manager.go:340] ["retire owner"] ["owner info"="[log-backup] /tidb/br-stream/owner ownerManager 1b39028e-3dcf-44f6-a72e-cb93f16cebac"]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=mdlCheckLoop]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [manager.go:429] ["is not the owner"] ["owner info"="[log-backup] /tidb/br-stream/owner ownerManager 1b39028e-3dcf-44f6-a72e-cb93f16cebac"]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [manager.go:398] ["break campaign loop, context is done"] ["owner info"="[log-backup] /tidb/br-stream/owner ownerManager 1b39028e-3dcf-44f6-a72e-cb93f16cebac"]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [domain.go:1102] ["loadSchemaInLoop exited."]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=loadSchemaInLoop]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=runawayRecordFlushLoop]
+[2026/12/15 18:29:02.771 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=runawayWatchSyncLoop]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [domain.go:857] ["topNSlowQueryLoop exited."]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=topNSlowQueryLoop]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [domain.go:1587] ["closestReplicaReadCheckLoop exited."]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [advancer_cliext.go:160] ["Start collecting remaining events in the channel."] [category="log backup advancer"] [remained=0]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=closestReplicaReadCheckLoop]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [owner_daemon.go:87] ["daemon loop exits"] [id=1b39028e-3dcf-44f6-a72e-cb93f16cebac] [daemon-id=LogBackup::Advancer]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [advancer_cliext.go:165] ["Finish collecting remaining events in the channel."] [category="log backup advancer"]
+[2026/12/15 18:29:02.783 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=logBackupAdvancer]
+[2026/12/15 18:29:02.784 +00:00] [INFO] [domain.go:1277] ["domain closed"] ["take time"=42.615934ms]
+[2026/12/15 18:29:02.784 +00:00] [INFO] [tidb.go:85] ["new domain"] [store=tikv-7719599559712695307] ["ddl lease"=45s] ["stats lease"=3s]
+[2026/12/15 18:29:02.811 +00:00] [WARN] [info.go:367] ["init TiFlashReplicaManager"]
+[2026/12/15 18:29:02.856 +00:00] [INFO] [domain.go:3047] [acquireServerID] [serverID=896] ["lease id"=f97a27af6e6e658]
+[2026/12/15 18:29:02.865 +00:00] [INFO] [controller.go:198] ["load resource controller config"] [config="{\"degraded-mode-wait-duration\":\"0s\",\"ltb-max-wait-duration\":\"30s\",\"ltb-token-rpc-max-delay\":\"1s\",\"request-unit\":{\"read-base-cost\":0.125,\"read-per-batch-base-cost\":0.5,\"read-cost-per-byte\":0.0000152587890625,\"write-base-cost\":1,\"write-per-batch-base-cost\":1,\"write-cost-per-byte\":0.0009765625,\"read-cpu-ms-cost\":0.3333333333333333},\"enable-controller-trace-log\":\"false\",\"token-rpc-params\":{\"wait-retry-interval\":\"50ms\",\"wait-retry-times\":20}}"] [ru-config="{\"ReadBaseCost\":0.125,\"ReadPerBatchBaseCost\":0.5,\"ReadBytesCost\":0.0000152587890625,\"WriteBaseCost\":1,\"WritePerBatchBaseCost\":1,\"WriteBytesCost\":0.0009765625,\"CPUMsCost\":0.3333333333333333,\"LTBMaxWaitDuration\":30000000000,\"WaitRetryInterval\":50000000,\"WaitRetryTimes\":20,\"DegradedModeWaitDuration\":0}"]
+[2026/12/15 18:29:02.899 +00:00] [INFO] [domain.go:406] ["full load InfoSchema success"] [isV2=true] [currentSchemaVersion=0] [neededSchemaVersion=54] ["elapsed time"=30.909643ms]
+[2026/12/15 18:29:02.905 +00:00] [INFO] [domain.go:809] ["full load and reset schema validator"]
+[2026/12/15 18:29:02.911 +00:00] [INFO] [ddl.go:787] ["start DDL"] [category=ddl] [ID=f7f8564e-7207-4afc-b1c4-b90583d62563] [runWorker=true] [jobVersion=v2]
+[2026/12/15 18:29:02.912 +00:00] [INFO] [ddl.go:764] ["start delRangeManager OK"] [category=ddl] ["is a emulator"=false]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [manager.go:300] ["start campaign owner with existing session"] [ownerInfo="[ddl] /tidb/ddl/fg/owner"] [lease=5cb7a27af6e6ad7b]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [env.go:109] ["the ingest sorted directory"] [category=ddl-ingest] ["data path"=/tmp/tidb/tmp_ddl-4000]
+[2026/12/15 18:29:02.924 +00:00] [WARN] [backend_mgr.go:97] ["ingest backfill may not be available"] [category=ddl-ingest] [error="the available disk space(1445302272) in /tmp/tidb/tmp_ddl-4000 should be greater than @@tidb_ddl_disk_quota(107374182400)"]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [env.go:81] ["init global ingest backend environment finished"] [category=ddl-ingest] ["memory limitation"=33707577344] ["disk usage info"="disk usage: 167528341504/168973643776, backend usage: 0"] ["max open file number"=524287] ["lightning is initialized"=true]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=loadSchemaInLoop]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=mdlCheckLoop]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=topNSlowQueryLoop]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=infoSyncerKeeper]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=globalConfigSyncerKeeper]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=runawayStartLoop]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=requestUnitsWriterLoop]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=topologySyncerKeeper]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=closestReplicaReadCheckLoop]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [owner_daemon.go:70] ["begin advancer daemon"] [daemon-id=LogBackup::Advancer]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [manager.go:295] ["start campaign owner"] [ownerInfo="[log-backup] /tidb/br-stream/owner"]
+[2026/12/15 18:29:02.924 +00:00] [INFO] [runaway.go:68] ["try to start runaway manager loop"]
+[2026/12/15 18:29:02.942 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=logBackupAdvancer]
+[2026/12/15 18:29:02.943 +00:00] [INFO] [owner_daemon.go:81] ["begin running daemon"] [id=47c8aa23-61cd-41cf-81f6-d12b6103397c] [daemon-id=LogBackup::Advancer]
+[2026/12/15 18:29:02.948 +00:00] [INFO] [manager.go:295] ["start campaign owner"] [ownerInfo="[bindinfo] /tidb/bindinfo/owner"]
+[2026/12/15 18:29:02.952 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=globalBindHandleWorkerLoop]
+[2026/12/15 18:29:02.952 +00:00] [WARN] [sysvar_cache.go:49] ["sysvar cache is empty, triggering rebuild"]
+[2026/12/15 18:29:02.960 +00:00] [INFO] [sysvar.go:2954] ["set resource control"] [enable=true]
+[2026/12/15 18:29:02.962 +00:00] [INFO] [controller.go:496] ["[resource group controller] create resource group cost controller"] [name=default]
+[2026/12/15 18:29:03.003 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=loadPrivilegeInLoop]
+[2026/12/15 18:29:03.011 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=LoadSysVarCacheLoop]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=PlanReplayerTaskCollectHandle]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=PlanReplayerTaskDumpHandle]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=dumpFileGcChecker]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=HistoricalStatsWorker]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [domain.go:2204] ["PlanReplayerTaskDumpHandle started"]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [plan_replayer.go:409] ["planReplayerTaskDumpWorker started."]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [domain.go:2182] ["PlanReplayerTaskCollectHandle started"]
+[2026/12/15 18:29:03.021 +00:00] [INFO] [domain.go:2236] ["dumpFileGcChecker started"]
+[2026/12/15 18:29:03.022 +00:00] [INFO] [domain.go:2269] ["HistoricalStatsWorker started"]
+[2026/12/15 18:29:03.022 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=loadStatsWorker]
+[2026/12/15 18:29:03.022 +00:00] [INFO] [manager.go:295] ["start campaign owner"] [ownerInfo="[stats] /tidb/stats/owner"]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=indexUsageWorker]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=asyncLoadHistogram]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=deltaUpdateTickerWorker]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=dumpColStatsUsageWorker]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=gcStatsWorker]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=autoAnalyzeWorker]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=analyzeJobsCleanupWorker]
+[2026/12/15 18:29:03.027 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=RemoveInitStatsFromInternalSessions]
+[2026/12/15 18:29:03.028 +00:00] [INFO] [domain.go:2464] ["start load stats sub workers"] ["worker count"=5]
+[2026/12/15 18:29:03.028 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=planCacheEvictTrigger]
+[2026/12/15 18:29:03.028 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=planCacheMetricsAndVars]
+[2026/12/15 18:29:03.028 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=loadSigningCertLoop]
+[2026/12/15 18:29:03.028 +00:00] [INFO] [domain.go:2691] ["deltaUpdateTickerWorker started."]
+[2026/12/15 18:29:03.028 +00:00] [INFO] [domain.go:2666] ["dumpColStatsUsageWorker started."]
+[2026/12/15 18:29:03.029 +00:00] [INFO] [gc_worker.go:195] [start] [category="gc worker"] [uuid=689ebdc56ac0009]
+[2026/12/15 18:29:03.029 +00:00] [INFO] [notifier.go:225] ["etcd notify loop to watch timer events started"] [EtcdKey=/tidb/timer/cluster/1/notify/c7e241a3-08e8-4259-bb8b-798bd26c637e]
+[2026/12/15 18:29:03.030 +00:00] [INFO] [bootstrap.go:763] ["complete to load the meta in the lite mode"] [category=stats]
+[2026/12/15 18:29:03.030 +00:00] [INFO] [task_manager.go:243] ["scale ttl worker"] [ttl-worker=job-manager] [ttl-worker=task-manager] [originalCount=0] [newCount=4]
+[2026/12/15 18:29:03.031 +00:00] [INFO] [task_manager.go:243] ["scale ttl worker"] [ttl-worker=job-manager] [ttl-worker=task-manager] [originalCount=0] [newCount=4]
+[2026/12/15 18:29:03.037 +00:00] [INFO] [bootstrap.go:769] ["complete to load the histogram in the lite mode"] [category=stats]
+[2026/12/15 18:29:03.040 +00:00] [INFO] [handle.go:280] ["adjust memory limit for cgroup v2"] [before=62.79GiB] [after=62.79GiB]
+[2026/12/15 18:29:03.040 +00:00] [INFO] [handle.go:285] ["initialize node resource"] [total-cpu=2] [total-mem=62.79GiB]
+[2026/12/15 18:29:03.042 +00:00] [INFO] [manager.go:108] ["adjust memory limit for cgroup v2"] [before=62.79GiB] [after=62.79GiB]
+[2026/12/15 18:29:03.042 +00:00] [INFO] [manager.go:113] ["build task executor manager"] [total-cpu=2] [total-mem=62.79GiB]
+[2026/12/15 18:29:03.043 +00:00] [INFO] [domain.go:2500] ["init stats info time"] [lite=true] ["take time"=20.898529ms]
+[2026/12/15 18:29:03.043 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=RemoveInitStatsFromInternalSessions]
+[2026/12/15 18:29:03.043 +00:00] [INFO] [domain.go:2627] ["gcStatsWorker started."]
+[2026/12/15 18:29:03.060 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=distTaskFrameworkLoop]
+[2026/12/15 18:29:03.060 +00:00] [INFO] [manager.go:146] ["task executor manager start"]
+[2026/12/15 18:29:03.060 +00:00] [WARN] [misc.go:468] ["Automatic TLS Certificate creation is disabled"] []
+[2026/12/15 18:29:03.060 +00:00] [INFO] [domain.go:1758] ["dist task executor manager started"]
+[2026/12/15 18:29:03.060 +00:00] [INFO] [cpu.go:97] ["sql cpu collector started"]
+[2026/12/15 18:29:03.060 +00:00] [INFO] [http_status.go:102] ["for status and metrics report"] ["listening on addr"=0.0.0.0:10080]
+[2026/12/15 18:29:03.064 +00:00] [INFO] [server.go:311] ["server is running MySQL protocol"] [addr=0.0.0.0:4000]
+[2026/12/15 18:29:03.064 +00:00] [INFO] [server.go:325] ["server is running MySQL protocol"] [socket=/tmp/tidb-4000.sock]
+[2026/12/15 18:29:03.066 +00:00] [INFO] [store.go:76] ["new store"] [path=tikv://linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379]
+[2026/12/15 18:29:03.073 +00:00] [INFO] [pd_service_discovery.go:1023] ["[pd] switch leader"] [new-leader=http://linkedin-tidb-pd1:2379] [old-leader=]
+[2026/12/15 18:29:03.073 +00:00] [INFO] [pd_service_discovery.go:499] ["[pd] init cluster id"] [cluster-id=7719599559712695307]
+[2026/12/15 18:29:03.074 +00:00] [INFO] [client.go:532] ["[pd] changing service mode"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:29:03.074 +00:00] [INFO] [tso_client.go:296] ["[tso] switch dc tso global allocator serving url"] [dc-location=global] [new-url=http://linkedin-tidb-pd1:2379]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [client.go:538] ["[pd] service mode changed"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_dispatcher.go:140] ["[tso] start tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_dispatcher.go:158] ["[tso] exit tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [pd_service_discovery.go:552] ["[pd] exit member loop due to context canceled"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_dispatcher.go:198] ["[tso] tso dispatcher created"] [dc-location=global]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_dispatcher.go:201] ["[tso] exit tso dispatcher"] [dc-location=global]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_dispatcher.go:476] ["[tso] start tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:29:03.075 +00:00] [ERROR] [tso_client.go:366] ["[tso] update connection contexts failed"] [dc=global] [error="rpc error: code = Canceled desc = context canceled"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_dispatcher.go:490] ["[tso] exit tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_client.go:132] ["[tso] start tso dispatcher check loop"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_client.go:147] ["[tso] exit tso dispatcher check loop"]
+[2026/12/15 18:29:03.075 +00:00] [WARN] [resource_manager_client.go:308] ["[resource_manager] get token stream error"] [error="rpc error: code = Canceled desc = context canceled"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [resource_manager_client.go:296] ["[resource manager] exit resource token dispatcher"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_client.go:157] ["[tso] closing tso client"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_client.go:162] ["[tso] close tso client"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [tso_client.go:164] ["[tso] tso client is closed"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [pd_service_discovery.go:642] ["[pd] close pd service discovery client"]
+[2026/12/15 18:29:03.075 +00:00] [INFO] [store.go:82] ["new store with retry success"]
+[2026/12/15 18:29:03.077 +00:00] [INFO] [manager.go:295] ["start campaign owner"] [ownerInfo="[autoid] tidb/autoid/leader"]
+[2026/12/15 18:29:03.081 +00:00] [INFO] [http_status.go:513] ["register auto service at"] [addr=linkedin-tidb-tidb2:10080]
+[2026/12/15 18:29:03.088 +00:00] [INFO] [manager.go:503] ["get owner"] ["owner info"="[autoid] tidb/autoid/leader ownerManager linkedin-tidb-tidb2:10080"] ["owner key"=tidb/autoid/leader/5cb7a27af6e6aee2] [ownerID=linkedin-tidb-tidb2:10080] [op=none]
+[2026/12/15 18:29:03.088 +00:00] [INFO] [manager.go:331] ["become owner"] ["owner info"="[autoid] tidb/autoid/leader ownerManager linkedin-tidb-tidb2:10080"]
+[2026/12/15 18:29:03.088 +00:00] [INFO] [autoid.go:601] ["leader change of autoid service, this node become owner"] [addr=linkedin-tidb-tidb2:10080] [category="autoid service"]
+[2026/12/15 18:29:03.932 +00:00] [INFO] [runaway.go:77] ["preparations for the runaway manager are finished and start runaway manager loop"]
+[2026/12/15 18:29:03.932 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=runawayRecordFlushLoop]
+[2026/12/15 18:29:03.932 +00:00] [INFO] [wait_group_wrapper.go:133] ["background process started"] [source=domain] [process=runawayWatchSyncLoop]
+[2026/12/15 18:29:03.932 +00:00] [INFO] [wait_group_wrapper.go:140] ["background process exited"] [source=domain] [process=runawayStartLoop]
+[2026/12/15 18:29:04.460 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=4] [addr=linkedin-tidb-tikv1:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:04.461 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=10] [addr=linkedin-tidb-tikv3:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:04.461 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=1] [addr=linkedin-tidb-tikv5:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:04.461 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=3] [addr=linkedin-tidb-tikv4:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:04.461 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=5] [addr=linkedin-tidb-tikv6:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:04.925 +00:00] [INFO] [info.go:1237] [SetTiFlashGroupConfig]
+[2026/12/15 18:29:06.017 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=54] [neededSchemaVersion=55] ["elapsed time"=1.929717ms] [gotSchemaVersion=55] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[3,3,3,3,3]"] [diffTypes="[\"create table\"]"]
+[2026/12/15 18:29:06.166 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=115] [version=55]
+[2026/12/15 18:29:06.840 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=55] [neededSchemaVersion=56] ["elapsed time"=3.131972ms] [gotSchemaVersion=56] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[6,6,6,6,6]"] [diffTypes="[\"drop column\"]"]
+[2026/12/15 18:29:06.858 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=116] [version=56]
+[2026/12/15 18:29:10.647 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=56] [neededSchemaVersion=57] ["elapsed time"=1.725836ms] [gotSchemaVersion=57] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[6,6,6,6,6]"] [diffTypes="[\"drop column\"]"]
+[2026/12/15 18:29:10.659 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=116] [version=57]
+[2026/12/15 18:29:10.724 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=57] [neededSchemaVersion=58] ["elapsed time"=2.227181ms] [gotSchemaVersion=58] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[6,6,6,6,6]"] [diffTypes="[\"drop column\"]"]
+[2026/12/15 18:29:10.732 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=116] [version=58]
+[2026/12/15 18:29:10.825 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=58] [neededSchemaVersion=59] ["elapsed time"=2.43981ms] [gotSchemaVersion=59] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[6,6,6,6,6]"] [diffTypes="[\"drop column\"]"]
+[2026/12/15 18:29:10.848 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=116] [version=59]
+[2026/12/15 18:29:11.909 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=59] [neededSchemaVersion=60] ["elapsed time"=1.238426ms] [gotSchemaVersion=60] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[4,4,4,4,4]"] [diffTypes="[\"drop table\"]"]
+[2026/12/15 18:29:11.916 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=117] [version=60]
+[2026/12/15 18:29:11.985 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=60] [neededSchemaVersion=61] ["elapsed time"=1.332705ms] [gotSchemaVersion=61] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[4,4,4,4,4]"] [diffTypes="[\"drop table\"]"]
+[2026/12/15 18:29:11.996 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=117] [version=61]
+[2026/12/15 18:29:12.065 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=61] [neededSchemaVersion=62] ["elapsed time"=1.801533ms] [gotSchemaVersion=62] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[4,4,4,4,4]"] [diffTypes="[\"drop table\"]"]
+[2026/12/15 18:29:12.075 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=117] [version=62]
+[2026/12/15 18:29:12.753 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=62] [neededSchemaVersion=63] ["elapsed time"=2.410609ms] [gotSchemaVersion=63] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[25,25,25,25,25]"] [diffTypes="[\"recover table\"]"]
+[2026/12/15 18:29:12.765 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=118] [version=63]
+[2026/12/15 18:29:13.193 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=63] [neededSchemaVersion=64] ["elapsed time"=1.974664ms] [gotSchemaVersion=64] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[5,5,5,5,5]"] [diffTypes="[\"add column\"]"]
+[2026/12/15 18:29:13.202 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=119] [version=64]
+[2026/12/15 18:29:13.269 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=64] [neededSchemaVersion=65] ["elapsed time"=1.500186ms] [gotSchemaVersion=65] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[5,5,5,5,5]"] [diffTypes="[\"add column\"]"]
+[2026/12/15 18:29:13.278 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=119] [version=65]
+[2026/12/15 18:29:13.363 +00:00] [INFO] [domain.go:348] ["diff load InfoSchema success"] [isV2=true] [currentSchemaVersion=65] [neededSchemaVersion=66] ["elapsed time"=1.936859ms] [gotSchemaVersion=66] [phyTblIDs="[110,111,112,113,114]"] [actionTypes="[5,5,5,5,5]"] [diffTypes="[\"add column\"]"]
+[2026/12/15 18:29:13.387 +00:00] [INFO] [domain.go:1082] ["mdl gets lock, update self version to owner"] [jobID=119] [version=66]
+[2026/12/15 18:29:13.472 +00:00] [INFO] [domain.go:1102] ["loadSchemaInLoop exited."]
+[2026/12/15 18:29:13.472 +00:00] [ERROR] [misc.go:115] ["panic in the recoverable goroutine"] [label=domain] [funcInfo=loadSchemaInLoop] [r="runtime error: invalid memory address or nil pointer dereference"] [stack="github.com/pingcap/tidb/pkg/util.Recover\n\tpkg/util/misc.go:119\nruntime.gopanic\n\t/usr/local/go/src/runtime/panic.go:792\nruntime.panicmem\n\t/usr/local/go/src/runtime/panic.go:262\nruntime.sigpanic\n\t/usr/local/go/src/runtime/signal_unix.go:925\ngithub.com/pingcap/tidb/pkg/expression.ColumnInfos2ColumnsAndNames\n\tpkg/expression/expression.go:1076\ngithub.com/pingcap/tidb/pkg/table/tables.newPartitionExpr\n\tpkg/table/tables/partition.go:308\ngithub.com/pingcap/tidb/pkg/table/tables.newPartitionedTable\n\tpkg/table/tables/partition.go:118\ngithub.com/pingcap/tidb/pkg/table/tables.TableFromMeta\n\tpkg/table/tables/tables.go:228\ngithub.com/pingcap/tidb/pkg/infoschema.tableFromMeta\n\tpkg/infoschema/builder.go:914\ngithub.com/pingcap/tidb/pkg/infoschema.applyCreateTable\n\tpkg/infoschema/builder.go:691\ngithub.com/pingcap/tidb/pkg/infoschema.(*Builder).applyTableUpdateV2\n\tpkg/infoschema/infoschema_v2.go:1381\ngithub.com/pingcap/tidb/pkg/infoschema.applyTableUpdate\n\tpkg/infoschema/infoschema_v2.go:1242\ngithub.com/pingcap/tidb/pkg/infoschema.applyDefaultAction\n\tpkg/infoschema/builder.go:320\ngithub.com/pingcap/tidb/pkg/infoschema.(*Builder).ApplyDiff\n\tpkg/infoschema/builder.go:105\ngithub.com/pingcap/tidb/pkg/domain.(*Domain).tryLoadSchemaDiffs\n\tpkg/domain/domain.go:639\ngithub.com/pingcap/tidb/pkg/domain.(*Domain).loadInfoSchema\n\tpkg/domain/domain.go:343\ngithub.com/pingcap/tidb/pkg/domain.(*Domain).Reload\n\tpkg/domain/domain.go:780\ngithub.com/pingcap/tidb/pkg/domain.(*Domain).loadSchemaInLoop\n\tpkg/domain/domain.go:1118\ngithub.com/pingcap/tidb/pkg/domain.(*Domain).Start.func3\n\tpkg/domain/domain.go:1501\ngithub.com/pingcap/tidb/pkg/util.(*WaitGroupEnhancedWrapper).Run.func1\n\tpkg/util/wait_group_wrapper.go:99"]
+supervise[tidb-server]: exited with status 1 (start #1); restarting in 15 s
+supervise[tidb-server]: starting (start #2)
+[2026/12/15 18:29:43.557 +00:00] [INFO] [meminfo.go:179] ["use cgroup memory hook because TiDB is in the container"]
+[2026/12/15 18:29:43.557 +00:00] [INFO] [cpuprofile.go:113] ["parallel cpu profiler started"]
+[2026/12/15 18:29:43.557 +00:00] [INFO] [cgmon.go:60] ["cgroup monitor started"]
+[2026/12/15 18:29:43.557 +00:00] [INFO] [printer.go:52] ["Welcome to TiDB."] ["Release Version"=v8.5.2] [Edition=Community] ["Git Commit Hash"=f43a13324440f92209e2a9f04c0bbe9cf763978d] ["Git Branch"=HEAD] ["UTC Build Time"="2026-12-11 20:57:16"] [GoVersion=go1.24.13] ["Race Enabled"=false] ["Check Table Before Drop"=false]
+[2026/12/15 18:29:43.558 +00:00] [INFO] [cgmon.go:130] ["set the maxprocs"] [quota=16]
+[2026/12/15 18:29:43.558 +00:00] [INFO] [cgmon.go:154] ["set the memory limit"] [memLimit=67415154688]
+[2026/12/15 18:29:43.558 +00:00] [INFO] [printer.go:57] ["loaded config"] [config="{\"host\":\"0.0.0.0\",\"advertise-address\":\"linkedin-tidb-tidb2\",\"port\":4000,\"cors\":\"\",\"store\":\"tikv\",\"path\":\"linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379\",\"socket\":\"/tmp/tidb-4000.sock\",\"lease\":\"45s\",\"split-table\":true,\"token-limit\":1000,\"temp-dir\":\"/tmp/tidb\",\"tmp-storage-path\":\"/tmp/0_tidb/MC4wLjAuMDo0MDAwLzAuMC4wLjA6MTAwODA=/tmp-storage\",\"tmp-storage-quota\":-1,\"server-version\":\"\",\"version-comment\":\"\",\"tidb-edition\":\"\",\"tidb-release-version\":\"\",\"keyspace-name\":\"\",\"log\":{\"level\":\"info\",\"format\":\"text\",\"disable-timestamp\":null,\"enable-timestamp\":null,\"disable-error-stack\":null,\"enable-error-stack\":null,\"file\":{\"filename\":\"\",\"max-size\":300,\"max-days\":0,\"max-backups\":0,\"compression\":\"\"},\"slow-query-file\":\"tidb-slow.log\",\"expensive-threshold\":10000,\"general-log-file\":\"\",\"query-log-max-len\":4096,\"enable-slow-log\":true,\"slow-threshold\":300,\"record-plan-in-slow-log\":1,\"timeout\":0},\"instance\":{\"tidb_general_log\":false,\"tidb_pprof_sql_cpu\":false,\"ddl_slow_threshold\":300,\"tidb_expensive_query_time_threshold\":60,\"tidb_expensive_txn_time_threshold\":600,\"tidb_stmt_summary_enable_persistent\":false,\"tidb_stmt_summary_filename\":\"tidb-statements.log\",\"tidb_stmt_summary_file_max_days\":3,\"tidb_stmt_summary_file_max_size\":64,\"tidb_stmt_summary_file_max_backups\":0,\"tidb_enable_slow_log\":true,\"tidb_slow_log_threshold\":300,\"tidb_record_plan_in_slow_log\":1,\"tidb_check_mb4_value_in_utf8\":true,\"tidb_force_priority\":\"NO_PRIORITY\",\"tidb_memory_usage_alarm_ratio\":0.8,\"tidb_enable_collect_execution_info\":true,\"plugin_dir\":\"/data/deploy/plugin\",\"plugin_load\":\"\",\"max_connections\":0,\"tidb_enable_ddl\":true,\"tidb_enable_stats_owner\":true,\"tidb_rc_read_check_ts\":false,\"tidb_service_scope\":\"\"},\"security\":{\"skip-grant-table\":false,\"ssl-ca\":\"\",\"ssl-cert\":\"\",\"ssl-key\":\"\",\"cluster-ssl-ca\":\"\",\"cluster-ssl-cert\":\"\",\"cluster-ssl-key\":\"\",\"cluster-verify-cn\":null,\"session-token-signing-cert\":\"\",\"session-token-signing-key\":\"\",\"spilled-file-encryption-method\":\"plaintext\",\"enable-sem\":false,\"auto-tls\":false,\"tls-version\":\"\",\"rsa-key-size\":4096,\"secure-bootstrap\":false,\"auth-token-jwks\":\"\",\"auth-token-refresh-interval\":\"1h0m0s\",\"disconnect-on-expired-password\":true},\"status\":{\"status-host\":\"0.0.0.0\",\"metrics-addr\":\"\",\"status-port\":10080,\"metrics-interval\":15,\"report-status\":true,\"record-db-qps\":false,\"record-db-label\":false,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-concurrent-streams\":1024,\"grpc-initial-window-size\":2097152,\"grpc-max-send-msg-size\":2147483647},\"performance\":{\"max-procs\":2,\"max-memory\":0,\"server-memory-quota\":0,\"stats-lease\":\"3s\",\"stmt-count-limit\":5000,\"pseudo-estimate-ratio\":0.8,\"bind-info-lease\":\"3s\",\"txn-entry-size-limit\":6291456,\"txn-total-size-limit\":104857600,\"tcp-keep-alive\":true,\"tcp-no-delay\":true,\"cross-join\":true,\"distinct-agg-push-down\":false,\"max-txn-ttl\":3600000,\"index-usage-sync-lease\":\"\",\"plan-replayer-gc-lease\":\"10m\",\"gogc\":100,\"enforce-mpp\":false,\"stats-load-concurrency\":0,\"stats-load-queue-size\":1000,\"analyze-partition-concurrency-quota\":16,\"plan-replayer-dump-worker-concurrency\":1,\"enable-stats-cache-mem-quota\":true,\"committer-concurrency\":128,\"run-auto-analyze\":true,\"force-priority\":\"NO_PRIORITY\",\"memory-usage-alarm-ratio\":0.8,\"enable-load-fmsketch\":false,\"lite-init-stats\":true,\"force-init-stats\":true,\"concurrently-init-stats\":true,\"projection-push-down\":true},\"prepared-plan-cache\":{\"enabled\":true,\"capacity\":100,\"memory-guard-ratio\":0.1},\"opentracing\":{\"enable\":false,\"rpc-metrics\":false,\"sampler\":{\"type\":\"const\",\"param\":1,\"sampling-server-url\":\"\",\"max-operations\":0,\"sampling-refresh-interval\":0},\"reporter\":{\"queue-size\":0,\"buffer-flush-interval\":0,\"log-spans\":false,\"local-agent-host-port\":\"\"}},\"proxy-protocol\":{\"networks\":\"\",\"header-timeout\":5,\"fallbackable\":false},\"pd-client\":{\"pd-server-timeout\":3},\"tikv-client\":{\"grpc-connection-count\":4,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-compression-type\":\"none\",\"grpc-shared-buffer-pool\":false,\"grpc-initial-window-size\":134217728,\"grpc-initial-conn-window-size\":134217728,\"commit-timeout\":\"41s\",\"async-commit\":{\"keys-limit\":256,\"total-key-size-limit\":4096,\"safe-window\":2000000000,\"allowed-clock-drift\":500000000},\"batch-policy\":\"standard\",\"max-batch-size\":128,\"overload-threshold\":200,\"max-batch-wait-time\":0,\"batch-wait-size\":8,\"enable-chunk-rpc\":true,\"region-cache-ttl\":600,\"store-limit\":0,\"store-liveness-timeout\":\"1s\",\"copr-cache\":{\"capacity-mb\":1000},\"copr-req-timeout\":60000000000,\"ttl-refreshed-txn-size\":33554432,\"resolve-lock-lite-threshold\":16,\"max-concurrency-request-limit\":9223372036854775807,\"enable-replica-selector-v2\":true},\"compatible-kill-query\":false,\"pessimistic-txn\":{\"max-retry-count\":256,\"deadlock-history-capacity\":10,\"deadlock-history-collect-retryable\":false,\"pessimistic-auto-commit\":false,\"constraint-check-in-place-pessimistic\":true},\"max-index-length\":3072,\"index-limit\":64,\"table-column-count-limit\":1017,\"graceful-wait-before-shutdown\":0,\"alter-primary-key\":false,\"treat-old-version-utf8-as-utf8mb4\":true,\"enable-table-lock\":false,\"delay-clean-table-lock\":0,\"split-region-max-num\":1000,\"top-sql\":{\"receiver-address\":\"\"},\"repair-mode\":false,\"repair-table-list\":[],\"isolation-read\":{\"engines\":[\"tikv\",\"tiflash\",\"tidb\"]},\"new_collations_enabled_on_first_bootstrap\":true,\"experimental\":{\"allow-expression-index\":false},\"skip-register-to-dashboard\":false,\"enable-telemetry\":false,\"labels\":{},\"enable-global-index\":false,\"deprecate-integer-display-length\":true,\"enable-enum-length-limit\":true,\"stores-refresh-interval\":60,\"enable-tcp4-only\":false,\"enable-forwarding\":false,\"max-ballast-object-size\":0,\"ballast-object-size\":0,\"transaction-summary\":{\"transaction-summary-capacity\":500,\"transaction-id-digest-min-duration\":2147483647},\"enable-global-kill\":true,\"enable-32bits-connection-id\":true,\"initialize-sql-file\":\"\",\"enable-batch-dml\":false,\"mem-quota-query\":1073741824,\"oom-action\":\"cancel\",\"oom-use-tmp-storage\":true,\"check-mb4-value-in-utf8\":true,\"enable-collect-execution-info\":true,\"plugin\":{\"dir\":\"/data/deploy/plugin\",\"load\":\"\"},\"max-server-connections\":0,\"run-ddl\":true,\"disaggregated-tiflash\":false,\"autoscaler-type\":\"aws\",\"autoscaler-addr\":\"tiflash-autoscale-lb.tiflash-autoscale.svc.cluster.local:8081\",\"is-tiflashcompute-fixed-pool\":false,\"autoscaler-cluster-id\":\"\",\"use-autoscaler\":false,\"tidb-max-reuse-chunk\":64,\"tidb-max-reuse-column\":256,\"tidb-enable-exit-check\":false,\"in-mem-slow-query-topn-num\":30,\"in-mem-slow-query-recent-num\":500}"]
+[2026/12/15 18:29:43.558 +00:00] [INFO] [main.go:427] ["disable Prometheus push client"]
+[2026/12/15 18:29:43.558 +00:00] [INFO] [systime_mon.go:26] ["start system time monitor"]
+[2026/12/15 18:29:43.558 +00:00] [INFO] [store.go:76] ["new store"] [path=tikv://linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379]
+[2026/12/15 18:29:43.566 +00:00] [INFO] [pd_service_discovery.go:1023] ["[pd] switch leader"] [new-leader=http://linkedin-tidb-pd1:2379] [old-leader=]
+[2026/12/15 18:29:43.567 +00:00] [INFO] [pd_service_discovery.go:499] ["[pd] init cluster id"] [cluster-id=7719599559712695307]
+[2026/12/15 18:29:43.567 +00:00] [INFO] [client.go:532] ["[pd] changing service mode"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:29:43.567 +00:00] [INFO] [tso_client.go:296] ["[tso] switch dc tso global allocator serving url"] [dc-location=global] [new-url=http://linkedin-tidb-pd1:2379]
+[2026/12/15 18:29:43.568 +00:00] [INFO] [client.go:538] ["[pd] service mode changed"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:29:43.568 +00:00] [INFO] [tso_dispatcher.go:140] ["[tso] start tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:29:43.568 +00:00] [INFO] [tso_client.go:132] ["[tso] start tso dispatcher check loop"]
+[2026/12/15 18:29:43.568 +00:00] [INFO] [tso_dispatcher.go:198] ["[tso] tso dispatcher created"] [dc-location=global]
+[2026/12/15 18:29:43.568 +00:00] [INFO] [tso_dispatcher.go:723] ["[tso] switching tso rpc concurrency"] [old=0] [new=1]
+[2026/12/15 18:29:43.568 +00:00] [INFO] [tso_dispatcher.go:476] ["[tso] start tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:29:43.569 +00:00] [INFO] [tikv_driver.go:201] ["using API V1."]
+[2026/12/15 18:29:43.570 +00:00] [INFO] [store.go:82] ["new store with retry success"]
+[2026/12/15 18:29:43.573 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=2] [addr=linkedin-tidb-tikv2:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:43.574 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=5] [addr=linkedin-tidb-tikv6:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:43.574 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=1] [addr=linkedin-tidb-tikv5:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:43.575 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=4] [addr=linkedin-tidb-tikv1:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:43.575 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=10] [addr=linkedin-tidb-tikv3:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:43.583 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=3] [addr=linkedin-tidb-tikv4:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:43.591 +00:00] [INFO] [tidb.go:85] ["new domain"] [store=tikv-7719599559712695307] ["ddl lease"=45s] ["stats lease"=3s]
+[2026/12/15 18:29:43.640 +00:00] [WARN] [info.go:367] ["init TiFlashReplicaManager"]
+[2026/12/15 18:29:43.694 +00:00] [INFO] [domain.go:3047] [acquireServerID] [serverID=1511] ["lease id"=5b2da27af6e6ea0e]
+[2026/12/15 18:29:43.705 +00:00] [INFO] [controller.go:198] ["load resource controller config"] [config="{\"degraded-mode-wait-duration\":\"0s\",\"ltb-max-wait-duration\":\"30s\",\"ltb-token-rpc-max-delay\":\"1s\",\"request-unit\":{\"read-base-cost\":0.125,\"read-per-batch-base-cost\":0.5,\"read-cost-per-byte\":0.0000152587890625,\"write-base-cost\":1,\"write-per-batch-base-cost\":1,\"write-cost-per-byte\":0.0009765625,\"read-cpu-ms-cost\":0.3333333333333333},\"enable-controller-trace-log\":\"false\",\"token-rpc-params\":{\"wait-retry-interval\":\"50ms\",\"wait-retry-times\":20}}"] [ru-config="{\"ReadBaseCost\":0.125,\"ReadPerBatchBaseCost\":0.5,\"ReadBytesCost\":0.0000152587890625,\"WriteBaseCost\":1,\"WritePerBatchBaseCost\":1,\"WriteBytesCost\":0.0009765625,\"CPUMsCost\":0.3333333333333333,\"LTBMaxWaitDuration\":30000000000,\"WaitRetryInterval\":50000000,\"WaitRetryTimes\":20,\"DegradedModeWaitDuration\":0}"]
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x10 pc=0x37d16cf]
+
+goroutine 1 [running]:
+github.com/pingcap/tidb/pkg/expression.ColumnInfos2ColumnsAndNames({0x7bc49a8, 0xc00156b8c0}, {{0x0?, 0xc0029960d8?}, {0x0?, 0x1?}}, {{0x7c569a0, 0x1}, {0x7c569a0, 0x1}}, ...)
+	pkg/expression/expression.go:1076 +0x1ef
+github.com/pingcap/tidb/pkg/table/tables.newPartitionExpr(0xc0013fec40, 0x2, {0xc00114fd5c, 0x4}, {0xb719ca0, 0x0, 0x0}, {0xc0013fee00, 0x4, 0x4})
+	pkg/table/tables/partition.go:308 +0x139
+github.com/pingcap/tidb/pkg/table/tables.newPartitionedTable(0xc000c9bb00, 0xc0013fec40)
+	pkg/table/tables/partition.go:118 +0x29f
+github.com/pingcap/tidb/pkg/table/tables.TableFromMeta({0x28?, {0x0?, 0x0?, 0xc001c80008?}}, 0xc0013fec40)
+	pkg/table/tables/tables.go:228 +0xebf
+github.com/pingcap/tidb/pkg/infoschema.tableFromMeta({0x78?, {0x0?, 0x2?, 0xc0013fec40?}}, 0xc001d10430, 0xc0013fec40)
+	pkg/infoschema/builder.go:914 +0x86
+github.com/pingcap/tidb/pkg/infoschema.(*Builder).createSchemaTablesForDB(0xc00156b830, 0xc001d16a00, 0x7108a80, 0x43)
+	pkg/infoschema/builder.go:943 +0x18c
+github.com/pingcap/tidb/pkg/infoschema.(*Builder).InitWithDBInfos(0xc00156b830, {0xc001d18288, 0x3, 0x3}, {0xb719ca0, 0x0, 0x0}, {0xc002004250, 0x1, 0x1}, ...)
+	pkg/infoschema/builder.go:894 +0x245
+github.com/pingcap/tidb/pkg/domain.(*Domain).loadInfoSchema(0xc001776c88, 0x689ebded1d80003, 0x0)
+	pkg/domain/domain.go:400 +0x18a6
+github.com/pingcap/tidb/pkg/domain.(*Domain).Reload(0xc001776c88)
+	pkg/domain/domain.go:780 +0x185
+github.com/pingcap/tidb/pkg/domain.(*Domain).Init(0xc001776c88, 0xc0018c43a8, 0x0)
+	pkg/domain/domain.go:1454 +0x1353
+github.com/pingcap/tidb/pkg/session.(*domainMap).Get.func1()
+	pkg/session/tidb.go:97 +0x43f
+github.com/pingcap/tidb/pkg/util.RunWithRetry(0x1e, 0x1f4, 0xc002997988)
+	pkg/util/misc.go:71 +0x10d
+github.com/pingcap/tidb/pkg/session.(*domainMap).Get(0xb6e5270, {0x7bcd430, 0xc001ef6e40})
+	pkg/session/tidb.go:84 +0x26b
+github.com/pingcap/tidb/pkg/session.createSessionWithOpt({0x7bcd430, 0xc001ef6e40}, 0x0)
+	pkg/session/session.go:3781 +0x6e
+github.com/pingcap/tidb/pkg/session.createSession({0x7bcd430, 0xc001ef6e40})
+	pkg/session/session.go:3773 +0x49
+github.com/pingcap/tidb/pkg/session.createSessionsImpl({0x7bcd430, 0xc001ef6e40}, 0xa, 0x7105b58)
+	pkg/session/session.go:3758 +0xba
+github.com/pingcap/tidb/pkg/session.createSessions({0x7bcd430, 0xc001ef6e40}, 0xa)
+	pkg/session/session.go:3745 +0x58
+github.com/pingcap/tidb/pkg/session.bootstrapSessionImpl({0x7b8e280, 0xb719ca0}, {0x7bcd430, 0xc001ef6e40}, 0x7105b60)
+	pkg/session/session.go:3489 +0x7a9
+github.com/pingcap/tidb/pkg/session.BootstrapSession({0x7bcd430, 0xc001ef6e40})
+	pkg/session/session.go:3404 +0x5c
+main.createStoreDDLOwnerMgrAndDomain({0x0, 0x0})
+	cmd/tidb-server/main.go:416 +0x2a5
+main.main()
+	cmd/tidb-server/main.go:320 +0x754
+supervise[tidb-server]: exited with status 2 (start #2); restarting in 15 s
+supervise[tidb-server]: starting (start #3)
+[2026/12/15 18:29:58.800 +00:00] [INFO] [meminfo.go:179] ["use cgroup memory hook because TiDB is in the container"]
+[2026/12/15 18:29:58.800 +00:00] [INFO] [cpuprofile.go:113] ["parallel cpu profiler started"]
+[2026/12/15 18:29:58.801 +00:00] [INFO] [cgmon.go:60] ["cgroup monitor started"]
+[2026/12/15 18:29:58.801 +00:00] [INFO] [printer.go:52] ["Welcome to TiDB."] ["Release Version"=v8.5.2] [Edition=Community] ["Git Commit Hash"=f43a13324440f92209e2a9f04c0bbe9cf763978d] ["Git Branch"=HEAD] ["UTC Build Time"="2026-12-11 20:57:16"] [GoVersion=go1.24.13] ["Race Enabled"=false] ["Check Table Before Drop"=false]
+[2026/12/15 18:29:58.801 +00:00] [INFO] [cgmon.go:130] ["set the maxprocs"] [quota=16]
+[2026/12/15 18:29:58.801 +00:00] [INFO] [cgmon.go:154] ["set the memory limit"] [memLimit=67415154688]
+[2026/12/15 18:29:58.802 +00:00] [INFO] [printer.go:57] ["loaded config"] [config="{\"host\":\"0.0.0.0\",\"advertise-address\":\"linkedin-tidb-tidb2\",\"port\":4000,\"cors\":\"\",\"store\":\"tikv\",\"path\":\"linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379\",\"socket\":\"/tmp/tidb-4000.sock\",\"lease\":\"45s\",\"split-table\":true,\"token-limit\":1000,\"temp-dir\":\"/tmp/tidb\",\"tmp-storage-path\":\"/tmp/0_tidb/MC4wLjAuMDo0MDAwLzAuMC4wLjA6MTAwODA=/tmp-storage\",\"tmp-storage-quota\":-1,\"server-version\":\"\",\"version-comment\":\"\",\"tidb-edition\":\"\",\"tidb-release-version\":\"\",\"keyspace-name\":\"\",\"log\":{\"level\":\"info\",\"format\":\"text\",\"disable-timestamp\":null,\"enable-timestamp\":null,\"disable-error-stack\":null,\"enable-error-stack\":null,\"file\":{\"filename\":\"\",\"max-size\":300,\"max-days\":0,\"max-backups\":0,\"compression\":\"\"},\"slow-query-file\":\"tidb-slow.log\",\"expensive-threshold\":10000,\"general-log-file\":\"\",\"query-log-max-len\":4096,\"enable-slow-log\":true,\"slow-threshold\":300,\"record-plan-in-slow-log\":1,\"timeout\":0},\"instance\":{\"tidb_general_log\":false,\"tidb_pprof_sql_cpu\":false,\"ddl_slow_threshold\":300,\"tidb_expensive_query_time_threshold\":60,\"tidb_expensive_txn_time_threshold\":600,\"tidb_stmt_summary_enable_persistent\":false,\"tidb_stmt_summary_filename\":\"tidb-statements.log\",\"tidb_stmt_summary_file_max_days\":3,\"tidb_stmt_summary_file_max_size\":64,\"tidb_stmt_summary_file_max_backups\":0,\"tidb_enable_slow_log\":true,\"tidb_slow_log_threshold\":300,\"tidb_record_plan_in_slow_log\":1,\"tidb_check_mb4_value_in_utf8\":true,\"tidb_force_priority\":\"NO_PRIORITY\",\"tidb_memory_usage_alarm_ratio\":0.8,\"tidb_enable_collect_execution_info\":true,\"plugin_dir\":\"/data/deploy/plugin\",\"plugin_load\":\"\",\"max_connections\":0,\"tidb_enable_ddl\":true,\"tidb_enable_stats_owner\":true,\"tidb_rc_read_check_ts\":false,\"tidb_service_scope\":\"\"},\"security\":{\"skip-grant-table\":false,\"ssl-ca\":\"\",\"ssl-cert\":\"\",\"ssl-key\":\"\",\"cluster-ssl-ca\":\"\",\"cluster-ssl-cert\":\"\",\"cluster-ssl-key\":\"\",\"cluster-verify-cn\":null,\"session-token-signing-cert\":\"\",\"session-token-signing-key\":\"\",\"spilled-file-encryption-method\":\"plaintext\",\"enable-sem\":false,\"auto-tls\":false,\"tls-version\":\"\",\"rsa-key-size\":4096,\"secure-bootstrap\":false,\"auth-token-jwks\":\"\",\"auth-token-refresh-interval\":\"1h0m0s\",\"disconnect-on-expired-password\":true},\"status\":{\"status-host\":\"0.0.0.0\",\"metrics-addr\":\"\",\"status-port\":10080,\"metrics-interval\":15,\"report-status\":true,\"record-db-qps\":false,\"record-db-label\":false,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-concurrent-streams\":1024,\"grpc-initial-window-size\":2097152,\"grpc-max-send-msg-size\":2147483647},\"performance\":{\"max-procs\":2,\"max-memory\":0,\"server-memory-quota\":0,\"stats-lease\":\"3s\",\"stmt-count-limit\":5000,\"pseudo-estimate-ratio\":0.8,\"bind-info-lease\":\"3s\",\"txn-entry-size-limit\":6291456,\"txn-total-size-limit\":104857600,\"tcp-keep-alive\":true,\"tcp-no-delay\":true,\"cross-join\":true,\"distinct-agg-push-down\":false,\"max-txn-ttl\":3600000,\"index-usage-sync-lease\":\"\",\"plan-replayer-gc-lease\":\"10m\",\"gogc\":100,\"enforce-mpp\":false,\"stats-load-concurrency\":0,\"stats-load-queue-size\":1000,\"analyze-partition-concurrency-quota\":16,\"plan-replayer-dump-worker-concurrency\":1,\"enable-stats-cache-mem-quota\":true,\"committer-concurrency\":128,\"run-auto-analyze\":true,\"force-priority\":\"NO_PRIORITY\",\"memory-usage-alarm-ratio\":0.8,\"enable-load-fmsketch\":false,\"lite-init-stats\":true,\"force-init-stats\":true,\"concurrently-init-stats\":true,\"projection-push-down\":true},\"prepared-plan-cache\":{\"enabled\":true,\"capacity\":100,\"memory-guard-ratio\":0.1},\"opentracing\":{\"enable\":false,\"rpc-metrics\":false,\"sampler\":{\"type\":\"const\",\"param\":1,\"sampling-server-url\":\"\",\"max-operations\":0,\"sampling-refresh-interval\":0},\"reporter\":{\"queue-size\":0,\"buffer-flush-interval\":0,\"log-spans\":false,\"local-agent-host-port\":\"\"}},\"proxy-protocol\":{\"networks\":\"\",\"header-timeout\":5,\"fallbackable\":false},\"pd-client\":{\"pd-server-timeout\":3},\"tikv-client\":{\"grpc-connection-count\":4,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-compression-type\":\"none\",\"grpc-shared-buffer-pool\":false,\"grpc-initial-window-size\":134217728,\"grpc-initial-conn-window-size\":134217728,\"commit-timeout\":\"41s\",\"async-commit\":{\"keys-limit\":256,\"total-key-size-limit\":4096,\"safe-window\":2000000000,\"allowed-clock-drift\":500000000},\"batch-policy\":\"standard\",\"max-batch-size\":128,\"overload-threshold\":200,\"max-batch-wait-time\":0,\"batch-wait-size\":8,\"enable-chunk-rpc\":true,\"region-cache-ttl\":600,\"store-limit\":0,\"store-liveness-timeout\":\"1s\",\"copr-cache\":{\"capacity-mb\":1000},\"copr-req-timeout\":60000000000,\"ttl-refreshed-txn-size\":33554432,\"resolve-lock-lite-threshold\":16,\"max-concurrency-request-limit\":9223372036854775807,\"enable-replica-selector-v2\":true},\"compatible-kill-query\":false,\"pessimistic-txn\":{\"max-retry-count\":256,\"deadlock-history-capacity\":10,\"deadlock-history-collect-retryable\":false,\"pessimistic-auto-commit\":false,\"constraint-check-in-place-pessimistic\":true},\"max-index-length\":3072,\"index-limit\":64,\"table-column-count-limit\":1017,\"graceful-wait-before-shutdown\":0,\"alter-primary-key\":false,\"treat-old-version-utf8-as-utf8mb4\":true,\"enable-table-lock\":false,\"delay-clean-table-lock\":0,\"split-region-max-num\":1000,\"top-sql\":{\"receiver-address\":\"\"},\"repair-mode\":false,\"repair-table-list\":[],\"isolation-read\":{\"engines\":[\"tikv\",\"tiflash\",\"tidb\"]},\"new_collations_enabled_on_first_bootstrap\":true,\"experimental\":{\"allow-expression-index\":false},\"skip-register-to-dashboard\":false,\"enable-telemetry\":false,\"labels\":{},\"enable-global-index\":false,\"deprecate-integer-display-length\":true,\"enable-enum-length-limit\":true,\"stores-refresh-interval\":60,\"enable-tcp4-only\":false,\"enable-forwarding\":false,\"max-ballast-object-size\":0,\"ballast-object-size\":0,\"transaction-summary\":{\"transaction-summary-capacity\":500,\"transaction-id-digest-min-duration\":2147483647},\"enable-global-kill\":true,\"enable-32bits-connection-id\":true,\"initialize-sql-file\":\"\",\"enable-batch-dml\":false,\"mem-quota-query\":1073741824,\"oom-action\":\"cancel\",\"oom-use-tmp-storage\":true,\"check-mb4-value-in-utf8\":true,\"enable-collect-execution-info\":true,\"plugin\":{\"dir\":\"/data/deploy/plugin\",\"load\":\"\"},\"max-server-connections\":0,\"run-ddl\":true,\"disaggregated-tiflash\":false,\"autoscaler-type\":\"aws\",\"autoscaler-addr\":\"tiflash-autoscale-lb.tiflash-autoscale.svc.cluster.local:8081\",\"is-tiflashcompute-fixed-pool\":false,\"autoscaler-cluster-id\":\"\",\"use-autoscaler\":false,\"tidb-max-reuse-chunk\":64,\"tidb-max-reuse-column\":256,\"tidb-enable-exit-check\":false,\"in-mem-slow-query-topn-num\":30,\"in-mem-slow-query-recent-num\":500}"]
+[2026/12/15 18:29:58.802 +00:00] [INFO] [main.go:427] ["disable Prometheus push client"]
+[2026/12/15 18:29:58.802 +00:00] [INFO] [store.go:76] ["new store"] [path=tikv://linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379]
+[2026/12/15 18:29:58.802 +00:00] [INFO] [systime_mon.go:26] ["start system time monitor"]
+[2026/12/15 18:29:58.813 +00:00] [INFO] [pd_service_discovery.go:1023] ["[pd] switch leader"] [new-leader=http://linkedin-tidb-pd1:2379] [old-leader=]
+[2026/12/15 18:29:58.813 +00:00] [INFO] [pd_service_discovery.go:499] ["[pd] init cluster id"] [cluster-id=7719599559712695307]
+[2026/12/15 18:29:58.814 +00:00] [INFO] [client.go:532] ["[pd] changing service mode"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:29:58.814 +00:00] [INFO] [tso_client.go:296] ["[tso] switch dc tso global allocator serving url"] [dc-location=global] [new-url=http://linkedin-tidb-pd1:2379]
+[2026/12/15 18:29:58.815 +00:00] [INFO] [client.go:538] ["[pd] service mode changed"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:29:58.815 +00:00] [INFO] [tso_dispatcher.go:140] ["[tso] start tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:29:58.815 +00:00] [INFO] [tso_client.go:132] ["[tso] start tso dispatcher check loop"]
+[2026/12/15 18:29:58.815 +00:00] [INFO] [tso_dispatcher.go:198] ["[tso] tso dispatcher created"] [dc-location=global]
+[2026/12/15 18:29:58.815 +00:00] [INFO] [tso_dispatcher.go:723] ["[tso] switching tso rpc concurrency"] [old=0] [new=1]
+[2026/12/15 18:29:58.815 +00:00] [INFO] [tso_dispatcher.go:476] ["[tso] start tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:29:58.817 +00:00] [INFO] [tikv_driver.go:201] ["using API V1."]
+[2026/12/15 18:29:58.818 +00:00] [INFO] [store.go:82] ["new store with retry success"]
+[2026/12/15 18:29:58.824 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=2] [addr=linkedin-tidb-tikv2:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:58.826 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=5] [addr=linkedin-tidb-tikv6:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:58.826 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=1] [addr=linkedin-tidb-tikv5:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:58.830 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=4] [addr=linkedin-tidb-tikv1:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:58.830 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=10] [addr=linkedin-tidb-tikv3:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:58.842 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=3] [addr=linkedin-tidb-tikv4:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:29:58.848 +00:00] [INFO] [tidb.go:85] ["new domain"] [store=tikv-7719599559712695307] ["ddl lease"=45s] ["stats lease"=3s]
+[2026/12/15 18:29:58.897 +00:00] [WARN] [info.go:367] ["init TiFlashReplicaManager"]
+[2026/12/15 18:29:58.944 +00:00] [INFO] [domain.go:3047] [acquireServerID] [serverID=1717] ["lease id"=5b2da27af6e6ea3c]
+[2026/12/15 18:29:58.949 +00:00] [INFO] [controller.go:198] ["load resource controller config"] [config="{\"degraded-mode-wait-duration\":\"0s\",\"ltb-max-wait-duration\":\"30s\",\"ltb-token-rpc-max-delay\":\"1s\",\"request-unit\":{\"read-base-cost\":0.125,\"read-per-batch-base-cost\":0.5,\"read-cost-per-byte\":0.0000152587890625,\"write-base-cost\":1,\"write-per-batch-base-cost\":1,\"write-cost-per-byte\":0.0009765625,\"read-cpu-ms-cost\":0.3333333333333333},\"enable-controller-trace-log\":\"false\",\"token-rpc-params\":{\"wait-retry-interval\":\"50ms\",\"wait-retry-times\":20}}"] [ru-config="{\"ReadBaseCost\":0.125,\"ReadPerBatchBaseCost\":0.5,\"ReadBytesCost\":0.0000152587890625,\"WriteBaseCost\":1,\"WritePerBatchBaseCost\":1,\"WriteBytesCost\":0.0009765625,\"CPUMsCost\":0.3333333333333333,\"LTBMaxWaitDuration\":30000000000,\"WaitRetryInterval\":50000000,\"WaitRetryTimes\":20,\"DegradedModeWaitDuration\":0}"]
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x10 pc=0x37d16cf]
+
+goroutine 1 [running]:
+github.com/pingcap/tidb/pkg/expression.ColumnInfos2ColumnsAndNames({0x7bc49a8, 0xc0015fb680}, {{0x0?, 0xc001cf60d8?}, {0x0?, 0x1?}}, {{0x7c569a0, 0x1}, {0x7c569a0, 0x1}}, ...)
+	pkg/expression/expression.go:1076 +0x1ef
+github.com/pingcap/tidb/pkg/table/tables.newPartitionExpr(0xc0016dec40, 0x2, {0xc0019caefc, 0x4}, {0xb719ca0, 0x0, 0x0}, {0xc0016dee00, 0x4, 0x4})
+	pkg/table/tables/partition.go:308 +0x139
+github.com/pingcap/tidb/pkg/table/tables.newPartitionedTable(0xc0015ef800, 0xc0016dec40)
+	pkg/table/tables/partition.go:118 +0x29f
+github.com/pingcap/tidb/pkg/table/tables.TableFromMeta({0x8?, {0x0?, 0x0?, 0xc000100008?}}, 0xc0016dec40)
+	pkg/table/tables/tables.go:228 +0xebf
+github.com/pingcap/tidb/pkg/infoschema.tableFromMeta({0x78?, {0x0?, 0x2?, 0xc0016dec40?}}, 0xc001b50900, 0xc0016dec40)
+	pkg/infoschema/builder.go:914 +0x86
+github.com/pingcap/tidb/pkg/infoschema.(*Builder).createSchemaTablesForDB(0xc0015fb5f0, 0xc0015ec980, 0x7108a80, 0x43)
+	pkg/infoschema/builder.go:943 +0x18c
+github.com/pingcap/tidb/pkg/infoschema.(*Builder).InitWithDBInfos(0xc0015fb5f0, {0xc001495950, 0x3, 0x3}, {0xb719ca0, 0x0, 0x0}, {0xc00121d340, 0x1, 0x1}, ...)
+	pkg/infoschema/builder.go:894 +0x245
+github.com/pingcap/tidb/pkg/domain.(*Domain).loadInfoSchema(0xc0013a4288, 0x689ebdfc01c0003, 0x0)
+	pkg/domain/domain.go:400 +0x18a6
+github.com/pingcap/tidb/pkg/domain.(*Domain).Reload(0xc0013a4288)
+	pkg/domain/domain.go:780 +0x185
+github.com/pingcap/tidb/pkg/domain.(*Domain).Init(0xc0013a4288, 0xc001562e58, 0x0)
+	pkg/domain/domain.go:1454 +0x1353
+github.com/pingcap/tidb/pkg/session.(*domainMap).Get.func1()
+	pkg/session/tidb.go:97 +0x43f
+github.com/pingcap/tidb/pkg/util.RunWithRetry(0x1e, 0x1f4, 0xc001cf7988)
+	pkg/util/misc.go:71 +0x10d
+github.com/pingcap/tidb/pkg/session.(*domainMap).Get(0xb6e5270, {0x7bcd430, 0xc001c4ed80})
+	pkg/session/tidb.go:84 +0x26b
+github.com/pingcap/tidb/pkg/session.createSessionWithOpt({0x7bcd430, 0xc001c4ed80}, 0x0)
+	pkg/session/session.go:3781 +0x6e
+github.com/pingcap/tidb/pkg/session.createSession({0x7bcd430, 0xc001c4ed80})
+	pkg/session/session.go:3773 +0x49
+github.com/pingcap/tidb/pkg/session.createSessionsImpl({0x7bcd430, 0xc001c4ed80}, 0xa, 0x7105b58)
+	pkg/session/session.go:3758 +0xba
+github.com/pingcap/tidb/pkg/session.createSessions({0x7bcd430, 0xc001c4ed80}, 0xa)
+	pkg/session/session.go:3745 +0x58
+github.com/pingcap/tidb/pkg/session.bootstrapSessionImpl({0x7b8e280, 0xb719ca0}, {0x7bcd430, 0xc001c4ed80}, 0x7105b60)
+	pkg/session/session.go:3489 +0x7a9
+github.com/pingcap/tidb/pkg/session.BootstrapSession({0x7bcd430, 0xc001c4ed80})
+	pkg/session/session.go:3404 +0x5c
+main.createStoreDDLOwnerMgrAndDomain({0x0, 0x0})
+	cmd/tidb-server/main.go:416 +0x2a5
+main.main()
+	cmd/tidb-server/main.go:320 +0x754
+supervise[tidb-server]: exited with status 2 (start #3); restarting in 15 s
+supervise[tidb-server]: starting (start #4)
+[2026/12/15 18:30:14.040 +00:00] [INFO] [meminfo.go:179] ["use cgroup memory hook because TiDB is in the container"]
+[2026/12/15 18:30:14.040 +00:00] [INFO] [cpuprofile.go:113] ["parallel cpu profiler started"]
+[2026/12/15 18:30:14.041 +00:00] [INFO] [cgmon.go:60] ["cgroup monitor started"]
+[2026/12/15 18:30:14.041 +00:00] [INFO] [printer.go:52] ["Welcome to TiDB."] ["Release Version"=v8.5.2] [Edition=Community] ["Git Commit Hash"=f43a13324440f92209e2a9f04c0bbe9cf763978d] ["Git Branch"=HEAD] ["UTC Build Time"="2026-12-11 20:57:16"] [GoVersion=go1.24.13] ["Race Enabled"=false] ["Check Table Before Drop"=false]
+[2026/12/15 18:30:14.042 +00:00] [INFO] [cgmon.go:130] ["set the maxprocs"] [quota=16]
+[2026/12/15 18:30:14.042 +00:00] [INFO] [printer.go:57] ["loaded config"] [config="{\"host\":\"0.0.0.0\",\"advertise-address\":\"linkedin-tidb-tidb2\",\"port\":4000,\"cors\":\"\",\"store\":\"tikv\",\"path\":\"linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379\",\"socket\":\"/tmp/tidb-4000.sock\",\"lease\":\"45s\",\"split-table\":true,\"token-limit\":1000,\"temp-dir\":\"/tmp/tidb\",\"tmp-storage-path\":\"/tmp/0_tidb/MC4wLjAuMDo0MDAwLzAuMC4wLjA6MTAwODA=/tmp-storage\",\"tmp-storage-quota\":-1,\"server-version\":\"\",\"version-comment\":\"\",\"tidb-edition\":\"\",\"tidb-release-version\":\"\",\"keyspace-name\":\"\",\"log\":{\"level\":\"info\",\"format\":\"text\",\"disable-timestamp\":null,\"enable-timestamp\":null,\"disable-error-stack\":null,\"enable-error-stack\":null,\"file\":{\"filename\":\"\",\"max-size\":300,\"max-days\":0,\"max-backups\":0,\"compression\":\"\"},\"slow-query-file\":\"tidb-slow.log\",\"expensive-threshold\":10000,\"general-log-file\":\"\",\"query-log-max-len\":4096,\"enable-slow-log\":true,\"slow-threshold\":300,\"record-plan-in-slow-log\":1,\"timeout\":0},\"instance\":{\"tidb_general_log\":false,\"tidb_pprof_sql_cpu\":false,\"ddl_slow_threshold\":300,\"tidb_expensive_query_time_threshold\":60,\"tidb_expensive_txn_time_threshold\":600,\"tidb_stmt_summary_enable_persistent\":false,\"tidb_stmt_summary_filename\":\"tidb-statements.log\",\"tidb_stmt_summary_file_max_days\":3,\"tidb_stmt_summary_file_max_size\":64,\"tidb_stmt_summary_file_max_backups\":0,\"tidb_enable_slow_log\":true,\"tidb_slow_log_threshold\":300,\"tidb_record_plan_in_slow_log\":1,\"tidb_check_mb4_value_in_utf8\":true,\"tidb_force_priority\":\"NO_PRIORITY\",\"tidb_memory_usage_alarm_ratio\":0.8,\"tidb_enable_collect_execution_info\":true,\"plugin_dir\":\"/data/deploy/plugin\",\"plugin_load\":\"\",\"max_connections\":0,\"tidb_enable_ddl\":true,\"tidb_enable_stats_owner\":true,\"tidb_rc_read_check_ts\":false,\"tidb_service_scope\":\"\"},\"security\":{\"skip-grant-table\":false,\"ssl-ca\":\"\",\"ssl-cert\":\"\",\"ssl-key\":\"\",\"cluster-ssl-ca\":\"\",\"cluster-ssl-cert\":\"\",\"cluster-ssl-key\":\"\",\"cluster-verify-cn\":null,\"session-token-signing-cert\":\"\",\"session-token-signing-key\":\"\",\"spilled-file-encryption-method\":\"plaintext\",\"enable-sem\":false,\"auto-tls\":false,\"tls-version\":\"\",\"rsa-key-size\":4096,\"secure-bootstrap\":false,\"auth-token-jwks\":\"\",\"auth-token-refresh-interval\":\"1h0m0s\",\"disconnect-on-expired-password\":true},\"status\":{\"status-host\":\"0.0.0.0\",\"metrics-addr\":\"\",\"status-port\":10080,\"metrics-interval\":15,\"report-status\":true,\"record-db-qps\":false,\"record-db-label\":false,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-concurrent-streams\":1024,\"grpc-initial-window-size\":2097152,\"grpc-max-send-msg-size\":2147483647},\"performance\":{\"max-procs\":2,\"max-memory\":0,\"server-memory-quota\":0,\"stats-lease\":\"3s\",\"stmt-count-limit\":5000,\"pseudo-estimate-ratio\":0.8,\"bind-info-lease\":\"3s\",\"txn-entry-size-limit\":6291456,\"txn-total-size-limit\":104857600,\"tcp-keep-alive\":true,\"tcp-no-delay\":true,\"cross-join\":true,\"distinct-agg-push-down\":false,\"max-txn-ttl\":3600000,\"index-usage-sync-lease\":\"\",\"plan-replayer-gc-lease\":\"10m\",\"gogc\":100,\"enforce-mpp\":false,\"stats-load-concurrency\":0,\"stats-load-queue-size\":1000,\"analyze-partition-concurrency-quota\":16,\"plan-replayer-dump-worker-concurrency\":1,\"enable-stats-cache-mem-quota\":true,\"committer-concurrency\":128,\"run-auto-analyze\":true,\"force-priority\":\"NO_PRIORITY\",\"memory-usage-alarm-ratio\":0.8,\"enable-load-fmsketch\":false,\"lite-init-stats\":true,\"force-init-stats\":true,\"concurrently-init-stats\":true,\"projection-push-down\":true},\"prepared-plan-cache\":{\"enabled\":true,\"capacity\":100,\"memory-guard-ratio\":0.1},\"opentracing\":{\"enable\":false,\"rpc-metrics\":false,\"sampler\":{\"type\":\"const\",\"param\":1,\"sampling-server-url\":\"\",\"max-operations\":0,\"sampling-refresh-interval\":0},\"reporter\":{\"queue-size\":0,\"buffer-flush-interval\":0,\"log-spans\":false,\"local-agent-host-port\":\"\"}},\"proxy-protocol\":{\"networks\":\"\",\"header-timeout\":5,\"fallbackable\":false},\"pd-client\":{\"pd-server-timeout\":3},\"tikv-client\":{\"grpc-connection-count\":4,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-compression-type\":\"none\",\"grpc-shared-buffer-pool\":false,\"grpc-initial-window-size\":134217728,\"grpc-initial-conn-window-size\":134217728,\"commit-timeout\":\"41s\",\"async-commit\":{\"keys-limit\":256,\"total-key-size-limit\":4096,\"safe-window\":2000000000,\"allowed-clock-drift\":500000000},\"batch-policy\":\"standard\",\"max-batch-size\":128,\"overload-threshold\":200,\"max-batch-wait-time\":0,\"batch-wait-size\":8,\"enable-chunk-rpc\":true,\"region-cache-ttl\":600,\"store-limit\":0,\"store-liveness-timeout\":\"1s\",\"copr-cache\":{\"capacity-mb\":1000},\"copr-req-timeout\":60000000000,\"ttl-refreshed-txn-size\":33554432,\"resolve-lock-lite-threshold\":16,\"max-concurrency-request-limit\":9223372036854775807,\"enable-replica-selector-v2\":true},\"compatible-kill-query\":false,\"pessimistic-txn\":{\"max-retry-count\":256,\"deadlock-history-capacity\":10,\"deadlock-history-collect-retryable\":false,\"pessimistic-auto-commit\":false,\"constraint-check-in-place-pessimistic\":true},\"max-index-length\":3072,\"index-limit\":64,\"table-column-count-limit\":1017,\"graceful-wait-before-shutdown\":0,\"alter-primary-key\":false,\"treat-old-version-utf8-as-utf8mb4\":true,\"enable-table-lock\":false,\"delay-clean-table-lock\":0,\"split-region-max-num\":1000,\"top-sql\":{\"receiver-address\":\"\"},\"repair-mode\":false,\"repair-table-list\":[],\"isolation-read\":{\"engines\":[\"tikv\",\"tiflash\",\"tidb\"]},\"new_collations_enabled_on_first_bootstrap\":true,\"experimental\":{\"allow-expression-index\":false},\"skip-register-to-dashboard\":false,\"enable-telemetry\":false,\"labels\":{},\"enable-global-index\":false,\"deprecate-integer-display-length\":true,\"enable-enum-length-limit\":true,\"stores-refresh-interval\":60,\"enable-tcp4-only\":false,\"enable-forwarding\":false,\"max-ballast-object-size\":0,\"ballast-object-size\":0,\"transaction-summary\":{\"transaction-summary-capacity\":500,\"transaction-id-digest-min-duration\":2147483647},\"enable-global-kill\":true,\"enable-32bits-connection-id\":true,\"initialize-sql-file\":\"\",\"enable-batch-dml\":false,\"mem-quota-query\":1073741824,\"oom-action\":\"cancel\",\"oom-use-tmp-storage\":true,\"check-mb4-value-in-utf8\":true,\"enable-collect-execution-info\":true,\"plugin\":{\"dir\":\"/data/deploy/plugin\",\"load\":\"\"},\"max-server-connections\":0,\"run-ddl\":true,\"disaggregated-tiflash\":false,\"autoscaler-type\":\"aws\",\"autoscaler-addr\":\"tiflash-autoscale-lb.tiflash-autoscale.svc.cluster.local:8081\",\"is-tiflashcompute-fixed-pool\":false,\"autoscaler-cluster-id\":\"\",\"use-autoscaler\":false,\"tidb-max-reuse-chunk\":64,\"tidb-max-reuse-column\":256,\"tidb-enable-exit-check\":false,\"in-mem-slow-query-topn-num\":30,\"in-mem-slow-query-recent-num\":500}"]
+[2026/12/15 18:30:14.042 +00:00] [INFO] [main.go:427] ["disable Prometheus push client"]
+[2026/12/15 18:30:14.042 +00:00] [INFO] [store.go:76] ["new store"] [path=tikv://linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379]
+[2026/12/15 18:30:14.042 +00:00] [INFO] [cgmon.go:154] ["set the memory limit"] [memLimit=67415154688]
+[2026/12/15 18:30:14.042 +00:00] [INFO] [systime_mon.go:26] ["start system time monitor"]
+[2026/12/15 18:30:14.053 +00:00] [INFO] [pd_service_discovery.go:1023] ["[pd] switch leader"] [new-leader=http://linkedin-tidb-pd1:2379] [old-leader=]
+[2026/12/15 18:30:14.053 +00:00] [INFO] [pd_service_discovery.go:499] ["[pd] init cluster id"] [cluster-id=7719599559712695307]
+[2026/12/15 18:30:14.054 +00:00] [INFO] [client.go:532] ["[pd] changing service mode"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:30:14.054 +00:00] [INFO] [tso_client.go:296] ["[tso] switch dc tso global allocator serving url"] [dc-location=global] [new-url=http://linkedin-tidb-pd1:2379]
+[2026/12/15 18:30:14.054 +00:00] [INFO] [client.go:538] ["[pd] service mode changed"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:30:14.055 +00:00] [INFO] [tso_client.go:132] ["[tso] start tso dispatcher check loop"]
+[2026/12/15 18:30:14.055 +00:00] [INFO] [tso_dispatcher.go:140] ["[tso] start tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:30:14.055 +00:00] [INFO] [tso_dispatcher.go:198] ["[tso] tso dispatcher created"] [dc-location=global]
+[2026/12/15 18:30:14.055 +00:00] [INFO] [tso_dispatcher.go:723] ["[tso] switching tso rpc concurrency"] [old=0] [new=1]
+[2026/12/15 18:30:14.055 +00:00] [INFO] [tso_dispatcher.go:476] ["[tso] start tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:30:14.055 +00:00] [INFO] [tikv_driver.go:201] ["using API V1."]
+[2026/12/15 18:30:14.058 +00:00] [INFO] [store.go:82] ["new store with retry success"]
+[2026/12/15 18:30:14.064 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=2] [addr=linkedin-tidb-tikv2:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:14.065 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=5] [addr=linkedin-tidb-tikv6:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:14.065 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=1] [addr=linkedin-tidb-tikv5:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:14.065 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=4] [addr=linkedin-tidb-tikv1:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:14.066 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=10] [addr=linkedin-tidb-tikv3:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:14.076 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=3] [addr=linkedin-tidb-tikv4:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:14.084 +00:00] [INFO] [tidb.go:85] ["new domain"] [store=tikv-7719599559712695307] ["ddl lease"=45s] ["stats lease"=3s]
+[2026/12/15 18:30:14.134 +00:00] [WARN] [info.go:367] ["init TiFlashReplicaManager"]
+[2026/12/15 18:30:14.190 +00:00] [INFO] [domain.go:3047] [acquireServerID] [serverID=504] ["lease id"=5b2da27af6e6ea67]
+[2026/12/15 18:30:14.199 +00:00] [INFO] [controller.go:198] ["load resource controller config"] [config="{\"degraded-mode-wait-duration\":\"0s\",\"ltb-max-wait-duration\":\"30s\",\"ltb-token-rpc-max-delay\":\"1s\",\"request-unit\":{\"read-base-cost\":0.125,\"read-per-batch-base-cost\":0.5,\"read-cost-per-byte\":0.0000152587890625,\"write-base-cost\":1,\"write-per-batch-base-cost\":1,\"write-cost-per-byte\":0.0009765625,\"read-cpu-ms-cost\":0.3333333333333333},\"enable-controller-trace-log\":\"false\",\"token-rpc-params\":{\"wait-retry-interval\":\"50ms\",\"wait-retry-times\":20}}"] [ru-config="{\"ReadBaseCost\":0.125,\"ReadPerBatchBaseCost\":0.5,\"ReadBytesCost\":0.0000152587890625,\"WriteBaseCost\":1,\"WritePerBatchBaseCost\":1,\"WriteBytesCost\":0.0009765625,\"CPUMsCost\":0.3333333333333333,\"LTBMaxWaitDuration\":30000000000,\"WaitRetryInterval\":50000000,\"WaitRetryTimes\":20,\"DegradedModeWaitDuration\":0}"]
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x10 pc=0x37d16cf]
+
+goroutine 1 [running]:
+github.com/pingcap/tidb/pkg/expression.ColumnInfos2ColumnsAndNames({0x7bc49a8, 0xc00124d560}, {{0x0?, 0xc0029160d8?}, {0x0?, 0x1?}}, {{0x7c569a0, 0x1}, {0x7c569a0, 0x1}}, ...)
+	pkg/expression/expression.go:1076 +0x1ef
+github.com/pingcap/tidb/pkg/table/tables.newPartitionExpr(0xc0020bf6c0, 0x2, {0xc00102c69c, 0x4}, {0xb719ca0, 0x0, 0x0}, {0xc0020bf880, 0x4, 0x4})
+	pkg/table/tables/partition.go:308 +0x139
+github.com/pingcap/tidb/pkg/table/tables.newPartitionedTable(0xc000844300, 0xc0020bf6c0)
+	pkg/table/tables/partition.go:118 +0x29f
+github.com/pingcap/tidb/pkg/table/tables.TableFromMeta({0xe8?, {0x0?, 0x0?, 0xc000880008?}}, 0xc0020bf6c0)
+	pkg/table/tables/tables.go:228 +0xebf
+github.com/pingcap/tidb/pkg/infoschema.tableFromMeta({0x78?, {0x0?, 0x2?, 0xc0020bf6c0?}}, 0xc0017c11a0, 0xc0020bf6c0)
+	pkg/infoschema/builder.go:914 +0x86
+github.com/pingcap/tidb/pkg/infoschema.(*Builder).createSchemaTablesForDB(0xc00124d4d0, 0xc001175100, 0x7108a80, 0x43)
+	pkg/infoschema/builder.go:943 +0x18c
+github.com/pingcap/tidb/pkg/infoschema.(*Builder).InitWithDBInfos(0xc00124d4d0, {0xc002085ed8, 0x3, 0x3}, {0xb719ca0, 0x0, 0x0}, {0xc000890610, 0x1, 0x1}, ...)
+	pkg/infoschema/builder.go:894 +0x245
+github.com/pingcap/tidb/pkg/domain.(*Domain).loadInfoSchema(0xc001a88a08, 0x689ebe0ae680001, 0x0)
+	pkg/domain/domain.go:400 +0x18a6
+github.com/pingcap/tidb/pkg/domain.(*Domain).Reload(0xc001a88a08)
+	pkg/domain/domain.go:780 +0x185
+github.com/pingcap/tidb/pkg/domain.(*Domain).Init(0xc001a88a08, 0xc00122a438, 0x0)
+	pkg/domain/domain.go:1454 +0x1353
+github.com/pingcap/tidb/pkg/session.(*domainMap).Get.func1()
+	pkg/session/tidb.go:97 +0x43f
+github.com/pingcap/tidb/pkg/util.RunWithRetry(0x1e, 0x1f4, 0xc002917988)
+	pkg/util/misc.go:71 +0x10d
+github.com/pingcap/tidb/pkg/session.(*domainMap).Get(0xb6e5270, {0x7bcd430, 0xc001c1fc80})
+	pkg/session/tidb.go:84 +0x26b
+github.com/pingcap/tidb/pkg/session.createSessionWithOpt({0x7bcd430, 0xc001c1fc80}, 0x0)
+	pkg/session/session.go:3781 +0x6e
+github.com/pingcap/tidb/pkg/session.createSession({0x7bcd430, 0xc001c1fc80})
+	pkg/session/session.go:3773 +0x49
+github.com/pingcap/tidb/pkg/session.createSessionsImpl({0x7bcd430, 0xc001c1fc80}, 0xa, 0x7105b58)
+	pkg/session/session.go:3758 +0xba
+github.com/pingcap/tidb/pkg/session.createSessions({0x7bcd430, 0xc001c1fc80}, 0xa)
+	pkg/session/session.go:3745 +0x58
+github.com/pingcap/tidb/pkg/session.bootstrapSessionImpl({0x7b8e280, 0xb719ca0}, {0x7bcd430, 0xc001c1fc80}, 0x7105b60)
+	pkg/session/session.go:3489 +0x7a9
+github.com/pingcap/tidb/pkg/session.BootstrapSession({0x7bcd430, 0xc001c1fc80})
+	pkg/session/session.go:3404 +0x5c
+main.createStoreDDLOwnerMgrAndDomain({0x0, 0x0})
+	cmd/tidb-server/main.go:416 +0x2a5
+main.main()
+	cmd/tidb-server/main.go:320 +0x754
+supervise[tidb-server]: exited with status 2 (start #4); restarting in 15 s
+supervise[tidb-server]: starting (start #5)
+[2026/12/15 18:30:29.328 +00:00] [INFO] [meminfo.go:179] ["use cgroup memory hook because TiDB is in the container"]
+[2026/12/15 18:30:29.328 +00:00] [INFO] [cpuprofile.go:113] ["parallel cpu profiler started"]
+[2026/12/15 18:30:29.328 +00:00] [INFO] [cgmon.go:60] ["cgroup monitor started"]
+[2026/12/15 18:30:29.328 +00:00] [INFO] [printer.go:52] ["Welcome to TiDB."] ["Release Version"=v8.5.2] [Edition=Community] ["Git Commit Hash"=f43a13324440f92209e2a9f04c0bbe9cf763978d] ["Git Branch"=HEAD] ["UTC Build Time"="2026-12-11 20:57:16"] [GoVersion=go1.24.13] ["Race Enabled"=false] ["Check Table Before Drop"=false]
+[2026/12/15 18:30:29.328 +00:00] [INFO] [cgmon.go:130] ["set the maxprocs"] [quota=16]
+[2026/12/15 18:30:29.328 +00:00] [INFO] [cgmon.go:154] ["set the memory limit"] [memLimit=67415154688]
+[2026/12/15 18:30:29.329 +00:00] [INFO] [printer.go:57] ["loaded config"] [config="{\"host\":\"0.0.0.0\",\"advertise-address\":\"linkedin-tidb-tidb2\",\"port\":4000,\"cors\":\"\",\"store\":\"tikv\",\"path\":\"linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379\",\"socket\":\"/tmp/tidb-4000.sock\",\"lease\":\"45s\",\"split-table\":true,\"token-limit\":1000,\"temp-dir\":\"/tmp/tidb\",\"tmp-storage-path\":\"/tmp/0_tidb/MC4wLjAuMDo0MDAwLzAuMC4wLjA6MTAwODA=/tmp-storage\",\"tmp-storage-quota\":-1,\"server-version\":\"\",\"version-comment\":\"\",\"tidb-edition\":\"\",\"tidb-release-version\":\"\",\"keyspace-name\":\"\",\"log\":{\"level\":\"info\",\"format\":\"text\",\"disable-timestamp\":null,\"enable-timestamp\":null,\"disable-error-stack\":null,\"enable-error-stack\":null,\"file\":{\"filename\":\"\",\"max-size\":300,\"max-days\":0,\"max-backups\":0,\"compression\":\"\"},\"slow-query-file\":\"tidb-slow.log\",\"expensive-threshold\":10000,\"general-log-file\":\"\",\"query-log-max-len\":4096,\"enable-slow-log\":true,\"slow-threshold\":300,\"record-plan-in-slow-log\":1,\"timeout\":0},\"instance\":{\"tidb_general_log\":false,\"tidb_pprof_sql_cpu\":false,\"ddl_slow_threshold\":300,\"tidb_expensive_query_time_threshold\":60,\"tidb_expensive_txn_time_threshold\":600,\"tidb_stmt_summary_enable_persistent\":false,\"tidb_stmt_summary_filename\":\"tidb-statements.log\",\"tidb_stmt_summary_file_max_days\":3,\"tidb_stmt_summary_file_max_size\":64,\"tidb_stmt_summary_file_max_backups\":0,\"tidb_enable_slow_log\":true,\"tidb_slow_log_threshold\":300,\"tidb_record_plan_in_slow_log\":1,\"tidb_check_mb4_value_in_utf8\":true,\"tidb_force_priority\":\"NO_PRIORITY\",\"tidb_memory_usage_alarm_ratio\":0.8,\"tidb_enable_collect_execution_info\":true,\"plugin_dir\":\"/data/deploy/plugin\",\"plugin_load\":\"\",\"max_connections\":0,\"tidb_enable_ddl\":true,\"tidb_enable_stats_owner\":true,\"tidb_rc_read_check_ts\":false,\"tidb_service_scope\":\"\"},\"security\":{\"skip-grant-table\":false,\"ssl-ca\":\"\",\"ssl-cert\":\"\",\"ssl-key\":\"\",\"cluster-ssl-ca\":\"\",\"cluster-ssl-cert\":\"\",\"cluster-ssl-key\":\"\",\"cluster-verify-cn\":null,\"session-token-signing-cert\":\"\",\"session-token-signing-key\":\"\",\"spilled-file-encryption-method\":\"plaintext\",\"enable-sem\":false,\"auto-tls\":false,\"tls-version\":\"\",\"rsa-key-size\":4096,\"secure-bootstrap\":false,\"auth-token-jwks\":\"\",\"auth-token-refresh-interval\":\"1h0m0s\",\"disconnect-on-expired-password\":true},\"status\":{\"status-host\":\"0.0.0.0\",\"metrics-addr\":\"\",\"status-port\":10080,\"metrics-interval\":15,\"report-status\":true,\"record-db-qps\":false,\"record-db-label\":false,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-concurrent-streams\":1024,\"grpc-initial-window-size\":2097152,\"grpc-max-send-msg-size\":2147483647},\"performance\":{\"max-procs\":2,\"max-memory\":0,\"server-memory-quota\":0,\"stats-lease\":\"3s\",\"stmt-count-limit\":5000,\"pseudo-estimate-ratio\":0.8,\"bind-info-lease\":\"3s\",\"txn-entry-size-limit\":6291456,\"txn-total-size-limit\":104857600,\"tcp-keep-alive\":true,\"tcp-no-delay\":true,\"cross-join\":true,\"distinct-agg-push-down\":false,\"max-txn-ttl\":3600000,\"index-usage-sync-lease\":\"\",\"plan-replayer-gc-lease\":\"10m\",\"gogc\":100,\"enforce-mpp\":false,\"stats-load-concurrency\":0,\"stats-load-queue-size\":1000,\"analyze-partition-concurrency-quota\":16,\"plan-replayer-dump-worker-concurrency\":1,\"enable-stats-cache-mem-quota\":true,\"committer-concurrency\":128,\"run-auto-analyze\":true,\"force-priority\":\"NO_PRIORITY\",\"memory-usage-alarm-ratio\":0.8,\"enable-load-fmsketch\":false,\"lite-init-stats\":true,\"force-init-stats\":true,\"concurrently-init-stats\":true,\"projection-push-down\":true},\"prepared-plan-cache\":{\"enabled\":true,\"capacity\":100,\"memory-guard-ratio\":0.1},\"opentracing\":{\"enable\":false,\"rpc-metrics\":false,\"sampler\":{\"type\":\"const\",\"param\":1,\"sampling-server-url\":\"\",\"max-operations\":0,\"sampling-refresh-interval\":0},\"reporter\":{\"queue-size\":0,\"buffer-flush-interval\":0,\"log-spans\":false,\"local-agent-host-port\":\"\"}},\"proxy-protocol\":{\"networks\":\"\",\"header-timeout\":5,\"fallbackable\":false},\"pd-client\":{\"pd-server-timeout\":3},\"tikv-client\":{\"grpc-connection-count\":4,\"grpc-keepalive-time\":10,\"grpc-keepalive-timeout\":3,\"grpc-compression-type\":\"none\",\"grpc-shared-buffer-pool\":false,\"grpc-initial-window-size\":134217728,\"grpc-initial-conn-window-size\":134217728,\"commit-timeout\":\"41s\",\"async-commit\":{\"keys-limit\":256,\"total-key-size-limit\":4096,\"safe-window\":2000000000,\"allowed-clock-drift\":500000000},\"batch-policy\":\"standard\",\"max-batch-size\":128,\"overload-threshold\":200,\"max-batch-wait-time\":0,\"batch-wait-size\":8,\"enable-chunk-rpc\":true,\"region-cache-ttl\":600,\"store-limit\":0,\"store-liveness-timeout\":\"1s\",\"copr-cache\":{\"capacity-mb\":1000},\"copr-req-timeout\":60000000000,\"ttl-refreshed-txn-size\":33554432,\"resolve-lock-lite-threshold\":16,\"max-concurrency-request-limit\":9223372036854775807,\"enable-replica-selector-v2\":true},\"compatible-kill-query\":false,\"pessimistic-txn\":{\"max-retry-count\":256,\"deadlock-history-capacity\":10,\"deadlock-history-collect-retryable\":false,\"pessimistic-auto-commit\":false,\"constraint-check-in-place-pessimistic\":true},\"max-index-length\":3072,\"index-limit\":64,\"table-column-count-limit\":1017,\"graceful-wait-before-shutdown\":0,\"alter-primary-key\":false,\"treat-old-version-utf8-as-utf8mb4\":true,\"enable-table-lock\":false,\"delay-clean-table-lock\":0,\"split-region-max-num\":1000,\"top-sql\":{\"receiver-address\":\"\"},\"repair-mode\":false,\"repair-table-list\":[],\"isolation-read\":{\"engines\":[\"tikv\",\"tiflash\",\"tidb\"]},\"new_collations_enabled_on_first_bootstrap\":true,\"experimental\":{\"allow-expression-index\":false},\"skip-register-to-dashboard\":false,\"enable-telemetry\":false,\"labels\":{},\"enable-global-index\":false,\"deprecate-integer-display-length\":true,\"enable-enum-length-limit\":true,\"stores-refresh-interval\":60,\"enable-tcp4-only\":false,\"enable-forwarding\":false,\"max-ballast-object-size\":0,\"ballast-object-size\":0,\"transaction-summary\":{\"transaction-summary-capacity\":500,\"transaction-id-digest-min-duration\":2147483647},\"enable-global-kill\":true,\"enable-32bits-connection-id\":true,\"initialize-sql-file\":\"\",\"enable-batch-dml\":false,\"mem-quota-query\":1073741824,\"oom-action\":\"cancel\",\"oom-use-tmp-storage\":true,\"check-mb4-value-in-utf8\":true,\"enable-collect-execution-info\":true,\"plugin\":{\"dir\":\"/data/deploy/plugin\",\"load\":\"\"},\"max-server-connections\":0,\"run-ddl\":true,\"disaggregated-tiflash\":false,\"autoscaler-type\":\"aws\",\"autoscaler-addr\":\"tiflash-autoscale-lb.tiflash-autoscale.svc.cluster.local:8081\",\"is-tiflashcompute-fixed-pool\":false,\"autoscaler-cluster-id\":\"\",\"use-autoscaler\":false,\"tidb-max-reuse-chunk\":64,\"tidb-max-reuse-column\":256,\"tidb-enable-exit-check\":false,\"in-mem-slow-query-topn-num\":30,\"in-mem-slow-query-recent-num\":500}"]
+[2026/12/15 18:30:29.329 +00:00] [INFO] [main.go:427] ["disable Prometheus push client"]
+[2026/12/15 18:30:29.329 +00:00] [INFO] [store.go:76] ["new store"] [path=tikv://linkedin-tidb-pd1:2379,linkedin-tidb-pd2:2379,linkedin-tidb-pd3:2379]
+[2026/12/15 18:30:29.329 +00:00] [INFO] [systime_mon.go:26] ["start system time monitor"]
+[2026/12/15 18:30:29.338 +00:00] [INFO] [pd_service_discovery.go:1023] ["[pd] switch leader"] [new-leader=http://linkedin-tidb-pd1:2379] [old-leader=]
+[2026/12/15 18:30:29.338 +00:00] [INFO] [pd_service_discovery.go:499] ["[pd] init cluster id"] [cluster-id=7719599559712695307]
+[2026/12/15 18:30:29.338 +00:00] [INFO] [client.go:532] ["[pd] changing service mode"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:30:29.338 +00:00] [INFO] [tso_client.go:296] ["[tso] switch dc tso global allocator serving url"] [dc-location=global] [new-url=http://linkedin-tidb-pd1:2379]
+[2026/12/15 18:30:29.339 +00:00] [INFO] [client.go:538] ["[pd] service mode changed"] [old-mode=UNKNOWN_SVC_MODE] [new-mode=PD_SVC_MODE]
+[2026/12/15 18:30:29.339 +00:00] [INFO] [tso_dispatcher.go:140] ["[tso] start tso deadline watcher"] [dc-location=global]
+[2026/12/15 18:30:29.339 +00:00] [INFO] [tso_dispatcher.go:198] ["[tso] tso dispatcher created"] [dc-location=global]
+[2026/12/15 18:30:29.339 +00:00] [INFO] [tso_dispatcher.go:723] ["[tso] switching tso rpc concurrency"] [old=0] [new=1]
+[2026/12/15 18:30:29.339 +00:00] [INFO] [tso_dispatcher.go:476] ["[tso] start tso connection contexts updater"] [dc-location=global]
+[2026/12/15 18:30:29.339 +00:00] [INFO] [tso_client.go:132] ["[tso] start tso dispatcher check loop"]
+[2026/12/15 18:30:29.340 +00:00] [INFO] [tikv_driver.go:201] ["using API V1."]
+[2026/12/15 18:30:29.342 +00:00] [INFO] [store.go:82] ["new store with retry success"]
+[2026/12/15 18:30:29.345 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=2] [addr=linkedin-tidb-tikv2:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:29.345 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=5] [addr=linkedin-tidb-tikv6:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:29.346 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=1] [addr=linkedin-tidb-tikv5:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:29.346 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=4] [addr=linkedin-tidb-tikv1:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:29.346 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=10] [addr=linkedin-tidb-tikv3:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:29.354 +00:00] [INFO] [store_cache.go:532] ["change store resolve state"] [store=3] [addr=linkedin-tidb-tikv4:20160] [from=unresolved] [to=resolved] [liveness-state=reachable]
+[2026/12/15 18:30:29.361 +00:00] [INFO] [tidb.go:85] ["new domain"] [store=tikv-7719599559712695307] ["ddl lease"=45s] ["stats lease"=3s]
+[2026/12/15 18:30:29.412 +00:00] [WARN] [info.go:367] ["init TiFlashReplicaManager"]
+[2026/12/15 18:30:29.457 +00:00] [INFO] [domain.go:3047] [acquireServerID] [serverID=909] ["lease id"=f97a27af6e6e78c]
+[2026/12/15 18:30:29.462 +00:00] [INFO] [controller.go:198] ["load resource controller config"] [config="{\"degraded-mode-wait-duration\":\"0s\",\"ltb-max-wait-duration\":\"30s\",\"ltb-token-rpc-max-delay\":\"1s\",\"request-unit\":{\"read-base-cost\":0.125,\"read-per-batch-base-cost\":0.5,\"read-cost-per-byte\":0.0000152587890625,\"write-base-cost\":1,\"write-per-batch-base-cost\":1,\"write-cost-per-byte\":0.0009765625,\"read-cpu-ms-cost\":0.3333333333333333},\"enable-controller-trace-log\":\"false\",\"token-rpc-params\":{\"wait-retry-interval\":\"50ms\",\"wait-retry-times\":20}}"] [ru-config="{\"ReadBaseCost\":0.125,\"ReadPerBatchBaseCost\":0.5,\"ReadBytesCost\":0.0000152587890625,\"WriteBaseCost\":1,\"WritePerBatchBaseCost\":1,\"WriteBytesCost\":0.0009765625,\"CPUMsCost\":0.3333333333333333,\"LTBMaxWaitDuration\":30000000000,\"WaitRetryInterval\":50000000,\"WaitRetryTimes\":20,\"DegradedModeWaitDuration\":0}"]

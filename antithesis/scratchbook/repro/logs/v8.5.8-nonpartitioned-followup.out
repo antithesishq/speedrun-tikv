@@ -1,0 +1,14 @@
+> SHOW CREATE TABLE test.t
+Table	Create Table
+t	CREATE TABLE `t` (\n  `id` bigint NOT NULL,\n  `a` int DEFAULT NULL,\n  `b` varchar(64) DEFAULT NULL,\n  `c` bigint DEFAULT NULL,\n  `y` int DEFAULT '9',\n  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+> INSERT INTO test.t VALUES (3,3,'c',3,3)
+--------------
+INSERT INTO test.t VALUES (3,3,'c',3,3)
+--------------
+
+ERROR 1105 (HY000) at line 1: runtime error: invalid memory address or nil pointer dereference
+> UPDATE test.t SET y=7 WHERE id=1
+> SELECT * FROM test.t ORDER BY id
+id	a	b	c	y
+1	1	a	1	9
+2	2	b	2	9

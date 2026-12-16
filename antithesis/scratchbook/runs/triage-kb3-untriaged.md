@@ -8,7 +8,7 @@ The same event as the lost REVOKE at vtime 123 (user `wl_u0`, Table_priv replaye
 
 ## "a dropped user's new login was refused", input hash `-7454241920089560047`, vtime 148.70
 
-Logs: [kb3-timeline-148.txt](../logs/kb3-timeline-148.txt) (downloaded with `snouty runs logs`).
+Logs: [kb3-timeline-148.txt.gz](../logs/kb3-timeline-148.txt.gz) (downloaded with `snouty runs logs`).
 
 | vtime | source | event |
 |---|---|---|

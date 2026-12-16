@@ -132,7 +132,7 @@ services:
         SUT_SHORT: a1fdd6a5
         PATCH_SET: common
         RUST_TOOLCHAIN: nightly-2026-01-30
-    image: linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
     container_name: linkedin-tidb-tikv1
     hostname: linkedin-tidb-tikv1
     environment:
@@ -155,7 +155,7 @@ services:
         SUT_SHORT: a1fdd6a5
         PATCH_SET: common
         RUST_TOOLCHAIN: nightly-2026-01-30
-    image: linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
     container_name: linkedin-tidb-tikv2
     hostname: linkedin-tidb-tikv2
     environment:
@@ -178,7 +178,7 @@ services:
         SUT_SHORT: a1fdd6a5
         PATCH_SET: common
         RUST_TOOLCHAIN: nightly-2026-01-30
-    image: linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
     container_name: linkedin-tidb-tikv3
     hostname: linkedin-tidb-tikv3
     environment:
@@ -201,7 +201,7 @@ services:
         SUT_SHORT: a1fdd6a5
         PATCH_SET: common
         RUST_TOOLCHAIN: nightly-2026-01-30
-    image: linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
     container_name: linkedin-tidb-tikv4
     hostname: linkedin-tidb-tikv4
     environment:
@@ -224,7 +224,7 @@ services:
         SUT_SHORT: a1fdd6a5
         PATCH_SET: common
         RUST_TOOLCHAIN: nightly-2026-01-30
-    image: linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
     container_name: linkedin-tidb-tikv5
     hostname: linkedin-tidb-tikv5
     environment:
@@ -247,7 +247,7 @@ services:
         SUT_SHORT: a1fdd6a5
         PATCH_SET: common
         RUST_TOOLCHAIN: nightly-2026-01-30
-    image: linkedin-tidb-tikv-node:a1fdd6a5-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
     container_name: linkedin-tidb-tikv6
     hostname: linkedin-tidb-tikv6
     environment:
@@ -270,7 +270,7 @@ services:
         SUT_SHORT: 8b857efa
         PATCH_SET: common
         TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
-    image: linkedin-tidb-tidb-node:8b857efa-40df446afb69
+    image: linkedin-tidb-tidb-node:8b857efa-dc10985bb9e8
     container_name: linkedin-tidb-tidb1
     hostname: linkedin-tidb-tidb1
     environment:
@@ -295,7 +295,7 @@ services:
         SUT_SHORT: 8b857efa
         PATCH_SET: common
         TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
-    image: linkedin-tidb-tidb-node:8b857efa-40df446afb69
+    image: linkedin-tidb-tidb-node:8b857efa-dc10985bb9e8
     container_name: linkedin-tidb-tidb2
     hostname: linkedin-tidb-tidb2
     environment:
@@ -318,7 +318,7 @@ services:
         SUT_SHORT: 8b857efa
         PATCH_SET: common
         TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
-    image: linkedin-tidb-tidb-node:8b857efa-40df446afb69
+    image: linkedin-tidb-tidb-node:8b857efa-dc10985bb9e8
     container_name: linkedin-tidb-tidb3
     hostname: linkedin-tidb-tidb3
     environment:
@@ -344,7 +344,7 @@ services:
     platform: linux/amd64
     build:
       context: ../driver
-    image: linkedin-tidb-driver:f66ab9d4e0b2
+    image: linkedin-tidb-driver:ed988cd54d2e
     container_name: linkedin-tidb-driver
     hostname: linkedin-tidb-driver
     # fuse-nfs mounts the backup export at /mnt/backup for br (log backup, full backup).

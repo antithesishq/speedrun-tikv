@@ -15,7 +15,7 @@ services:
       PYTHONUNBUFFERED: "1"
       SPEEDRUN_FOCUS: ""
     hostname: linkedin-tidb-driver
-    image: linkedin-tidb-driver:f66ab9d4e0b2
+    image: linkedin-tidb-driver:ed988cd54d2e
     networks:
       default: null
     platform: linux/amd64
@@ -245,7 +245,7 @@ services:
       NODE_INDEX: "1"
       PUBLISH_BR: "1"
     hostname: linkedin-tidb-tidb1
-    image: linkedin-tidb-tidb-node:f43a1332-40df446afb69
+    image: linkedin-tidb-tidb-node:f43a1332-dc10985bb9e8
     init: false
     networks:
       default: null
@@ -303,7 +303,7 @@ services:
     environment:
       NODE_INDEX: "2"
     hostname: linkedin-tidb-tidb2
-    image: linkedin-tidb-tidb-node:f43a1332-40df446afb69
+    image: linkedin-tidb-tidb-node:f43a1332-dc10985bb9e8
     init: false
     networks:
       default: null
@@ -357,7 +357,7 @@ services:
     environment:
       NODE_INDEX: "3"
     hostname: linkedin-tidb-tidb3
-    image: linkedin-tidb-tidb-node:f43a1332-40df446afb69
+    image: linkedin-tidb-tidb-node:f43a1332-dc10985bb9e8
     init: false
     networks:
       default: null
@@ -411,7 +411,7 @@ services:
     environment:
       NODE_INDEX: "1"
     hostname: linkedin-tidb-tikv1
-    image: linkedin-tidb-tikv-node:a150e456-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
     init: false
     networks:
       default: null
@@ -465,7 +465,7 @@ services:
     environment:
       NODE_INDEX: "2"
     hostname: linkedin-tidb-tikv2
-    image: linkedin-tidb-tikv-node:a150e456-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
     init: false
     networks:
       default: null
@@ -519,7 +519,7 @@ services:
     environment:
       NODE_INDEX: "3"
     hostname: linkedin-tidb-tikv3
-    image: linkedin-tidb-tikv-node:a150e456-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
     init: false
     networks:
       default: null
@@ -573,7 +573,7 @@ services:
     environment:
       NODE_INDEX: "4"
     hostname: linkedin-tidb-tikv4
-    image: linkedin-tidb-tikv-node:a150e456-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
     init: false
     networks:
       default: null
@@ -627,7 +627,7 @@ services:
     environment:
       NODE_INDEX: "5"
     hostname: linkedin-tidb-tikv5
-    image: linkedin-tidb-tikv-node:a150e456-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
     init: false
     networks:
       default: null
@@ -681,7 +681,7 @@ services:
     environment:
       NODE_INDEX: "6"
     hostname: linkedin-tidb-tikv6
-    image: linkedin-tidb-tikv-node:a150e456-77cc77d197b9
+    image: linkedin-tidb-tikv-node:a150e456-7e2ddcf60b82
     init: false
     networks:
       default: null

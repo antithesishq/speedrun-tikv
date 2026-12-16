@@ -1,0 +1,155 @@
+diff --git a/pkg/ddl/recover_table_info_test.go b/pkg/ddl/recover_table_info_test.go
+new file mode 100644
+index 0000000..1772590
+--- /dev/null
++++ b/pkg/ddl/recover_table_info_test.go
+@@ -0,0 +1,73 @@
++// Copyright 2025 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package ddl
++
++import (
++	"testing"
++
++	"github.com/pingcap/tidb/pkg/meta/model"
++	pmodel "github.com/pingcap/tidb/pkg/parser/model"
++	"github.com/stretchr/testify/require"
++)
++
++// TestRemoveNonPublicSchemaObjects covers a table dropped while a DROP COLUMN
++// was in its write-only state: the snapshot used by RECOVER/FLASHBACK TABLE
++// still holds the half-dropped column at the last offset.
++func TestRemoveNonPublicSchemaObjects(t *testing.T) {
++	col := func(id int64, name string, offset int, state model.SchemaState) *model.ColumnInfo {
++		return &model.ColumnInfo{ID: id, Name: pmodel.NewCIStr(name), Offset: offset, State: state}
++	}
++	tblInfo := &model.TableInfo{
++		Columns: []*model.ColumnInfo{
++			col(1, "id", 0, model.StatePublic),
++			col(2, "a", 1, model.StateWriteOnly), // being dropped, not yet moved
++			col(3, "b", 2, model.StatePublic),
++			col(4, "c", 3, model.StatePublic),
++			col(6, "x0_84", 4, model.StateWriteOnly),
++		},
++		Indices: []*model.IndexInfo{
++			{ID: 1, Name: pmodel.NewCIStr("idx_c"), State: model.StatePublic,
++				Columns: []*model.IndexColumn{{Name: pmodel.NewCIStr("c"), Offset: 3}}},
++			{ID: 2, Name: pmodel.NewCIStr("idx_a"), State: model.StateWriteOnly,
++				Columns: []*model.IndexColumn{{Name: pmodel.NewCIStr("a"), Offset: 1}}},
++			{ID: 3, Name: pmodel.NewCIStr("idx_x"), State: model.StatePublic,
++				Columns: []*model.IndexColumn{{Name: pmodel.NewCIStr("x0_84"), Offset: 4}}},
++		},
++	}
++	removeNonPublicSchemaObjects(tblInfo)
++
++	require.Len(t, tblInfo.Columns, 3)
++	for i, c := range tblInfo.Columns {
++		require.Equal(t, i, c.Offset)
++		require.Equal(t, model.StatePublic, c.State)
++	}
++	require.Equal(t, []string{"id", "b", "c"}, []string{
++		tblInfo.Columns[0].Name.L, tblInfo.Columns[1].Name.L, tblInfo.Columns[2].Name.L})
++	// Cols() must not contain a nil hole any more.
++	for _, c := range tblInfo.Cols() {
++		require.NotNil(t, c)
++	}
++	require.Len(t, tblInfo.Indices, 1)
++	require.Equal(t, "idx_c", tblInfo.Indices[0].Name.L)
++	require.Equal(t, 2, tblInfo.Indices[0].Columns[0].Offset)
++
++	// Adding a column afterwards (appended at len(Columns), kept there when it
++	// becomes public) leaves the public offsets contiguous.
++	added := InitAndAddColumnToTable(tblInfo, &model.ColumnInfo{Name: pmodel.NewCIStr("x0_8")})
++	added.State = model.StatePublic
++	for _, c := range tblInfo.Cols() {
++		require.NotNil(t, c)
++	}
++}
+diff --git a/pkg/ddl/table.go b/pkg/ddl/table.go
+index 5dbd47f..130d882 100644
+--- a/pkg/ddl/table.go
++++ b/pkg/ddl/table.go
+@@ -267,6 +267,12 @@ func (w *worker) recoverTable(
+ 	job *model.Job,
+ 	recoverInfo *model.RecoverTableInfo,
+ ) (ver int64, err error) {
++	// The table info comes from a snapshot taken at the drop job's start TS. A
++	// schema change on the table (for example DROP COLUMN) may still have been
++	// running at that moment, so the snapshot can hold columns and indexes in an
++	// intermediate state. Nothing would ever finish that change on the recovered
++	// table, and the leftover column breaks the column offsets of later DDL.
++	removeNonPublicSchemaObjects(recoverInfo.TableInfo)
+ 	tableRuleID, partRuleIDs, oldRuleIDs, oldRules, err := getOldLabelRules(recoverInfo.TableInfo, recoverInfo.OldSchemaName, recoverInfo.OldTableName)
+ 	if err != nil {
+ 		job.State = model.JobStateCancelled
+@@ -308,6 +314,58 @@ func (w *worker) recoverTable(
+ 	return ver, nil
+ }
+ 
++// removeNonPublicSchemaObjects removes the columns and indexes that are not
++// public from tblInfo, and renumbers the offsets of the columns that remain so
++// that the public columns again occupy offsets 0..n-1. Indexes that refer to a
++// removed column are removed too. A non-public column is either being added
++// (removing it rolls the change back) or being dropped (removing it completes
++// the drop); in both cases the rows stay readable, since they are decoded by
++// column ID.
++func removeNonPublicSchemaObjects(tblInfo *model.TableInfo) {
++	newOffsets := make(map[int]int, len(tblInfo.Columns))
++	cols := make([]*model.ColumnInfo, 0, len(tblInfo.Columns))
++	for _, col := range tblInfo.Columns {
++		if col.State != model.StatePublic {
++			continue
++		}
++		newOffsets[col.Offset] = len(cols)
++		cols = append(cols, col)
++	}
++	if len(cols) == len(tblInfo.Columns) {
++		newOffsets = nil
++	}
++	idxs := make([]*model.IndexInfo, 0, len(tblInfo.Indices))
++	for _, idx := range tblInfo.Indices {
++		if idx.State != model.StatePublic {
++			continue
++		}
++		keep := true
++		if newOffsets != nil {
++			for _, idxCol := range idx.Columns {
++				if _, ok := newOffsets[idxCol.Offset]; !ok {
++					keep = false
++					break
++				}
++			}
++		}
++		if keep {
++			idxs = append(idxs, idx)
++		}
++	}
++	if newOffsets != nil {
++		for _, idx := range idxs {
++			for _, idxCol := range idx.Columns {
++				idxCol.Offset = newOffsets[idxCol.Offset]
++			}
++		}
++		for i, col := range cols {
++			col.Offset = i
++		}
++	}
++	tblInfo.Columns = cols
++	tblInfo.Indices = idxs
++}
++
+ func clearTablePlacementAndBundles(ctx context.Context, tblInfo *model.TableInfo) error {
+ 	failpoint.Inject("mockClearTablePlacementAndBundlesErr", func() {
+ 		failpoint.Return(errors.New("mock error for clearTablePlacementAndBundles"))

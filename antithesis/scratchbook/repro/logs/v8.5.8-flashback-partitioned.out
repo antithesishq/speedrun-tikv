@@ -1,0 +1,63 @@
+[   0.02s] version: ['Release Version: v8.5.8', 'Edition: Community', 'Git Commit Hash: 8b857efa20363d50a8fa2ea7dd9809a85a61b115']
+[   0.02s] tidb_enable_metadata_lock = 1
+[   0.02s] S1: CREATE TABLE test.t (id BIGINT PRIMARY KEY, a INT, b VARCHAR(64), c BIGINT, x INT) PARTITION BY HASH(id) PARTITIONS 4
+[   0.58s] S3: BEGIN; SELECT * FROM test.t
+[   0.58s] S3 sees: ((1, 1, 'a', 1, 1), (2, 2, 'b', 2, 2))
+[   0.58s] S1: ALTER TABLE test.t DROP COLUMN x (background)
+[   0.82s] drop column job 164 is in 'write only' (state )
+[   2.34s] stored columns now: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]
+[   2.34s] S2: DROP TABLE test.t (background)
+[   4.34s] --- ADMIN SHOW DDL JOBS (after DROP TABLE queued)
+    164 | test | t | drop column | write only | 2 | 158 | 0 | 2026-12-15 18:18:41.045000 | 2026-12-15 18:18:41.095000 | None | running | 
+    165 | test | t | drop table | public | 2 | 158 | 0 | 2026-12-15 18:18:42.795000 | None | None | queueing | 
+    163 | test | t | create table | public | 2 | 158 | 0 | 2026-12-15 18:18:40.445000 | 2026-12-15 18:18:40.495000 | 2026-12-15 18:18:40.596000 | synced | 
+[   4.35s] S3: COMMIT
+[   5.64s] S1: 'ALTER TABLE test.t DROP COLUMN x' returned ok after 5.03s
+[   6.38s] S2: 'DROP TABLE test.t' returned ok after 4.03s
+[   6.38s] --- ADMIN SHOW DDL JOBS (after both DDLs)
+    165 | test | t | drop table | none | 2 | 158 | 0 | 2026-12-15 18:18:42.795000 | 2026-12-15 18:18:46.095000 | 2026-12-15 18:18:46.345000 | synced | 
+    164 | test | t | drop column | none | 2 | 158 | 0 | 2026-12-15 18:18:41.045000 | 2026-12-15 18:18:41.095000 | 2026-12-15 18:18:45.095000 | synced | 
+    163 | test | t | create table | public | 2 | 158 | 0 | 2026-12-15 18:18:40.445000 | 2026-12-15 18:18:40.495000 | 2026-12-15 18:18:40.596000 | synced | 
+[   6.39s] S1: FLASHBACK TABLE test.t
+[   6.93s] FLASHBACK TABLE test.t ok after 0.54s
+[   6.93s] SHOW CREATE TABLE test.t:
+CREATE TABLE `t` (
+  `id` bigint NOT NULL,
+  `a` int DEFAULT NULL,
+  `b` varchar(64) DEFAULT NULL,
+  `c` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+PARTITION BY HASH (`id`) PARTITIONS 4
+[   6.94s] SELECT: ((1, 1, 'a', 1), (2, 2, 'b', 2))
+[   6.95s] stored columns (name, offset, state, id) via :10080/schema/test/t: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]
+[   6.95s] S1: ALTER TABLE test.t ADD COLUMN y INT DEFAULT 9
+[   7.99s] ADD COLUMN failed after 1.04s: (8214, 'Cancelled DDL job')
+[  13.06s] probe 0: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  18.12s] probe 1: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  23.20s] probe 2: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  28.25s] probe 3: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  33.31s] probe 4: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  38.36s] probe 5: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  43.42s] probe 6: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  48.50s] probe 7: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  53.55s] probe 8: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  58.63s] probe 9: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  63.69s] probe 10: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  68.74s] probe 11: {1: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 2: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))", 3: "ok ((1, 1, 'a', 1), (2, 2, 'b', 2))"}
+[  68.76s] SHOW CREATE TABLE test.t (final):
+CREATE TABLE `t` (
+  `id` bigint NOT NULL,
+  `a` int DEFAULT NULL,
+  `b` varchar(64) DEFAULT NULL,
+  `c` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+PARTITION BY HASH (`id`) PARTITIONS 4
+[  68.76s] --- ADMIN SHOW DDL JOBS (final)
+    167 | test | t | add column | none | 2 | 158 | 0 | 2026-12-15 18:18:47.395000 | 2026-12-15 18:18:47.446000 | 2026-12-15 18:18:48.045000 | rollback done | 
+    166 | test | t | recover table | public | 2 | 158 | 0 | 2026-12-15 18:18:46.845000 | 2026-12-15 18:18:46.895000 | 2026-12-15 18:18:47.095000 | synced | 
+    165 | test | t | drop table | none | 2 | 158 | 0 | 2026-12-15 18:18:42.795000 | 2026-12-15 18:18:46.095000 | 2026-12-15 18:18:46.345000 | synced | 
+    164 | test | t | drop column | none | 2 | 158 | 0 | 2026-12-15 18:18:41.045000 | 2026-12-15 18:18:41.095000 | 2026-12-15 18:18:45.095000 | synced | 
+    163 | test | t | create table | public | 2 | 158 | 0 | 2026-12-15 18:18:40.445000 | 2026-12-15 18:18:40.495000 | 2026-12-15 18:18:40.596000 | synced | 
+[  68.78s] stored columns final: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]

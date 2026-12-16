@@ -99,6 +99,7 @@ DEFAULT_PROBABILITIES: dict[str, float] = {
     "ddl.partitioned": 0.5,         # a new ddl table is partitioned
     "ddl.cancel": 0.2,              # ddl_admin cancels a running DDL job
     "backup.sql": 0.6,              # full backup with SQL BACKUP (else br CLI)
+    "backup.cancel": 0.2,           # the operator cancels a full backup after a drawn delay
     "log.stop": 0.1,                # log_backup stops (then a later run restarts) the task
     "restart.pd_leader_transfer": 0.5,  # pd_leader transfers (else resigns)
 }
@@ -111,6 +112,7 @@ DEFAULT_SIZES: dict[str, int] = {
     "ddl_tables": 4,         # ddl tables t0..
     "max_concurrency": 6,    # hegel worker threads
     "large_txn_rows": 400,   # rows in a large transaction (upper bound)
+    "bulk_mib": 1,           # MiB of incompressible bulk data in bkbulk, part of every full backup
 }
 
 COOLDOWNS: dict[str, float] = {
@@ -134,6 +136,9 @@ COOLDOWNS: dict[str, float] = {
     "recovery_check": 180,
     # Guarantee 2's quiescent durability check: seconds from the end of one check to the next
     "durability_check": 240,
+    # Guarantee 4's backup release check (backup_release.py): seconds from the end of one check
+    # to the next; it runs only if a full backup started since the last one
+    "backup_release_check": 600,
 }
 
 

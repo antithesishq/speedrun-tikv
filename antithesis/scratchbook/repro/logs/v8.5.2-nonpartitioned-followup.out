@@ -1,0 +1,94 @@
+ERROR 1105 (HY000) at line 2: runtime error: invalid memory address or nil pointer dereference
+--------------
+SELECT * FROM test.t ORDER BY id
+--------------
+
++----+------+------+------+------+
+| id | a    | b    | c    | y    |
++----+------+------+------+------+
+|  1 |    1 | a    |    1 |    9 |
+|  2 |    2 | b    |    2 |    9 |
++----+------+------+------+------+
+2 rows in set (0.004 sec)
+
+--------------
+SHOW CREATE TABLE test.t
+--------------
+
+--------------
+SHOW COLUMNS FROM test.t
+--------------
+
++-------+-------------+------+------+---------+-------+
+| Field | Type        | Null | Key  | Default | Extra |
++-------+-------------+------+------+---------+-------+
+| id    | bigint      | NO   | PRI  | NULL    |       |
+| a     | int         | YES  |      | NULL    |       |
+| b     | varchar(64) | YES  |      | NULL    |       |
+| c     | bigint      | YES  |      | NULL    |       |
+| y     | int         | YES  |      | 9       |       |
++-------+-------------+------+------+---------+-------+
+5 rows in set (0.002 sec)
+
+--------------
+SELECT COLUMN_NAME, ORDINAL_POSITION FROM information_schema.columns WHERE table_schema='test' AND table_name='t'
+--------------
+
++-------------+------------------+
+| COLUMN_NAME | ORDINAL_POSITION |
++-------------+------------------+
+| id          |                1 |
+| a           |                2 |
+| b           |                3 |
+| c           |                4 |
+| x           |                5 |
+| y           |                6 |
++-------------+------------------+
+6 rows in set (0.004 sec)
+
+--------------
+INSERT INTO test.t (id, a, b, c, y) VALUES (3, 3, 'c', 3, 3)
+--------------
+
+--------------
+INSERT INTO test.t VALUES (4, 4, 'd', 4, 4)
+--------------
+
+--------------
+SELECT * FROM test.t ORDER BY id
+--------------
+
+--------------
+UPDATE test.t SET y = 7 WHERE id = 1
+--------------
+
+--------------
+SELECT * FROM test.t ORDER BY id
+--------------
+
+--------------
+ADMIN CHECK TABLE test.t
+--------------
+
+--------------
+ALTER TABLE test.t ADD INDEX iy (y)
+--------------
+
+--------------
+ALTER TABLE test.t DROP COLUMN y
+--------------
+
+--------------
+SELECT * FROM test.t ORDER BY id
+--------------
+
+Bye
+ERROR 1105 (HY000) at line 5: runtime error: invalid memory address or nil pointer dereference
+ERROR 2013 (HY000) at line 6: Lost connection to server during query
+ERROR 2006 (HY000) at line 7: Server has gone away
+ERROR 2006 (HY000) at line 8: Server has gone away
+ERROR 2006 (HY000) at line 9: Server has gone away
+ERROR 2006 (HY000) at line 10: Server has gone away
+ERROR 2006 (HY000) at line 11: Server has gone away
+ERROR 2006 (HY000) at line 12: Server has gone away
+ERROR 2006 (HY000) at line 13: Server has gone away

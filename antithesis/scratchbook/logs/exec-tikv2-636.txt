@@ -1,0 +1,8 @@
+
+
+
+Try it with "python3 -m http.server 4444"
+
+Error: can only create exec sessions on running containers: container state improper
+end moment: -8424880475829065364 636.0186067274772
+Error: command exited with code 255

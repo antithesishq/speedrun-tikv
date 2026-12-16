@@ -104,6 +104,9 @@ unknown keys.
 - `ddl.partitioned`: 0.5 (a new ddl table is partitioned)
 - `ddl.cancel`: 0.2 (ddl_admin cancels a running DDL job)
 - `backup.sql`: 0.6 (full backup with SQL BACKUP (else br CLI))
+- `backup.cancel`: 0.2 (the operator cancels a full backup after a drawn delay of 1-30 s: KILL QUERY
+  or KILL TIDB <connection id> from a second session on the same TiDB server for SQL BACKUP,
+  Ctrl-C (SIGINT) for br; checked by Guarantee 4's backup release check)
 - `log.stop`: 0.1 (log_backup stops (then a later run restarts) the task)
 - `restart.pd_leader_transfer`: 0.5 (pd_leader transfers (else resigns))
 
@@ -116,6 +119,9 @@ unknown keys.
 - `ddl_tables`: 4 (ddl tables t0..)
 - `max_concurrency`: 6 (hegel worker threads)
 - `large_txn_rows`: 400 (rows in a large transaction (upper bound))
+- `bulk_mib`: 1 (MiB of incompressible bulk data in `bkbulk.blobs`, loaded in setup before log
+  backup starts and included in every full backup, so a backup runs long enough to be cancelled
+  while TiKV writes it; 128 MiB takes ~75 s to load and ~5 s to back up locally)
 
 ## cooldowns (action: seconds)
 
@@ -143,3 +149,8 @@ unknown keys.
   seconds from the end of one check to the start of the next; a sampled run inside the cooldown
   returns at once. `0` runs it at every sample; a very large value runs it only once, at machine
   start. Not a rule, so it has no weight)
+- `backup_release_check`: 600 (Guarantee 4's backup release check, a sampled hegel invariant with
+  pause-faults that cancels running backups, waits for every TiKV's backup work to end and its
+  backup memory to be released, then takes a new full backup: seconds from the end of one check to
+  the start of the next. A sampled run inside the cooldown, or with no full backup started since
+  the last check, returns at once. Not a rule, so it has no weight)

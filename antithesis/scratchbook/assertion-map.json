@@ -173,5 +173,68 @@
     "file": "antithesis/driver/tidb_driver/rules_data.py",
     "role": "lead-up",
     "type": "sometimes"
+  },
+  "TiKV backup work ends and its memory is released within 300 s after faults stop": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/backup_release.py",
+    "role": "check",
+    "type": "always"
+  },
+  "br log status and pause/resume complete within 300 s after faults stop": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/backup_release.py",
+    "role": "check",
+    "type": "always"
+  },
+  "a new full backup to the NFS export completes within 600 s after faults stop": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/backup_release.py",
+    "role": "check",
+    "type": "always"
+  },
+  "the backup release check ran after a cancelled backup": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/backup_release.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "backup release check found TiKV backup work still in progress after faults stopped": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/backup_release.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a SQL BACKUP was cancelled mid-flight with KILL": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/rules_ops.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "a br backup was cancelled mid-flight with SIGINT": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/rules_ops.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "TiKV backup threads were working when a backup was cancelled": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/rules_ops.py",
+    "role": "lead-up",
+    "type": "sometimes"
+  },
+  "TiKV backup memory rose during a backup": {
+    "guarantee": "guarantee-4",
+    "property": "cancelled-backup-releases-tikv",
+    "file": "antithesis/driver/tidb_driver/rules_ops.py",
+    "role": "lead-up",
+    "type": "sometimes"
   }
 }

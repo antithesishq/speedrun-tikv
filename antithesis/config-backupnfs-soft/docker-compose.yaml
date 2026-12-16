@@ -1,0 +1,390 @@
+# Rendered by scripts/render-backupnfs-soft.sh from config-backupnfs/: backup mount soft,timeo=20,retrans=2 on tikv1-3,tidb1-2; softerr,timeo=20,retrans=2 on tikv4-6,tidb3.
+# Rendered by scripts/render-backupnfs.sh from config/: TiKV data local (NFS_DATA=local on tikv1-6);
+# kernel NFS (NFS_CLIENT=kernel on tikv1-6, tidb1-3) only for the backup export; focus backup-nfs.
+# LinkedIn's TiDB topology under Antithesis (antithesis/scratchbook/deployment-topology.md):
+# 1 HAProxy, 3 TiDB, 3 PD, 6 TiKV (5 replicas, data on NFS), 1 NFS server, the driver.
+# SUT images are built from source at pinned refs (antithesis/{tikv,tidb,pd}/Dockerfile); the
+# TiKV and TiDB services run a thin node layer on top (antithesis/{tikv,tidb}-node/) that adds
+# fuse-nfs and the entrypoint, selected by SUT_SHORT. To switch versions, change SUT_REF,
+# SUT_SHORT and the image tag of every SUT service together.
+# No service has a restart policy: process supervision is inside the entrypoints
+# (supervise.sh, restarts a server 15 s after it exits, like TiUP's systemd units).
+name: linkedin-tidb
+
+x-sut-common: &sut-common
+  platform: linux/amd64
+  init: false
+
+services:
+  nfs:
+    <<: *sut-common
+    build:
+      context: ../nfs-server
+    image: linkedin-tidb-nfs:53220dc16c3d
+    container_name: linkedin-tidb-nfs
+    hostname: linkedin-tidb-nfs
+    cap_add: [DAC_READ_SEARCH, SYS_RESOURCE, SYS_ADMIN]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    # tmpfs: Ganesha's VFS FSAL needs file handles, which overlayfs lacks.
+    tmpfs:
+      - /export:size=2g,mode=1777
+
+  pd1:
+    <<: *sut-common
+    build:
+      context: ..
+      dockerfile: pd/Dockerfile
+      args:
+        SUT_REPO: https://github.com/tikv/pd
+        SUT_REF: 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+        PATCH_SET: common
+        TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
+    image: linkedin-tidb-pd:4ecadf2f
+    container_name: linkedin-tidb-pd1
+    hostname: linkedin-tidb-pd1
+    environment:
+      GOMAXPROCS: "2"
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./pd.toml:/config/pd.toml:ro
+    entrypoint:
+      - /bin/sh
+      - /usr/local/bin/supervise.sh
+      - pd-server
+      - /usr/local/bin/pd-server
+      - --name=pd1
+      - --data-dir=/var/lib/pd
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://linkedin-tidb-pd1:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://linkedin-tidb-pd1:2380
+      - --initial-cluster=pd1=http://linkedin-tidb-pd1:2380,pd2=http://linkedin-tidb-pd2:2380,pd3=http://linkedin-tidb-pd3:2380
+      - --config=/config/pd.toml
+
+  pd2:
+    <<: *sut-common
+    build:
+      context: ..
+      dockerfile: pd/Dockerfile
+      args:
+        SUT_REPO: https://github.com/tikv/pd
+        SUT_REF: 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+        PATCH_SET: common
+        TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
+    image: linkedin-tidb-pd:4ecadf2f
+    container_name: linkedin-tidb-pd2
+    hostname: linkedin-tidb-pd2
+    environment:
+      GOMAXPROCS: "2"
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./pd.toml:/config/pd.toml:ro
+    entrypoint:
+      - /bin/sh
+      - /usr/local/bin/supervise.sh
+      - pd-server
+      - /usr/local/bin/pd-server
+      - --name=pd2
+      - --data-dir=/var/lib/pd
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://linkedin-tidb-pd2:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://linkedin-tidb-pd2:2380
+      - --initial-cluster=pd1=http://linkedin-tidb-pd1:2380,pd2=http://linkedin-tidb-pd2:2380,pd3=http://linkedin-tidb-pd3:2380
+      - --config=/config/pd.toml
+
+  pd3:
+    <<: *sut-common
+    build:
+      context: ..
+      dockerfile: pd/Dockerfile
+      args:
+        SUT_REPO: https://github.com/tikv/pd
+        SUT_REF: 4ecadf2f59e4fa04fe0e611c6d7808e8b1806ce7
+        PATCH_SET: common
+        TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
+    image: linkedin-tidb-pd:4ecadf2f
+    container_name: linkedin-tidb-pd3
+    hostname: linkedin-tidb-pd3
+    environment:
+      GOMAXPROCS: "2"
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./pd.toml:/config/pd.toml:ro
+    entrypoint:
+      - /bin/sh
+      - /usr/local/bin/supervise.sh
+      - pd-server
+      - /usr/local/bin/pd-server
+      - --name=pd3
+      - --data-dir=/var/lib/pd
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://linkedin-tidb-pd3:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://linkedin-tidb-pd3:2380
+      - --initial-cluster=pd1=http://linkedin-tidb-pd1:2380,pd2=http://linkedin-tidb-pd2:2380,pd3=http://linkedin-tidb-pd3:2380
+      - --config=/config/pd.toml
+
+  tikv1:
+    <<: *sut-common
+    build:
+      context: ../tikv-node
+      args:
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_REF: a1fdd6a59bb9c8a282c15677e1894501a52425cf
+        SUT_SHORT: a1fdd6a5
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2026-01-30
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
+    container_name: linkedin-tidb-tikv1
+    hostname: linkedin-tidb-tikv1
+    environment:
+      NODE_INDEX: "1"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: soft,timeo=20,retrans=2
+      NFS_DATA: local
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tikv.toml:/config/tikv.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tikv2:
+    <<: *sut-common
+    build:
+      context: ../tikv-node
+      args:
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_REF: a1fdd6a59bb9c8a282c15677e1894501a52425cf
+        SUT_SHORT: a1fdd6a5
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2026-01-30
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
+    container_name: linkedin-tidb-tikv2
+    hostname: linkedin-tidb-tikv2
+    environment:
+      NODE_INDEX: "2"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: soft,timeo=20,retrans=2
+      NFS_DATA: local
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tikv.toml:/config/tikv.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tikv3:
+    <<: *sut-common
+    build:
+      context: ../tikv-node
+      args:
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_REF: a1fdd6a59bb9c8a282c15677e1894501a52425cf
+        SUT_SHORT: a1fdd6a5
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2026-01-30
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
+    container_name: linkedin-tidb-tikv3
+    hostname: linkedin-tidb-tikv3
+    environment:
+      NODE_INDEX: "3"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: soft,timeo=20,retrans=2
+      NFS_DATA: local
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tikv.toml:/config/tikv.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tikv4:
+    <<: *sut-common
+    build:
+      context: ../tikv-node
+      args:
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_REF: a1fdd6a59bb9c8a282c15677e1894501a52425cf
+        SUT_SHORT: a1fdd6a5
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2026-01-30
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
+    container_name: linkedin-tidb-tikv4
+    hostname: linkedin-tidb-tikv4
+    environment:
+      NODE_INDEX: "4"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: softerr,timeo=20,retrans=2
+      NFS_DATA: local
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tikv.toml:/config/tikv.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tikv5:
+    <<: *sut-common
+    build:
+      context: ../tikv-node
+      args:
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_REF: a1fdd6a59bb9c8a282c15677e1894501a52425cf
+        SUT_SHORT: a1fdd6a5
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2026-01-30
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
+    container_name: linkedin-tidb-tikv5
+    hostname: linkedin-tidb-tikv5
+    environment:
+      NODE_INDEX: "5"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: softerr,timeo=20,retrans=2
+      NFS_DATA: local
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tikv.toml:/config/tikv.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tikv6:
+    <<: *sut-common
+    build:
+      context: ../tikv-node
+      args:
+        SUT_REPO: https://github.com/tikv/tikv
+        SUT_REF: a1fdd6a59bb9c8a282c15677e1894501a52425cf
+        SUT_SHORT: a1fdd6a5
+        PATCH_SET: common
+        RUST_TOOLCHAIN: nightly-2026-01-30
+    image: linkedin-tidb-tikv-node:a1fdd6a5-7e2ddcf60b82
+    container_name: linkedin-tidb-tikv6
+    hostname: linkedin-tidb-tikv6
+    environment:
+      NODE_INDEX: "6"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: softerr,timeo=20,retrans=2
+      NFS_DATA: local
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tikv.toml:/config/tikv.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tidb1:
+    <<: *sut-common
+    build:
+      context: ../tidb-node
+      args:
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_REF: 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+        SUT_SHORT: 8b857efa
+        PATCH_SET: common
+        TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
+    image: linkedin-tidb-tidb-node:8b857efa-dc10985bb9e8
+    container_name: linkedin-tidb-tidb1
+    hostname: linkedin-tidb-tidb1
+    environment:
+      NODE_INDEX: "1"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: soft,timeo=20,retrans=2
+      PUBLISH_BR: "1"
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tidb.toml:/config/tidb.toml:ro
+      - tools:/tools
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tidb2:
+    <<: *sut-common
+    build:
+      context: ../tidb-node
+      args:
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_REF: 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+        SUT_SHORT: 8b857efa
+        PATCH_SET: common
+        TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
+    image: linkedin-tidb-tidb-node:8b857efa-dc10985bb9e8
+    container_name: linkedin-tidb-tidb2
+    hostname: linkedin-tidb-tidb2
+    environment:
+      NODE_INDEX: "2"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: soft,timeo=20,retrans=2
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tidb.toml:/config/tidb.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  tidb3:
+    <<: *sut-common
+    build:
+      context: ../tidb-node
+      args:
+        SUT_REPO: https://github.com/pingcap/tidb
+        SUT_REF: 8b857efa20363d50a8fa2ea7dd9809a85a61b115
+        SUT_SHORT: 8b857efa
+        PATCH_SET: common
+        TOOLCHAIN_IMAGE: golang:1.25.12-bookworm
+    image: linkedin-tidb-tidb-node:8b857efa-dc10985bb9e8
+    container_name: linkedin-tidb-tidb3
+    hostname: linkedin-tidb-tidb3
+    environment:
+      NODE_INDEX: "3"
+      NFS_CLIENT: kernel
+      NFS_MOUNT_OPTS: softerr,timeo=20,retrans=2
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    volumes:
+      - ./supervise.sh:/usr/local/bin/supervise.sh:ro
+      - ./tidb.toml:/config/tidb.toml:ro
+    depends_on: [nfs, pd1, pd2, pd3]
+
+  haproxy:
+    <<: *sut-common
+    image: haproxy:2.8
+    container_name: linkedin-tidb-haproxy
+    hostname: linkedin-tidb-haproxy
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on: [tidb1, tidb2, tidb3]
+
+  driver:
+    platform: linux/amd64
+    build:
+      context: ../driver
+    image: linkedin-tidb-driver:ed988cd54d2e
+    container_name: linkedin-tidb-driver
+    hostname: linkedin-tidb-driver
+    # fuse-nfs mounts the backup export at /mnt/backup for br (log backup, full backup).
+    cap_add: [SYS_ADMIN]
+    devices: [/dev/fuse]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    environment:
+      # Optional focus profile, e.g. /focus/security.json (antithesis/driver/FOCUS.md).
+      SPEEDRUN_FOCUS: /focus/backup-nfs.json
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./focus:/focus:ro
+      - tools:/tools:ro
+
+volumes:
+  tools:

@@ -1,0 +1,27 @@
+ERROR 8214 (HY000) at line 1: Cancelled DDL job
+--------------
+ALTER TABLE test.t ADD COLUMN y2 INT
+--------------
+
+Bye
+> INSERT INTO test.t VALUES (3,3,'c',3)
+> UPDATE test.t SET a=7 WHERE id=1
+> SELECT * FROM test.t ORDER BY id
+id	a	b	c
+1	7	a	1
+2	2	b	2
+3	3	c	3
+> ADMIN CHECK TABLE test.t
+> SELECT COLUMN_NAME FROM information_schema.columns WHERE table_schema='test' AND table_name='t'
+COLUMN_NAME
+id
+a
+b
+c
+x
+> ADMIN SHOW DDL JOBS 4
+JOB_ID	DB_NAME	TABLE_NAME	JOB_TYPE	SCHEMA_STATE	SCHEMA_ID	TABLE_ID	ROW_COUNT	CREATE_TIME	START_TIME	END_TIME	STATE	COMMENTS
+168	test	t	add column	none	2	116	0	2026-12-15 18:16:03.621000	2026-12-15 18:16:03.671000	2026-12-15 18:16:04.621000	rollback done	
+167	ddl	t2	create table	public	125	166	0	2026-12-15 18:14:59.721000	2026-12-15 18:14:59.772000	2026-12-15 18:14:59.871000	synced	
+165	ddl	t0	create table	public	125	164	0	2026-12-15 18:14:59.172000	2026-12-15 18:14:59.221000	2026-12-15 18:14:59.322000	synced	
+163	bkbulk	blobs	create table	public	160	162	0	2026-12-15 18:14:58.521000	2026-12-15 18:14:58.621000	2026-12-15 18:14:58.721000	synced	

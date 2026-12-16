@@ -1,0 +1,14 @@
+
+
+
+Docker is installed and works; try "docker run --rm alpine:latest echo hello world"
+
+linkedin-tidb-tikv5 started=2026-12-14 18:03:32.076739819 +0000 UTC err=given PID did not die within timeout restart=no
+linkedin-tidb-tikv2 started=2026-12-14 18:03:32.053174873 +0000 UTC err= restart=no
+== start tikv5
+linkedin-tidb-tikv5
+rc=0
+running exit=0 err=
+== D-state procs
+  11796 D<   rpc_wait_bit_killable          mount.nfs4
+end moment: 2309439556786634477 666.1628258544952

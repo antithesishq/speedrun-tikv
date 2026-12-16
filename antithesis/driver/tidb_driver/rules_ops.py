@@ -7,15 +7,19 @@ rule never stalls a round. Nothing here watches internal state to time an action
 
 from __future__ import annotations
 
+import signal
 import subprocess
+import threading
+import time
 
 import hegel
 from antithesis.assertions import reachable, sometimes
 
 from .db import (ADMIN_TIMEOUT, TIDB_SERVERS, classify, err_text, execute,
                  now, pd_request, query)
+from . import backup_release
 from .model import Ctx
-from .setup import BACKUP_ROOT, run_br
+from .setup import BACKUP_ROOT, BULK_DB, run_br, start_br
 
 BKDB_TABLE = "bkdb.items"
 
@@ -65,23 +69,97 @@ def log_backup(ctx: Ctx, tc: hegel.TestCase) -> None:
     ctx.background("br-log", work)
 
 
+CANCEL_DELAYS = [1, 2, 3, 5, 8, 13, 20, 30]
+"""Seconds the operator waits before cancelling a full backup (drawn). Locally a 128 MiB backup
+takes ~5 s; under faults it takes longer, so the long delays still land mid-flight."""
+BR_SIGINT_GRACE_S = 60
+"""After Ctrl-C, how long the operator waits for br to exit before kill -9."""
+
+
+class RunningBackup:
+    """A full backup the driver has running, and how the operator cancels it: KILL QUERY (or
+    KILL TIDB) <connection id> from a second session on the same TiDB server for SQL BACKUP, or
+    SIGINT (Ctrl-C) for br. Every cancellation sent while the backup still runs is recorded in
+    ``m.backup_cancels`` with the server and time."""
+
+    def __init__(self, ctx: Ctx, n: int, via: str, server: str) -> None:
+        self.ctx, self.n, self.via, self.server = ctx, n, via, server
+        self.lock = threading.Lock()
+        self.done = threading.Event()
+        self.conn_id: int | None = None
+        self.proc: subprocess.Popen | None = None
+        self.cancelled: dict | None = None
+
+    def cancel(self, by: str, kind: str = "KILL QUERY") -> dict | None:
+        """Cancel if still running; returns the cancellation record (None if nothing to do)."""
+        with self.lock:
+            if self.done.is_set() or self.cancelled is not None:
+                return None
+            rec = {"n": self.n, "via": self.via, "server": self.server, "by": by,
+                   "at": round(now(), 3), "wall": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            self.cancelled = rec
+        if self.via == "br":
+            rec["kind"] = "SIGINT"
+            try:
+                if self.proc is not None:
+                    self.proc.send_signal(signal.SIGINT)
+                rec["sent"] = True
+            except OSError as e:
+                rec["sent"], rec["error"] = False, str(e)[:200]
+        elif self.conn_id is None:  # its session hasn't logged in yet: nothing to kill
+            rec["kind"], rec["sent"], rec["error"] = kind, False, "no connection id yet"
+        else:
+            rec["kind"] = f"{kind} {self.conn_id}"
+            try:
+                c = self.ctx.pool.connect(self.server, read_timeout=30)
+                try:
+                    execute(c, f"{kind} {int(self.conn_id)}")
+                finally:
+                    c.close()
+                rec["sent"] = True
+            except Exception as e:
+                rec["sent"], rec["error"] = False, f"{classify(e)} {err_text(e)}"[:200]
+        if not rec["sent"]:
+            with self.lock:
+                self.cancelled = None  # not cancelled: a later cancel may try again
+        with self.ctx.m.lock:
+            self.ctx.m.backup_cancels.append(rec)
+        self.ctx.record("backup_cancel", **rec)
+        return rec
+
+
 def full_backup(ctx: Ctx, tc: hegel.TestCase) -> None:
     """The operator takes a full backup to the NFS backup export, with SQL
     (BACKUP DATABASE ... TO 'local:///mnt/backup/full/<n>' on a drawn TiDB server) or with the
-    br CLI; it backs up bkdb (sometimes with kv and bank too). Old backups are deleted, keeping
-    the last three.
+    br CLI; it backs up bkdb and the bulk data in bkbulk (sometimes with kv and bank too).
+    Sometimes (``backup.cancel``) the operator cancels it after a drawn delay: KILL QUERY or
+    KILL TIDB <connection id> from a second session on the same TiDB server (cancelled on the
+    TiDB side), or Ctrl-C (SIGINT) to br, then kill -9 if br is still there 60 s later.
+    Cancelled and failed backups are deleted; of the completed ones the last three are kept.
+    No backup starts while the backup release check runs.
 
     Checks:
     - Sometimes: a full backup to the NFS backup export completed.
     - Sometimes: a full backup failed.
+    - Sometimes: a SQL BACKUP was cancelled mid-flight with KILL.
+    - Sometimes: a br backup was cancelled mid-flight with SIGINT.
+    - Sometimes: TiKV backup threads were working when a backup was cancelled.
+    - Sometimes: TiKV backup memory rose during a backup.
     """
     if not ctx.cooldown_ok("full_backup"):
         return
     m = ctx.m
+    with m.lock:
+        if m.backup_check_active:
+            return
     sql_path = ctx.chance(tc, "backup.sql")
     server = ctx.pick(tc, TIDB_SERVERS)
     wide = ctx.pick(tc, [False, True])
-    dbs = ["bkdb", "kv", "bank"] if wide else ["bkdb"]
+    dbs = ["bkdb", BULK_DB, "kv", "bank"] if wide else ["bkdb", BULK_DB]
+    cancel = ctx.chance(tc, "backup.cancel")
+    delay = ctx.pick(tc, CANCEL_DELAYS) if cancel else None
+    kill_kind = ctx.pick(tc, ["KILL QUERY", "KILL TIDB"]) if cancel and sql_path else "KILL QUERY"
+    via = "sql" if sql_path else "br"
 
     def work() -> None:
         n = next(m.backup_seq)
@@ -95,31 +173,106 @@ def full_backup(ctx: Ctx, tc: hegel.TestCase) -> None:
                 c.close()
         except Exception:
             pass
+        run = RunningBackup(ctx, n, via, server)
+        # the pre-backup level, for the backup release check and the lead-ups below
+        before = backup_release.sample_all()
+        result: dict = {"ok": False, "out": ""}
+        with m.lock:
+            if m.backup_check_active:
+                ctx.record("full_backup", n=n, via=via, server=server, outcome="skipped_check_active")
+                return
+            m.backup_running[n] = run
+            m.backups_started += 1
+            for h, v in before.items():
+                if v is not None:
+                    m.backup_reference.setdefault(h, v)
+        t_start = now()
         if sql_path:
-            try:
-                c = ctx.pool.connect(server, read_timeout=ADMIN_TIMEOUT)
+            def sql() -> None:
                 try:
-                    query(c, f"BACKUP DATABASE {', '.join(dbs)} TO 'local://{path}'")
+                    c = ctx.pool.connect(server, read_timeout=ADMIN_TIMEOUT)
+                    try:
+                        run.conn_id = int(query(c, "SELECT CONNECTION_ID()")[0][0])
+                        query(c, f"BACKUP DATABASE {', '.join(dbs)} TO 'local://{path}'")
+                    finally:
+                        c.close()
+                    result.update(ok=True, out="")
+                except Exception as e:
+                    result.update(ok=False, out=f"{classify(e)} {err_text(e)}")
                 finally:
-                    c.close()
-                ok, out = True, ""
-            except Exception as e:
-                ok, out = False, f"{classify(e)} {err_text(e)}"
+                    run.done.set()
+
+            threading.Thread(target=sql, name=f"backup-sql-{n}", daemon=True).start()
         else:
-            rc, out = run_br(["backup", "db" if not wide else "full", *(["--db=bkdb"] if not wide else []),
-                              f"--storage=local://{path}"], timeout=ADMIN_TIMEOUT)
-            ok = rc == 0
+            if wide:
+                args = ["backup", "full"]
+            else:
+                args = ["backup", "full", *[f"--filter={d}.*" for d in dbs]]
+            try:
+                run.proc = start_br([*args, f"--storage=local://{path}"])
+            except OSError as e:
+                result.update(ok=False, out=str(e))
+                run.done.set()
+
+            def br() -> None:
+                assert run.proc is not None
+                try:
+                    out, _ = run.proc.communicate(timeout=ADMIN_TIMEOUT)
+                    result.update(ok=run.proc.returncode == 0, out=(out or "").strip()[-600:])
+                except subprocess.TimeoutExpired:
+                    run.proc.kill()
+                    out, _ = run.proc.communicate()
+                    result.update(ok=False, out="timed out " + (out or "").strip()[-500:])
+                finally:
+                    run.done.set()
+
+            if run.proc is not None:
+                threading.Thread(target=br, name=f"backup-br-{n}", daemon=True).start()
+        cancelled, during = None, {}
+        if cancel and not run.done.wait(timeout=delay):
+            cancelled = run.cancel(by="operator", kind=kill_kind)
+            during = backup_release.sample_all()
+            if not sql_path and run.proc is not None and not run.done.wait(timeout=BR_SIGINT_GRACE_S):
+                try:
+                    run.proc.kill()  # the operator's kill -9 after Ctrl-C did not stop br
+                except OSError:
+                    pass
+        run.done.wait(timeout=ADMIN_TIMEOUT + 60)
+        took = round(now() - t_start, 3)
+        ok, out = result["ok"], result["out"]
+        if run.cancelled is not None:
+            cancelled = run.cancelled
         old: list[str] = []
         with m.lock:
+            m.backup_running.pop(n, None)
             if ok:
                 m.backups.append({"n": n, "path": path, "rows": rows, "at": now(), "dbs": dbs})
                 old = [b["path"] for b in m.backups[:-3]]
                 m.backups = m.backups[-3:]
-        ctx.record("full_backup", n=n, via="sql" if sql_path else "br", server=server, dbs=dbs,
-                   outcome="ok" if ok else "failed", bkdb_rows=rows, output=out[-300:])
-        sometimes(ok, "a full backup to the NFS backup export completed", {"via": "sql" if sql_path else "br"})
+            else:
+                old = [path]  # a cancelled or failed backup is never restored from
+        grew = {h: during[h]["alloc"] - before[h]["alloc"] for h in during
+                if during.get(h) and before.get(h)}
+        rose = {h: during[h]["held"] - before[h]["held"] for h in during
+                if during.get(h) and before.get(h)
+                and during[h]["held"] - before[h]["held"] > backup_release.HELD_ALLOWANCE}
+        ctx.record("full_backup", n=n, via=via, server=server, dbs=dbs,
+                   outcome="ok" if ok else ("cancelled" if cancelled and cancelled.get("sent") else "failed"),
+                   cancel_delay=delay, cancelled=cancelled, took=took, bkdb_rows=rows,
+                   alloc_growth=grew or None, held_above_pre_backup=rose or None, output=out[-300:])
+        sometimes(ok, "a full backup to the NFS backup export completed", {"via": via})
         sometimes(not ok, "a full backup failed", {"output": out[-200:]})
-        for p in old:  # retention, as an operator's cron job would
+        mid = cancelled is not None and cancelled.get("by") == "operator" and cancelled.get("sent")
+        sometimes(bool(mid) and via == "sql", "a SQL BACKUP was cancelled mid-flight with KILL",
+                  {"cancel": cancelled, "delay": delay})
+        sometimes(bool(mid) and via == "br", "a br backup was cancelled mid-flight with SIGINT",
+                  {"cancel": cancelled, "delay": delay})
+        sometimes(bool(mid) and any(v > 0 for v in grew.values()),
+                  "TiKV backup threads were working when a backup was cancelled",
+                  {"alloc_growth": grew, "via": via, "delay": delay})
+        sometimes(bool(rose), "TiKV backup memory rose during a backup",
+                  {"held_above_pre_backup": rose, "via": via, "delay": delay})
+        for p in old:  # retention and cleanup, as an operator's cron job would
             try:
                 subprocess.run(["rm", "-rf", p], timeout=120, check=False)
             except subprocess.TimeoutExpired:

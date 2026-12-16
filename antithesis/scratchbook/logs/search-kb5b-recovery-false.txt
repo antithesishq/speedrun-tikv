@@ -1,0 +1,6 @@
+moment -6594212122064886864
+635.9211  [linkedin-tidb-driver] recovery check 2: committed=False after 300.1 s, 299 attempt(s); last error {'class': 'lost', 'code': 2013, 'error': "(2013, 'Lost connection to MySQL server during query')", 'at_s': 299.1}
+moment 2264231029359804155
+635.9211  [linkedin-tidb-driver] recovery check 2: committed=False after 300.1 s, 299 attempt(s); last error {'class': 'lost', 'code': 2013, 'error': "(2013, 'Lost connection to MySQL server during query')", 'at_s': 299.1}
+moment 4876667374567262386
+635.9211  [linkedin-tidb-driver] recovery check 2: committed=False after 300.1 s, 299 attempt(s); last error {'class': 'lost', 'code': 2013, 'error': "(2013, 'Lost connection to MySQL server during query')", 'at_s': 299.1}

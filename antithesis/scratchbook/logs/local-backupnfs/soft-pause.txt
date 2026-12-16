@@ -1,0 +1,26 @@
+linkedin-tidb-nfs
+paused nfs at 14:13:15 (alloc 1815480 1310536 1359672 1628424 1311352 1312952  -> 24068552 14531376 40284024 42492992 49714152 1312952 )
+tikv1 held=-38664 io_threads=2 D= rss=744MiB
+tikv2 held=-62888 io_threads=2 D= rss=732MiB
+tikv3 held=-10216 io_threads=2 D= rss=768MiB
+tikv4 held=-59896 io_threads=2 D= rss=760MiB
+tikv5 held=-63256 io_threads=2 D= rss=770MiB
+tikv6 held=-120616 io_threads=2 D= rss=751MiB
+verdict at 14:14:27
+tikv1 held=-38664 io_threads=2 D=1 rss=763MiB
+tikv2 held=-62888 io_threads=2 D=1 rss=749MiB
+tikv3 held=-10216 io_threads=2 D=1 rss=779MiB
+tikv4 held=-59912 io_threads=2 D=1 rss=755MiB
+tikv5 held=-63256 io_threads=2 D=1 rss=771MiB
+tikv6 held=-120616 io_threads=2 D=1 rss=756MiB
+linkedin-tidb-nfs
+unpaused at 14:14:28
+tikv1 held=-716288 io_threads=2 D= rss=794MiB
+tikv2 held=-682376 io_threads=2 D=1 rss=782MiB
+tikv3 held=-173960 io_threads=2 D= rss=800MiB
+tikv4 held=-286192 io_threads=2 D=2 rss=762MiB
+tikv5 held=-197400 io_threads=2 D= rss=790MiB
+tikv6 held=-275944 io_threads=2 D= rss=759MiB
+backup release check 1: released=True after 2.6 s; still above baseline: none; log memory never low on none
+
+[exited with code 0]

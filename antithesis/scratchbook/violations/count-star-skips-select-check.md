@@ -51,7 +51,7 @@ Sampled timelines from run `165b47f0`, as (input_hash, vtime):
 
 In both timelines, the same server refused the same user's column reads (ERROR 1143) just
 before it allowed the statement. More timelines are listed in the
-[root-cause analysis](../rca/count-star-skips-select-check.md#where-it-failed).
+[root-cause analysis](../rca/count-star-skips-select-check.md).
 
 **No faults are needed.** The bug reproduces on an idle standalone server.
 

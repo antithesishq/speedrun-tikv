@@ -1,0 +1,48 @@
+[   0.04s] version: ['Release Version: v8.5.2', 'Edition: Community', 'Git Commit Hash: f43a13324440f92209e2a9f04c0bbe9cf763978d']
+[   0.04s] tidb_enable_metadata_lock = 1
+[   0.04s] S1: CREATE TABLE test.t (id BIGINT PRIMARY KEY, a INT, b VARCHAR(64), c BIGINT, x INT) PARTITION BY HASH(id) PARTITIONS 4
+[   0.73s] S3: BEGIN; SELECT * FROM test.t
+[   0.74s] S3 sees: ((1, 1, 'a', 1, 1), (2, 2, 'b', 2, 2))
+[   0.74s] S1: ALTER TABLE test.t DROP COLUMN x (background)
+[   1.01s] drop column job 162 is in 'write only' (state )
+[   2.53s] stored columns now: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]
+[   2.53s] S2: DROP TABLE test.t (background)
+[   4.53s] --- ADMIN SHOW DDL JOBS (after DROP TABLE queued)
+    162 | test | t | drop column | write only | 2 | 156 | 0 | 2026-12-15 18:06:51.521000 | 2026-12-15 18:06:51.621000 | None | running | 
+    163 | test | t | drop table | public | 2 | 156 | 0 | 2026-12-15 18:06:53.321000 | None | None | queueing | 
+    161 | test | t | create table | public | 2 | 156 | 0 | 2026-12-15 18:06:50.772000 | 2026-12-15 18:06:50.921000 | 2026-12-15 18:06:51.121000 | synced | 
+[   4.55s] S3: COMMIT
+[   5.85s] S1: 'ALTER TABLE test.t DROP COLUMN x' returned ok after 5.07s
+[   6.59s] S2: 'DROP TABLE test.t' returned ok after 4.04s
+[   6.59s] --- ADMIN SHOW DDL JOBS (after both DDLs)
+    163 | test | t | drop table | none | 2 | 156 | 0 | 2026-12-15 18:06:53.321000 | 2026-12-15 18:06:56.372000 | 2026-12-15 18:06:56.771000 | synced | 
+    162 | test | t | drop column | none | 2 | 156 | 0 | 2026-12-15 18:06:51.521000 | 2026-12-15 18:06:51.621000 | 2026-12-15 18:06:55.771000 | synced | 
+    161 | test | t | create table | public | 2 | 156 | 0 | 2026-12-15 18:06:50.772000 | 2026-12-15 18:06:50.921000 | 2026-12-15 18:06:51.121000 | synced | 
+[   6.60s] S1: FLASHBACK TABLE test.t
+[   7.15s] FLASHBACK TABLE test.t ok after 0.55s
+[   7.15s] SHOW CREATE TABLE test.t:
+CREATE TABLE `t` (
+  `id` bigint NOT NULL,
+  `a` int DEFAULT NULL,
+  `b` varchar(64) DEFAULT NULL,
+  `c` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+PARTITION BY HASH (`id`) PARTITIONS 4
+[   7.16s] SELECT: ((1, 1, 'a', 1), (2, 2, 'b', 2))
+[   7.16s] stored columns (name, offset, state, id) via :10080/schema/test/t: [('id', 0, 5, 1), ('a', 1, 5, 2), ('b', 2, 5, 3), ('c', 3, 5, 4), ('x', 4, 2, 5)]
+[   7.16s] S1: ALTER TABLE test.t ADD COLUMN y INT DEFAULT 9
+[  22.62s] ADD COLUMN failed after 15.46s: (2013, 'Lost connection to MySQL server during query')
+[  27.69s] probe 0: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  32.73s] probe 1: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  37.81s] probe 2: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  42.87s] probe 3: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  47.92s] probe 4: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  52.96s] probe 5: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  58.02s] probe 6: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  63.07s] probe 7: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  68.14s] probe 8: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  73.26s] probe 9: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  78.30s] probe 10: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  83.34s] probe 11: {1: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb1\' ([Errno 111] Conn', 2: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb2\' ([Errno 111] Conn', 3: 'ERR (2003, "Can\'t connect to MySQL server on \'linkedin-tidb-tidb3\' ([Errno 111] Conn'}
+[  83.35s] final inspection failed: (2003, "Can't connect to MySQL server on 'linkedin-tidb-tidb1' ([Errno 111] Connection refused)")

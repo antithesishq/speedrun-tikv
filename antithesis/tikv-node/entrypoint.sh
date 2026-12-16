@@ -2,14 +2,21 @@
 # TiKV node entrypoint: mount NFS, then run tikv-server under the supervisor.
 #   NODE_INDEX   k in 1..6: mounts nfs://$NFS_SERVER/export/tikv<k> at /data
 #   NFS_SERVER   NFS server host (default linkedin-tidb-nfs)
+#   NFS_MOUNT_OPTS  kernel client only: recovery options after vers=4.1,proto=tcp
+#                (default hard,timeo=600,retrans=2; e.g. soft,timeo=20,retrans=2 or softerr,...)
 #   NFS_CLIENT   fuse (default): fuse-nfs, NFSv3 over FUSE
 #                kernel: the guest kernel's NFS client, mount -t nfs4 -o vers=4.1,hard,...
 #                (needs NFS_FS/NFS_V4/NFS_V4_1 in the kernel; exits loudly if missing, never
 #                falls back to fuse)
+#   NFS_DATA     nfs (default): the store's data dir /data is the NFS export /export/tikv<k>
+#                local: /data stays on the container's own disk; NFS (NFS_CLIENT) is used only
+#                for the backup export at /mnt/backup (BR / log backup target)
 # Extra arguments are passed to tikv-server.
 set -u
 NFS_SERVER=${NFS_SERVER:-linkedin-tidb-nfs}
 NFS_CLIENT=${NFS_CLIENT:-fuse}
+NFS_MOUNT_OPTS=${NFS_MOUNT_OPTS:-hard,timeo=600,retrans=2}
+NFS_DATA=${NFS_DATA:-nfs}
 k=${NODE_INDEX:?NODE_INDEX must be set}
 
 log() { echo "tikv-node[$k]: $*"; }
@@ -47,8 +54,8 @@ mount_nfs_kernel() {
   mkdir -p "$mnt"
   while :; do
     if grep -qs " $mnt nfs" /proc/self/mounts; then umount -l "$mnt" 2>/dev/null; fi
-    if out=$(mount -t nfs4 -o vers=4.1,hard,proto=tcp,timeo=600,retrans=2 "$NFS_SERVER:$exp" "$mnt" 2>&1); then
-      if grep -qs " $mnt nfs4" /proc/self/mounts; then log "mounted $exp at $mnt (kernel nfs4 vers=4.1 hard)"; return 0; fi
+    if out=$(mount -t nfs4 -o "vers=4.1,proto=tcp,$NFS_MOUNT_OPTS" "$NFS_SERVER:$exp" "$mnt" 2>&1); then
+      if grep -qs " $mnt nfs4" /proc/self/mounts; then log "mounted $exp at $mnt (kernel nfs4 vers=4.1 $NFS_MOUNT_OPTS): $(grep " $mnt nfs4" /proc/self/mounts)"; return 0; fi
     fi
     [ -n "$out" ] && echo "$out"
     case "$out" in
@@ -73,7 +80,11 @@ mount_nfs() {
 }
 
 wait_port
-mount_nfs "/export/tikv$k" /data || exit 1
+case "$NFS_DATA" in
+  nfs) mount_nfs "/export/tikv$k" /data || exit 1;;
+  local) mkdir -p /data; log "NFS_DATA=local: data dir /data on the container's disk ($(stat -f -c %T /data)); NFS only for /mnt/backup";;
+  *) log "unknown NFS_DATA=$NFS_DATA (want nfs or local)"; exit 2;;
+esac
 mount_nfs /export/backup /mnt/backup || exit 1
 mkdir -p /mnt/backup/log /mnt/backup/full 2>/dev/null || true
 

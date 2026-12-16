@@ -1,0 +1,37 @@
+
+
+
+Try it with "python3 -m http.server 4444"
+
+linkedin-tidb-tikv1 running exit=0 oom=false fin=0001-01-01 00:00:00 +0000 UTC
+linkedin-tidb-tikv2 exited exit=-1 oom=false fin=2026-12-14 18:04:14.777810686 +0000 UTC
+linkedin-tidb-tikv3 running exit=0 oom=false fin=0001-01-01 00:00:00 +0000 UTC
+linkedin-tidb-tikv4 exited exit=137 oom=false fin=2026-12-14 18:09:01.0304167 +0000 UTC
+linkedin-tidb-tikv5 exited exit=137 oom=false fin=2026-12-14 18:07:55.637862603 +0000 UTC
+linkedin-tidb-tikv6 exited exit=137 oom=false fin=2026-12-14 18:06:19.512627425 +0000 UTC
+linkedin-tidb-tidb1 exited exit=-1 oom=false fin=2026-12-14 18:06:56.331810399 +0000 UTC
+linkedin-tidb-tidb2 running exit=0 oom=false fin=2026-12-14 18:08:35.96843455 +0000 UTC
+linkedin-tidb-tidb3 running exit=0 oom=false fin=2026-12-14 18:04:45.627553716 +0000 UTC
+linkedin-tidb-pd1 running exit=0 oom=false fin=2026-12-14 18:07:51.812086014 +0000 UTC
+linkedin-tidb-pd2 running exit=0 oom=false fin=0001-01-01 00:00:00 +0000 UTC
+linkedin-tidb-pd3 running exit=0 oom=false fin=2026-12-14 18:06:18.36962748 +0000 UTC
+linkedin-tidb-nfs running exit=0 oom=false fin=0001-01-01 00:00:00 +0000 UTC
+linkedin-tidb-haproxy running exit=0 oom=false fin=0001-01-01 00:00:00 +0000 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           19998        2655       13702         908        4840       17342
+Swap:              0           0           0
+[    4.425860] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    6.517057] NFSD: Using nfsdcld client tracking operations.
+[    6.517058] NFSD: no clients to reclaim, skipping NFSv4 grace period (net effffff9)
+[    6.856973] NFS: Registering the id_resolver key type
+[  208.159378] NFS: linkedin-tidb-nfs: lost 4 locks
+[  222.197051] nfs: server linkedin-tidb-nfs not responding, still trying
+[  222.197051] nfs: server linkedin-tidb-nfs not responding, still trying
+[  222.197052] nfs: server linkedin-tidb-nfs not responding, still trying
+[  228.341042] nfs: server linkedin-tidb-nfs not responding, still trying
+[  232.593170] nfs: server linkedin-tidb-nfs OK
+[  232.593197] nfs: server linkedin-tidb-nfs OK
+[  232.915459] nfs: server linkedin-tidb-nfs OK
+[  232.915460] nfs: server linkedin-tidb-nfs OK
+[  290.863807] NFS: linkedin-tidb-nfs: lost 4 locks
+end moment: -6325140436933244979 636.2188548375852

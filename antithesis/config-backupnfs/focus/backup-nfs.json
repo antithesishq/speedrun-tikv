@@ -1,0 +1,7 @@
+{
+  "description": "known-bug hunt (backup path on NFS): full backups of 128 MiB bulk data far more often and cancelled half the time (KILL on the TiDB side, Ctrl-C to br), log backup active and managed more often; backup release check every 240 s after backups",
+  "weights": {"full_backup": 4, "log_backup": 1, "restore_backup": 0.3},
+  "probabilities": {"backup.cancel": 0.5, "backup.sql": 0.6, "log.stop": 0.05},
+  "sizes": {"bulk_mib": 128},
+  "cooldowns": {"full_backup": 20, "log_backup": 45, "backup_release_check": 240}
+}
